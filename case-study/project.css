@@ -41,7 +41,7 @@
 .cs-back:hover svg{translate:-4px 0}
 .cs-kicker{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:2.4vh 0 0;font-size:clamp(13px,.95vw,16px);font-weight:500;color:color-mix(in oklab,var(--foreground) 65%,transparent)}
 .cs-kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--bacc)}
-.cs-title{position:relative;width:max-content;max-width:100%;margin:1.2vh 0 0;font-size:clamp(44px,7.4vw,132px);line-height:1.02;text-transform:uppercase;isolation:isolate}
+.cs-title{position:relative;width:max-content;max-width:100%;margin:3vh 0 0;font-size:clamp(44px,7.4vw,132px);line-height:1.02;text-transform:uppercase;isolation:isolate}
 .cs-title-star{position:absolute;z-index:-1;right:-.34em;top:-.16em;width:.7em;height:.7em;rotate:-14deg}
 .cs-page.cs-ready .cs-title-star{animation:spin-in 1.4s cubic-bezier(.34,1.56,.64,1) .7s backwards}
 @keyframes spin-in{from{rotate:-120deg;scale:.4;opacity:0}}
@@ -56,7 +56,7 @@
 
 .cs-hero-info{position:absolute;left:5%;top:11%;width:min(38%,460px);z-index:2;color:var(--bink)}
 .cs-meta{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,26px) clamp(16px,2vw,36px);margin:clamp(28px,5vh,56px) 0 0;padding:0}
-.cs-meta div{border-top:1.5px solid color-mix(in oklab,var(--bink) 35%,transparent);padding-top:12px}
+.cs-meta div{padding:0}
 .cs-meta dt{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
 .cs-meta dd{margin:6px 0 0;font-size:clamp(15px,1.1vw,19px);font-weight:500}
 .cs-meta .ph{color:inherit;background-image:repeating-linear-gradient(90deg,color-mix(in oklab,var(--bink) 60%,transparent) 0 5px,transparent 5px 9px)}
@@ -196,7 +196,6 @@
   .cs-hero-logo{width:46%}
   .cs-meta{gap:12px 14px;margin:0;padding:14px 16px;border-radius:16px;background:color-mix(in oklab,var(--bb) 55%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .cs-meta dt{font-size:10.5px}.cs-meta dd{font-size:14px;margin-top:3px}
-  .cs-meta div{padding-top:8px}
   .cs-hero-star{top:24px;right:22px;width:30px}
   .cs-sec{padding-top:88px}
   .cs-h2{font-size:clamp(26px,7.4vw,34px)}

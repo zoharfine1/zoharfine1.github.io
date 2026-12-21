@@ -30,7 +30,6 @@
   const hero = (d, k) => `
     <section class="cs-hero" id="top">
       <a class="cs-back rolling-control enter" style="--d:0" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${roll('All projects')}</a>
-      <p class="cs-kicker enter" style="--d:1"><span>Case study ${String(k + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}</span><span class="dot"></span><span>${esc(d.tags || '')}</span></p>
       <h1 class="cs-title font-wide text-glow enter" style="--d:2">${esc(d.name)}<img src="img/star.svg" alt="" class="cs-title-star"></h1>
       <p class="cs-lead enter" style="--d:3">${t(d.oneLiner)}</p>
       <div class="cs-hero-card enter" style="--d:4">
