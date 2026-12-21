@@ -79,8 +79,8 @@
     // hero lines lift away one after another
     for (const [k, el] of exits) {
       const e = seg(p, T[k]);
-      el.style.transform = e ? `translateY(${(mobile ? -24 : -180) * e}px)` : '';
-      el.style.opacity = e ? 1 - e : '';
+      el.style.transform = e ? `translateY(${(mobile ? -0.12 * h : -180) * e}px)` : '';
+      el.style.opacity = e ? 1 - Math.min(1, e * (mobile ? 1.6 : 1)) : '';
       el.style.visibility = e >= 1 ? 'hidden' : '';
     }
     // phones and tablets: the logo glides away so the falling lanyard has the top of the screen
