@@ -461,6 +461,7 @@
       ribbon.forEach((el, i) => {
         const g0 = hero[i], mesh = gl.meshes[i];
         let k = 0, raw = 0, cr = null, sLeft = s0 - (i + 1) * cw;
+        if (mobile && g0 < 0) mesh.material.side = 2; // I: on phones the lower loop shows the strip's back, so draw both sides there too (no gap)
         if (g0 >= 0) {
           mesh.material.side = 2; // both sides: its back shows as it goes round
           const thc = soft((rideS(p) - (i + 0.5) * cw) / Lr);
@@ -503,7 +504,7 @@
           al[iT] = a; al[iB] = a; vmax = Math.max(vmax, a);
         }
         // seen from behind (its first edge is now on the right), un-mirror the picture
-        const mirrored = g0 >= 0 && (pos[GLSEG * 3] + pos[(2 * GLSEG + 1) * 3]) < (pos[0] + pos[(GLSEG + 1) * 3]);
+        const mirrored = (g0 >= 0 || mobile) && (pos[GLSEG * 3] + pos[(2 * GLSEG + 1) * 3]) < (pos[0] + pos[(GLSEG + 1) * 3]);
         mesh.material.uniforms.uFlip.value = mirrored ? u0 + u1 : -1;
         mesh.geometry.attributes.position.needsUpdate = true; mesh.geometry.attributes.uv.needsUpdate = true; mesh.geometry.attributes.alpha.needsUpdate = true;
         // corners round off and the shadow grows in the last part of the landing, all on the same image: no swap
