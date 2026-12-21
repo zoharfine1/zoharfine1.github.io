@@ -1,3 +1,22 @@
+/* loading screen (runs first; the badge drop waits for window.__loader) */
+window.__loader = new Promise((done) => {
+  const html = document.documentElement, box = document.querySelector('.loader');
+  if (!box || !html.classList.contains('loading')) { done(); return; }
+  try { sessionStorage.setItem('zf-loaded', '1'); } catch (e) {}
+  const svg = box.querySelector('.loader-svg');
+  const loaded = new Promise((r) => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); setTimeout(r, 4000); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  svg.classList.add('ld-intro');
+  wait(1250).then(() => { svg.classList.replace('ld-intro', 'lg-go'); return wait(1000); })
+    .then(() => { svg.classList.replace('lg-go', 'lg-at'); return Promise.all([loaded, wait(350)]); })
+    .then(() => {
+      scrollTo(0, 0);
+      box.classList.add('out');
+      html.classList.remove('loading');
+      done();
+      setTimeout(() => box.remove(), 1000);
+    });
+});
 // Zohar Fine portfolio v3
 // 1. ID badge physics (ported from the Lovable IdBadge component)
 // 2. Floors 1+2 scroll scene (ported from ScrollPortfolio): hero leaves, badge travels, About rises
@@ -72,8 +91,10 @@
     document.documentElement.classList.add('badge-ready');
     if (!reduced) setTimeout(() => { vel += 55; }, 1350);
   };
-  Promise.all([...document.querySelectorAll('#badge img')].map((im) => im.complete ? 0 : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }))).then(startDrop);
-  setTimeout(startDrop, 2500);
+  window.__loader.then(() => {
+    Promise.all([...document.querySelectorAll('#badge img')].map((im) => im.complete ? 0 : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }))).then(startDrop);
+    setTimeout(startDrop, 2500);
+  });
 
   /* ---------- 2. scroll scene ---------- */
   // Phases on the scene's 0..1 progress. Everything is done by about[1]; the rest is a calm pause to read.
@@ -844,4 +865,58 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
       if(/\S/.test(trimmed) && trimmed.length>1) return; // a single longer word in its own node: leave it
     }
   });
+})();
+
+/* logo hover animation: plays every time the pointer (or keyboard focus) enters the logo */
+(function(){
+  const link=document.querySelector('.logo-link'); if(!link) return;
+  const svg=link.querySelector('.logo-svg');
+  const q=new URLSearchParams(location.search).get('logo');
+  const mode=['1','2','3','4'].includes(q)?q:'3';
+  document.documentElement.dataset.lg=mode;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t=0, hover=false, state='';
+  const set=c=>{ svg.classList.remove('lg-'+state); state=c; if(c) svg.classList.add('lg-'+c); };
+  const restart=c=>{ set(''); void svg.getBoundingClientRect(); set(c); };
+  // 3: one trip at a time; when it ends it checks whether the pointer is still on
+  const step=()=>{
+    clearTimeout(t);
+    if(state==='go'||state==='back') return;
+    const want=hover?'at':'';
+    if(state===want) return;
+    if(still){ set(want); return; }
+    set(want==='at'?'go':'back');
+    t=setTimeout(()=>{ set(want); t=setTimeout(step,120); },1000);
+  };
+  const enter=()=>{
+    hover=true;
+    if(mode==='1'){ if(state!=='play'){ restart('play'); clearTimeout(t); t=setTimeout(()=>set(''),1100); } }
+    else if(mode==='2'){ set('on'); }
+    else if(mode==='3'){ step(); }
+    else { if(state!=='blink'){ restart('blink'); clearTimeout(t); t=setTimeout(()=>set(''),560); } }
+  };
+  const leave=()=>{
+    hover=false;
+    if(mode==='2') set('off');
+    else if(mode==='3') step();
+  };
+  link.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch') enter(); });
+  link.addEventListener('pointerleave',e=>{ if(e.pointerType!=='touch') leave(); });
+  link.addEventListener('focus',enter); link.addEventListener('blur',leave);
+  if(mode!=='4'||still) return;
+  // 4: the o looks toward the pointer, letters near it lift a little
+  const look=svg.querySelector('.look'), star=svg.querySelector('.sx'), ls=[...svg.querySelectorAll('.l')];
+  const centers=[52,67.9,84.2,100.8,115,134.3,146.6,159.2,175.2];
+  let raf=0, mx=null, my=null;
+  const aim=()=>{
+    raf=0;
+    const r=svg.getBoundingClientRect(); if(!r.width) return;
+    const k=182.6/r.width, px=(mx-r.left)*k, py=(my-r.top)*k;
+    let a=Math.atan2(py-19.6,px-67.9)*180/Math.PI-45; while(a>90)a-=180; while(a<-90)a+=180;
+    look.style.transform='rotate('+a.toFixed(1)+'deg)';
+    const dx=px-16.4, dy=py-16.6, m=Math.hypot(dx,dy)||1, f=Math.min(3,m/6);
+    star.style.transform='translate('+(dx/m*f).toFixed(2)+'px,'+(dy/m*f).toFixed(2)+'px)';
+    ls.forEach((l,i)=>{ const up=py>-12&&py<46?4.5*Math.exp(-Math.pow((px-centers[i])/15,2)):0; l.style.transform=up>.05?'translateY('+(-up).toFixed(2)+'px)':''; });
+  };
+  addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; mx=e.clientX; my=e.clientY; if(!raf) raf=requestAnimationFrame(aim); },{passive:true});
 })();

@@ -696,3 +696,59 @@ p,h2,h3,li,.hero-text,.ft-copy{text-wrap:pretty}
   .ft-content{gap:24px}
   .ft-links{margin-top:20px}
 }
+
+/* logo hover animation (from her logo canvas, 4 options; html[data-lg] picks one, default 3) */
+.logo-svg{display:block;width:clamp(125px,7.93vw,156px);height:auto;overflow:visible}
+.logo-svg .l{transform-box:fill-box;transform-origin:50% 100%}
+.logo-svg .st,.logo-svg .dot{transform-box:fill-box;transform-origin:50% 50%}
+.logo-svg .look,.logo-svg .lid{transform-box:fill-box;transform-origin:50% 50%}
+/* 1 wave */
+@keyframes lg-hop{0%,100%{transform:none}14%{transform:scale(1.1,.84)}45%{transform:translateY(-7px) scale(.94,1.08)}74%{transform:scale(1.08,.9)}88%{transform:scale(.98,1.03)}}
+@keyframes lg-jump{0%,100%{transform:none}16%{transform:scale(1.14,.8)}45%{transform:translateY(-6px) rotate(18deg) scale(.96,1.08)}76%{transform:rotate(-4deg) scale(1.08,.92)}}
+.lg-play .st{animation:lg-jump .62s ease-in-out both}.lg-play .l{animation:lg-hop .58s ease-in-out both}
+.lg-play .l0{animation-delay:110ms}.lg-play .l1{animation-delay:155ms}.lg-play .l2{animation-delay:200ms}.lg-play .l3{animation-delay:245ms}.lg-play .l4{animation-delay:290ms}.lg-play .l5{animation-delay:335ms}.lg-play .l6{animation-delay:380ms}.lg-play .l7{animation-delay:425ms}.lg-play .l8{animation-delay:470ms}
+/* 2 light */
+@keyframes lg-glow{0%,100%{transform:scale(1.12) rotate(30deg)}50%{transform:scale(1.24) rotate(36deg)}}
+html[data-lg="2"] .logo-svg .l{transition:fill .28s ease}html[data-lg="2"] .logo-svg .st{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.lg-on .l{fill:#2E33CF}.lg-on .st{transform:scale(1.12) rotate(30deg);animation:lg-glow 1.5s .45s ease-in-out infinite}
+.lg-on .l0{transition-delay:0ms}.lg-off .l0{transition-delay:224ms}.lg-on .l1{transition-delay:38ms}.lg-off .l1{transition-delay:196ms}.lg-on .l2{transition-delay:76ms}.lg-off .l2{transition-delay:168ms}.lg-on .l3{transition-delay:114ms}.lg-off .l3{transition-delay:140ms}.lg-on .l4{transition-delay:152ms}.lg-off .l4{transition-delay:112ms}.lg-on .l5{transition-delay:190ms}.lg-off .l5{transition-delay:84ms}.lg-on .l6{transition-delay:228ms}.lg-off .l6{transition-delay:56ms}.lg-on .l7{transition-delay:266ms}.lg-off .l7{transition-delay:28ms}.lg-on .l8{transition-delay:304ms}.lg-off .l8{transition-delay:0ms}
+/* 3 star jumps onto the i */
+@keyframes lg-sx{0%{transform:none}35%{transform:translateX(51px)}70%{transform:translateX(99px)}100%{transform:translateX(131.6px)}}
+@keyframes lg-sy{0%{transform:none;animation-timing-function:ease-out}17%{transform:translateY(-25px);animation-timing-function:ease-in}35%{transform:translateY(-10px);animation-timing-function:ease-out}52%{transform:translateY(-22px);animation-timing-function:ease-in}70%{transform:translateY(-10px);animation-timing-function:ease-out}85%{transform:translateY(-20px);animation-timing-function:ease-in}100%{transform:translateY(-10.9px)}}
+@keyframes lg-st{0%{transform:none}35%{transform:scale(.42) rotate(60deg)}100%{transform:scale(.33) rotate(180deg)}}
+@keyframes lg-dot{0%,78%{transform:none}100%{transform:scale(0)}}
+@keyframes lg-press{0%,100%{transform:none}40%{transform:scale(1.07,.86)}}
+.lg-go .sx,.lg-back .sx{animation:lg-sx .95s linear both}.lg-go .sy,.lg-back .sy{animation:lg-sy .95s linear both}.lg-go .st,.lg-back .st{animation:lg-st .95s linear both}.lg-go .dot,.lg-back .dot{animation:lg-dot .95s linear both}
+.lg-back .sx,.lg-back .sy,.lg-back .st,.lg-back .dot{animation-direction:reverse}
+.lg-go .l1{animation:lg-press .3s .31s ease-out}.lg-go .l4{animation:lg-press .3s .64s ease-out}.lg-go .l6{animation:lg-press .3s .93s ease-out}
+.lg-back .l4{animation:lg-press .3s .27s ease-out}.lg-back .l1{animation:lg-press .3s .6s ease-out}
+.lg-at .sx{transform:translateX(131.6px)}.lg-at .sy{transform:translateY(-10.9px)}.lg-at .st{transform:scale(.33) rotate(180deg)}.lg-at .dot{transform:scale(0)}
+/* 4 the eye */
+html:not([data-lg="4"]) .logo-svg .look{display:none}
+html[data-lg="4"] .logo-svg .look{transition:transform .16s ease-out}
+html[data-lg="4"] .logo-svg .l,html[data-lg="4"] .logo-svg .sx{transition:transform .22s ease-out}
+@keyframes lg-blink{0%,100%{transform:rotate(45deg) scaleY(1) rotate(-45deg)}50%{transform:rotate(45deg) scaleY(.06) rotate(-45deg)}}
+@keyframes lg-peek{0%{transform:scale(.7)}45%{transform:scale(1.14) rotate(14deg)}100%{transform:none}}
+.lg-blink .lid{animation:lg-blink .26s ease-in-out 2}.lg-blink .st{animation:lg-peek .5s ease-out both}
+@media (prefers-reduced-motion:reduce){.logo-svg *{animation:none!important;transition:none!important}}
+
+/* loading screen: the logo builds itself, the star jumps onto the i, then the sand curtain lifts */
+.loader{position:fixed;inset:0;z-index:1000;background:var(--background);display:flex;align-items:center;justify-content:center;will-change:transform}
+html:not(.loading) .loader{display:none}
+.loader-svg{width:min(86vw,640px);height:auto;overflow:visible;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .5s ease}
+.loader-svg .l{transform-box:fill-box;transform-origin:50% 100%}
+.loader-svg .st,.loader-svg .dot{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ld-rise{from{transform:translateY(14px) scale(.8,.7);opacity:0}10%{opacity:1}55%{transform:translateY(-4px) scale(.96,1.08);opacity:1}78%{transform:scale(1.04,.95)}to{transform:none;opacity:1}}
+@keyframes ld-pop{from{transform:scale(.25) rotate(-70deg);opacity:0}12%{opacity:1}65%{transform:scale(1.08) rotate(6deg)}to{transform:none;opacity:1}}
+.loader-svg .l,.loader-svg .st{opacity:0}
+.ld-intro .st{animation:ld-pop 1.05s cubic-bezier(.33,1,.68,1) both;opacity:1}.ld-intro .l{animation:ld-rise .6s ease-out both}
+.ld-intro .l0{animation-delay:220ms}.ld-intro .l1{animation-delay:270ms}.ld-intro .l2{animation-delay:320ms}.ld-intro .l3{animation-delay:370ms}.ld-intro .l4{animation-delay:420ms}.ld-intro .l5{animation-delay:470ms}.ld-intro .l6{animation-delay:520ms}.ld-intro .l7{animation-delay:570ms}.ld-intro .l8{animation-delay:620ms}
+.loader-svg.lg-go .l,.loader-svg.lg-go .st,.loader-svg.lg-at .l,.loader-svg.lg-at .st{opacity:1}
+.loader.out{transform:translateY(-100%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.loader.out .loader-svg{transform:translateX(-12.2%)}
+/* everything on the page waits under the curtain */
+html.loading .enter,html.loading .scroll-cue img,html.loading .hero-text .accent .ink,html.loading .badge-anchor .badge{animation-play-state:paused}
+html.loading body{overflow:hidden}
+/* once the star leaves, the word slides to the true centre */
+.loader-svg.lg-go,.loader-svg.lg-at{transform:translateX(-12.2%)}
+.loader.out .loader-svg{transform:translateX(-12.2%)}

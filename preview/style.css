@@ -745,10 +745,10 @@ html:not(.loading) .loader{display:none}
 .ld-intro .l0{animation-delay:220ms}.ld-intro .l1{animation-delay:270ms}.ld-intro .l2{animation-delay:320ms}.ld-intro .l3{animation-delay:370ms}.ld-intro .l4{animation-delay:420ms}.ld-intro .l5{animation-delay:470ms}.ld-intro .l6{animation-delay:520ms}.ld-intro .l7{animation-delay:570ms}.ld-intro .l8{animation-delay:620ms}
 .loader-svg.lg-go .l,.loader-svg.lg-go .st,.loader-svg.lg-at .l,.loader-svg.lg-at .st{opacity:1}
 .loader.out{transform:translateY(-100%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
-.loader.out .loader-svg{transform:translateY(30vh);opacity:0}
+.loader.out .loader-svg{transform:translateX(-12.2%)}
 /* everything on the page waits under the curtain */
 html.loading .enter,html.loading .scroll-cue img,html.loading .hero-text .accent .ink,html.loading .badge-anchor .badge{animation-play-state:paused}
 html.loading body{overflow:hidden}
 /* once the star leaves, the word slides to the true centre */
 .loader-svg.lg-go,.loader-svg.lg-at{transform:translateX(-12.2%)}
-.loader.out .loader-svg{transform:translateX(-12.2%) translateY(30vh)}
+.loader.out .loader-svg{transform:translateX(-12.2%)}
