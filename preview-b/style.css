@@ -622,3 +622,8 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .hero-text{order:3;margin:auto 0;font-size:clamp(22px,6.2vw,26px);line-height:1.28}
   .hero-actions{order:4}
 }
+/* B v3: the tagline joins a group. Default: under the headline block. ?t=bottom: just above the buttons */
+@media (max-width:767px){
+  .hero-text{margin:30px 0 0;font-size:clamp(24px,7vw,29px);line-height:1.24}
+  html.tag-bottom .hero-text{margin:auto 0 28px}
+}
