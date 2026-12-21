@@ -80,7 +80,7 @@ img{display:block}
 .shadow .p-clip{filter:brightness(0) blur(6px)}
 .shadow .card-shadow{position:absolute;left:0;width:100%;top:58.05%;height:41.95%;filter:brightness(0) blur(12px)}
 .shadow-card{transform-origin:44.35% 46.08%}
-.badge-hit{position:absolute;left:0;width:100%;top:46.77%;bottom:0;border:0;padding:0;background:transparent;cursor:pointer;border-radius:6%;touch-action:none}
+.badge-hit{position:absolute;left:0;width:100%;top:46.77%;bottom:0;border:0;padding:0;background:transparent;cursor:pointer;border-radius:6%;touch-action:pan-y}
 .badge-hit:focus-visible{outline:2px solid var(--primary);outline-offset:4px}
 .back-content{position:absolute;inset:0;container-type:inline-size;color:var(--background);pointer-events:none}
 .back-title{position:absolute;left:8.6%;top:31.2%;width:69.9%;margin:0;text-align:center;font-size:10.5cqw;line-height:1.25}
@@ -662,4 +662,23 @@ html:not(.badge-ready) .badge-anchor .badge{animation-play-state:paused}
 @media (max-width:767px){
   .hero-actions{margin-top:36px;gap:10px;justify-content:flex-start}
   .hero-actions .contact-button{flex:0 0 auto;padding:0 20px}
+}
+/* E (mobile About): card higher, readable text, steps in a 2x2 grid; badge rests on the card (main.js) */
+@media (max-width:767px){
+  .about-position{top:auto;bottom:max(16px,env(safe-area-inset-bottom,0px))}
+  .about-card{padding:20px}.about-card h2{font-size:20px;margin-bottom:10px}.about-card p{font-size:16px;line-height:1.5}
+  .steps{grid-template-columns:repeat(2,1fr);gap:8px}
+  .step{padding:10px 12px;gap:10px}.step svg{width:24px}.step-label{font-size:14px;line-height:1.25}
+  .how-title{font-size:12px;margin-bottom:4px}
+}
+@media (max-width:767px) and (max-height:759px){.about-position{top:auto}.about-card p{font-size:15px;line-height:1.45}.step{padding:8px 10px}.step-label{font-size:13px}}
+/* buttons end on the same line as the O of PORTFOLIO (width set from the title in main.js) */
+@media (max-width:767px){
+  .hero-actions{width:var(--title-w,auto);max-width:100%;gap:10px}
+  .hero-actions .contact-button{flex:1 1 0;justify-content:center;padding:0 8px;gap:6px;font-size:14px}
+}
+/* F: PORTFOLIO (with its star) and the tagline run the full width of the phone, no empty band on the right */
+@media (max-width:767px){
+  .hero-title{font-size:var(--title-fs,clamp(32px,9.8vw,48px))}
+  .hero-text{text-wrap:pretty;max-width:none;padding-right:2px}
 }
