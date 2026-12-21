@@ -262,7 +262,8 @@
   const workProgress = () => {
     if (window.__W !== undefined) return window.__W; // test hook for screenshots
     const r = work.getBoundingClientRect();
-    return clamp(-r.top / Math.max(1, work.offsetHeight - innerHeight));
+    const lead = innerWidth < 768 ? 0.6 * innerHeight : 0; // I: on phones the film starts rolling while the floor is still scrolling in
+    return clamp((lead - r.top) / Math.max(1, work.offsetHeight - innerHeight + lead));
   };
   const wprog = { x: workProgress(), v: 0 };
   const goToGrid = () => {
@@ -417,7 +418,7 @@
     if (MODE === 'gl') {
       if (!gl) { caps.forEach((cap) => { cap.style.opacity = 1; cap.style.transform = 'none'; cap.style.pointerEvents = 'auto'; }); built = true; return; }
       if (r.bottom < -50 || r.top > h + 50) return; // off screen: skip the drawing
-      const cw = (mobile ? 0.5 : 0.31) * w, ch = cw * 0.75;
+      const cw = (mobile ? 0.6 : 0.31) * w, ch = cw * 0.75; // I: bigger frames on phones
       // the strip winds up on a tilted spiral; past the end of the curve it turns its back to you and is not drawn,
       // so the images simply slip away behind the bend, with no fading
       const R = (mobile ? 0.62 : 0.5) * w, P = (mobile ? 0.17 : 0.2) * h, Lr = Math.hypot(R, P), tilt = mobile ? 0.22 : 0.3;
@@ -439,7 +440,7 @@
         const u = [-d * t[0], ca - d * t[1], sa - d * t[2]], l = Math.hypot(...u) || 1;
         return u.map((v) => v / l);
       };
-      const thIn = -Math.PI * 1.0, thEnd = Math.PI * 0.62;
+      const thIn = -Math.PI * (mobile ? 1.35 : 1.0), thEnd = Math.PI * 0.62; // I: on phones the strip starts further round, below the screen, so it rolls in instead of appearing at the bottom edge
       const sEdgeOut = 0.5 * Math.PI * Lr;
       const A1r = seg(p, [0, 0.5]), A1 = A1r + 0.12 * Math.sin(2 * Math.PI * A1r);
       const s0 = lerp(thIn * Lr, thEnd * Lr + 8 * cw, A1);
@@ -460,6 +461,7 @@
       ribbon.forEach((el, i) => {
         const g0 = hero[i], mesh = gl.meshes[i];
         let k = 0, raw = 0, cr = null, sLeft = s0 - (i + 1) * cw;
+        if (mobile && g0 < 0) mesh.material.side = 2; // I: on phones the lower loop shows the strip's back, so draw both sides there too (no gap)
         if (g0 >= 0) {
           mesh.material.side = 2; // both sides: its back shows as it goes round
           const thc = soft((rideS(p) - (i + 0.5) * cw) / Lr);
@@ -502,7 +504,7 @@
           al[iT] = a; al[iB] = a; vmax = Math.max(vmax, a);
         }
         // seen from behind (its first edge is now on the right), un-mirror the picture
-        const mirrored = g0 >= 0 && (pos[GLSEG * 3] + pos[(2 * GLSEG + 1) * 3]) < (pos[0] + pos[(GLSEG + 1) * 3]);
+        const mirrored = (g0 >= 0 || mobile) && (pos[GLSEG * 3] + pos[(2 * GLSEG + 1) * 3]) < (pos[0] + pos[(GLSEG + 1) * 3]);
         mesh.material.uniforms.uFlip.value = mirrored ? u0 + u1 : -1;
         mesh.geometry.attributes.position.needsUpdate = true; mesh.geometry.attributes.uv.needsUpdate = true; mesh.geometry.attributes.alpha.needsUpdate = true;
         // corners round off and the shadow grows in the last part of the landing, all on the same image: no swap
