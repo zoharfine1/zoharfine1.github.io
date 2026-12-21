@@ -735,10 +735,10 @@ html[data-lg="4"] .logo-svg .l,html[data-lg="4"] .logo-svg .sx{transition:transf
 /* loading screen: the logo builds itself, the star jumps onto the i, then the sand curtain lifts */
 .loader{position:fixed;inset:0;z-index:1000;background:var(--background);display:flex;align-items:center;justify-content:center;will-change:transform}
 html:not(.loading) .loader{display:none}
-.loader-svg{width:min(72vw,440px);height:auto;overflow:visible;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .5s ease}
+.loader-svg{width:min(86vw,640px);height:auto;overflow:visible;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .5s ease}
 .loader-svg .l{transform-box:fill-box;transform-origin:50% 100%}
 .loader-svg .st,.loader-svg .dot{transform-box:fill-box;transform-origin:50% 50%}
-@keyframes ld-rise{from{transform:translateY(16px) scale(.5,.3);opacity:0}55%{transform:translateY(-4px) scale(.94,1.1);opacity:1}78%{transform:scale(1.06,.93)}to{transform:none;opacity:1}}
+@keyframes ld-rise{from{transform:translateY(14px) scale(.8,.7);opacity:0}10%{opacity:1}55%{transform:translateY(-4px) scale(.96,1.08);opacity:1}78%{transform:scale(1.04,.95)}to{transform:none;opacity:1}}
 @keyframes ld-pop{from{transform:scale(0)}60%{transform:scale(1.22)}80%{transform:scale(.93)}to{transform:none}}
 .loader-svg .l,.loader-svg .st{opacity:0}
 .ld-intro .st{animation:ld-pop .6s ease-out both;opacity:1}.ld-intro .l{animation:ld-rise .6s ease-out both}
