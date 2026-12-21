@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zohar Fine — Brand &amp; Product Designer Portfolio</title>
+<meta name="claude:search" content="A designer's portfolio website in sand and electric blue. The opening screen shows a large PORTFOLIO headline with a star, a short tagline, a Get in Touch button and a hanging ID badge with a lanyard that swings and flips to reveal a resume link.">
+<meta name="description" content="Zohar Fine, designer. Portfolio.">
+<link rel="icon" href="img/star.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-hover="1">
+
+<header class="site-header">
+  <button class="menu-trigger" id="menu-trigger" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a href="#home" class="logo-link" aria-label="Zohar Fine"><img src="img/star.svg" alt="" class="logo-star"><img src="img/zohar_fine_logo_101010.svg" alt="Zohar Fine" class="logo-word"></a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#about" class="rolling-control"><span class="rolling-text"><span>About</span><span aria-hidden="true">About</span></span></a>
+    <a href="#work" class="rolling-control"><span class="rolling-text"><span>My work</span><span aria-hidden="true">My work</span></span></a>
+    <a href="#contact" class="rolling-control"><span class="rolling-text"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+    <a href="zohar-fine-cv.pdf" target="_blank" rel="noopener" class="rolling-control nav-cv" data-cv><span class="rolling-text"><span>CV</span><span aria-hidden="true">CV</span></span></a>
+  </nav>
+</header>
+
+<div class="menu-overlay" id="menu-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+  <button class="menu-close" id="menu-close" type="button" aria-label="Close navigation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a href="#home" class="rolling-control" style="--i:0"><span class="rolling-text"><span>Home</span><span aria-hidden="true">Home</span></span></a>
+  <a href="#about" class="rolling-control" style="--i:1"><span class="rolling-text"><span>About</span><span aria-hidden="true">About</span></span></a>
+  <a href="#work" class="rolling-control" style="--i:2"><span class="rolling-text"><span>My work</span><span aria-hidden="true">My work</span></span></a>
+  <a href="#contact" class="rolling-control" style="--i:3"><span class="rolling-text"><span>Contact</span><span aria-hidden="true">Contact</span></span></a>
+  <a href="zohar-fine-cv.pdf" target="_blank" rel="noopener" class="menu-cv" data-cv style="--i:4">Open my CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+</nav>
+
+<main>
+<!-- FLOORS 1+2: one pinned scene. Scrolling moves the badge left and brings About in -->
+<div class="scene" id="scene">
+<div class="stage">
+<section class="opening" id="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <p class="hero-role enter" style="--d:0">Brand &amp; Product Designer</p>
+      <h1 class="hero-title font-wide text-glow enter" style="--d:1"><span class="hero-title-word">Portfolio</span><img src="img/star.svg" alt="" class="hero-title-star"></h1>
+      <p class="hero-text enter" style="--d:2">From brand identity to working product, <span class="accent">with an eye for every detail</span>.</p>
+      <div class="hero-actions enter" style="--d:3"><a class="contact-button rolling-control" href="mailto:zoharf3@gmail.com"><span class="rolling-text"><span>Get in Touch</span><span aria-hidden="true">Get in Touch</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      <a class="contact-button ghost rolling-control" href="#work"><span class="rolling-text"><span>See my work</span><span aria-hidden="true">See my work</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
+    </div>
+  </div>
+
+  <a class="scroll-cue enter" style="--d:5" href="#about" aria-label="Scroll to About"><img src="img/star.svg" alt=""><span>Scroll</span></a>
+
+</section>
+
+  <div class="badge-anchor" id="badge-anchor">
+    <div class="badge" id="badge">
+      <div class="shadow" id="badge-shadow" aria-hidden="true">
+        <img class="piece p-lanyard" src="img/badge_lanyard.webp" alt="">
+        <div class="shadow-card" id="shadow-card">
+          <img class="piece p-clip" src="img/badge_clip.webp" alt="">
+          <img class="card-shadow" src="img/badge_front.webp" alt="">
+        </div>
+      </div>
+      <div class="swing" id="swing">
+        <img class="piece p-lanyard" src="img/badge_lanyard.webp" alt="">
+        <div class="turn" id="turn">
+          <div class="edge" style="transform:translateZ(-1px)"></div><div class="edge" style="transform:translateZ(0px)"></div><div class="edge" style="transform:translateZ(1px)"></div>
+          <div class="face front" id="face-front"><img src="img/badge_front.webp" alt="Zohar Fine — Brand &amp; Product Designer"><div class="sheen"></div></div>
+          <div class="face back" id="face-back" aria-hidden="true"><img src="img/badge_back.webp" alt="Zohar Fine — resume badge"><div class="sheen"></div>
+            <div class="back-content"><p class="back-title">Check Out<br>My Resume</p>
+              <a class="cv-button" id="cv-button" href="zohar-fine-cv.pdf" target="_blank" rel="noopener" aria-label="Open CV" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+          </div>
+          <img class="piece p-clip clip-front" src="img/badge_clip.webp" alt="">
+          <img class="piece p-clip clip-back" src="img/badge_clip.webp" alt="">
+        </div>
+        <button class="badge-hit" id="badge-hit" type="button" aria-label="Show back of badge"></button>
+      </div>
+    </div>
+  </div>
+
+<!-- FLOOR 2: About Me -->
+<section class="about-position" id="about" aria-labelledby="about-title">
+  <article class="about-card soft-glow">
+    <h2 id="about-title" class="font-wide">About Me</h2>
+    <p>Hey, I’m Zohar. Before design, I worked in aerial photo analysis, where missing a small detail wasn’t an option. That trained eye now shapes everything I design, from brand identities to digital products. I’m curious, I learn fast, and I love bringing new tools into my process. Away from the screen you’ll find me crocheting, on my yoga mat, or out on a trail.</p>
+  </article>
+  <div class="how" aria-labelledby="how-title">
+    <p class="how-title" id="how-title">How I work</p>
+    <ol class="steps">
+      <li class="step" style="--i:0"><svg viewBox="128 118 118 122" aria-hidden="true"><path fill="currentColor" d="M216.189 185.919L239.726 196.854C242.128 198.169 243.38 200.921 242.165 203.526C240.957 206.135 238.045 206.953 235.491 205.966L211.954 195.032C208.016 201.018 203.147 206.056 196.887 209.644C170.003 225.05 136.041 207.537 133.065 176.677C132.401 169.697 133.466 162.66 136.166 156.189C138.854 149.747 143.072 144.058 148.454 139.612C173.602 118.94 211.812 133.012 217.644 164.984C218.938 172.081 218.226 179.05 216.189 185.919ZM161.78 143.017C155.227 146.078 149.875 151.228 146.564 157.657C144.117 162.402 142.871 167.673 142.935 173.011C143.232 196.633 168.05 212.138 189.423 202.192C195.976 199.13 201.328 193.981 204.64 187.552C207.086 182.807 208.332 177.536 208.269 172.198C207.971 148.576 183.154 133.071 161.78 143.017Z"/></svg><span class="step-num">01</span><span class="step-label">User<br>Research</span></li>
+      <li class="step" style="--i:1"><svg viewBox="128 118 118 122" aria-hidden="true"><path fill="currentColor" d="M216.816 148.857L237.155 147.853L237.601 156.842L217.262 157.847L219.548 204.063L239.888 203.058L240.332 212.047L219.993 213.053L221 233.392L212.012 233.837L211.004 213.498L164.788 215.784L165.795 236.124L156.807 236.568L155.799 216.229L135.461 217.236L135.017 208.248L155.354 207.24L153.066 161.024L132.729 162.031L132.284 153.043L152.621 152.035L151.616 131.697L160.605 131.253L161.61 151.59L207.826 149.303L206.821 128.966L215.811 128.521L216.816 148.857ZM162.056 160.579L164.343 206.795L210.559 204.508L208.271 158.292L162.056 160.579ZM203.223 197.863L170.989 199.459L169.395 167.226L201.627 165.631L203.223 197.863ZM178.827 175.769L179.532 190.023L193.787 189.318L193.082 175.063L178.827 175.769Z"/></svg><span class="step-num">02</span><span class="step-label">Wireframing<br>&amp; Visual Design</span></li>
+      <li class="step" style="--i:2"><svg viewBox="128 118 118 122" aria-hidden="true"><path fill="currentColor" d="M182.864 185.09C184.528 183.626 187.066 183.709 188.63 185.315L206.896 204.072C208.51 205.73 208.475 208.383 206.817 209.997L188.06 228.263C186.402 229.877 183.75 229.842 182.136 228.185L163.87 209.427C162.255 207.77 162.291 205.116 163.948 203.502L182.706 185.236L182.864 185.09ZM172.797 206.582L185.216 219.335L197.969 206.916L185.55 194.163L172.797 206.582ZM151.551 152.935C153.215 151.47 155.753 151.554 157.317 153.16L175.583 171.917C177.198 173.575 177.162 176.227 175.505 177.841L156.747 196.107C155.09 197.722 152.437 197.687 150.823 196.029L132.557 177.271C130.943 175.614 130.978 172.961 132.636 171.347L151.393 153.081L151.551 152.935ZM214.861 153.923C216.518 152.309 219.172 152.344 220.786 154.002L239.052 172.759C240.666 174.417 240.631 177.069 238.973 178.684L220.216 196.95C218.558 198.564 215.905 198.529 214.291 196.871L196.025 178.114C194.411 176.456 194.446 173.804 196.103 172.189L214.861 153.923ZM141.483 174.427L153.903 187.182L166.656 174.761L154.237 162.007L141.483 174.427ZM204.952 175.269L217.371 188.023L230.124 175.604L217.705 162.85L204.952 175.269ZM183.707 121.622C185.371 120.158 187.908 120.241 189.472 121.847L207.738 140.604C209.353 142.262 209.317 144.914 207.66 146.529L188.902 164.795C187.244 166.409 184.592 166.374 182.978 164.716L164.712 145.959C163.098 144.301 163.133 141.649 164.791 140.034L183.548 121.768L183.707 121.622ZM173.638 143.115L186.058 155.868L198.813 143.449L186.392 130.694L173.638 143.115Z"/></svg><span class="step-num">03</span><span class="step-label">Interactive<br>Prototyping</span></li>
+      <li class="step" style="--i:3"><svg viewBox="128 118 118 122" aria-hidden="true"><path fill="currentColor" d="M198.345 126.056C202.067 126.225 205.073 128.438 207.333 131.304C209.6 134.179 211.425 138.071 212.833 142.537C213.315 144.069 213.755 145.691 214.151 147.393C215.862 147.038 217.519 146.756 219.113 146.552C223.757 145.956 228.056 145.981 231.618 146.833C235.167 147.682 238.437 149.482 240.152 152.789C241.866 156.096 241.452 159.806 240.1 163.196C238.744 166.598 236.286 170.124 233.123 173.576C232.037 174.761 230.851 175.953 229.575 177.147C230.738 178.453 231.81 179.748 232.785 181.026C235.623 184.751 237.752 188.485 238.794 191.996C239.833 195.494 239.909 199.226 237.903 202.364C235.896 205.502 232.476 206.999 228.865 207.523C225.24 208.05 220.957 207.685 216.385 206.671C214.817 206.323 213.192 205.892 211.52 205.384C210.971 207.043 210.387 208.619 209.767 210.102C207.961 214.422 205.791 218.132 203.272 220.791C200.762 223.44 197.568 225.372 193.846 225.203C190.125 225.034 187.119 222.822 184.859 219.956C182.591 217.08 180.767 213.188 179.359 208.722C178.876 207.189 178.435 205.566 178.039 203.863C176.327 204.218 174.67 204.5 173.076 204.704C168.431 205.3 164.134 205.276 160.572 204.424C157.022 203.575 153.752 201.774 152.038 198.467C150.323 195.16 150.737 191.45 152.088 188.06C153.445 184.658 155.903 181.132 159.067 177.68C160.152 176.495 161.337 175.302 162.613 174.108C161.451 172.804 160.379 171.51 159.406 170.232C156.568 166.508 154.439 162.774 153.396 159.263C152.357 155.764 152.281 152.033 154.288 148.895C156.294 145.756 159.714 144.26 163.326 143.735C166.95 143.209 171.233 143.574 175.804 144.588C177.373 144.936 178.999 145.367 180.671 145.875C181.22 144.216 181.804 142.64 182.424 141.157C184.231 136.837 186.401 133.126 188.92 130.468C191.431 127.819 194.624 125.887 198.345 126.056ZM195.053 198.541C191.557 199.969 188.127 201.174 184.828 202.148C185.192 203.729 185.596 205.222 186.036 206.618C187.3 210.629 188.802 213.651 190.356 215.621C191.918 217.601 193.23 218.169 194.164 218.211C195.097 218.253 196.455 217.807 198.19 215.977C199.916 214.155 201.686 211.282 203.308 207.402C203.873 206.052 204.409 204.602 204.915 203.062C201.715 201.792 198.408 200.281 195.053 198.541ZM224.261 181.706C221.563 183.841 218.601 185.949 215.418 187.983C214.907 191.727 214.236 195.301 213.429 198.647C214.979 199.122 216.473 199.52 217.902 199.837C222.007 200.747 225.375 200.956 227.859 200.596C230.355 200.233 231.502 199.381 232.005 198.594C232.509 197.806 232.802 196.407 232.083 193.989C231.369 191.584 229.766 188.614 227.217 185.27C226.33 184.105 225.342 182.915 224.261 181.706ZM167.492 179.131C166.306 180.236 165.215 181.332 164.227 182.41C161.386 185.51 159.52 188.322 158.59 190.653C157.656 192.996 157.822 194.415 158.252 195.245C158.683 196.075 159.747 197.028 162.2 197.615C164.64 198.199 168.014 198.296 172.185 197.761C173.637 197.575 175.161 197.313 176.748 196.981C176.247 193.577 175.904 189.958 175.733 186.185C172.747 183.869 169.986 181.502 167.492 179.131ZM207.576 192.602C206.882 192.977 206.18 193.35 205.472 193.717C204.764 194.084 204.055 194.442 203.348 194.793C204.514 195.321 205.666 195.815 206.798 196.275C207.075 195.084 207.335 193.859 207.576 192.602ZM183.126 191.495C183.252 192.767 183.399 194.01 183.566 195.22C184.734 194.864 185.924 194.477 187.131 194.057C186.46 193.644 185.789 193.224 185.119 192.795C184.447 192.366 183.783 191.932 183.126 191.495ZM196.78 160.471C194.526 161.466 192.24 162.561 189.939 163.754C187.638 164.947 185.425 166.184 183.313 167.452C183.048 169.903 182.852 172.433 182.735 175.023C182.617 177.613 182.584 180.148 182.625 182.612C184.615 184.066 186.705 185.501 188.889 186.897C191.073 188.294 193.252 189.59 195.406 190.785C197.66 189.789 199.949 188.695 202.25 187.502C204.552 186.309 206.765 185.069 208.878 183.801C209.143 181.352 209.34 178.824 209.458 176.235C209.575 173.646 209.608 171.11 209.566 168.646C207.576 167.192 205.485 165.758 203.301 164.361C201.116 162.964 198.935 161.667 196.78 160.471ZM216.536 174.176C216.514 174.964 216.486 175.757 216.45 176.553C216.414 177.348 216.37 178.14 216.32 178.926C217.359 178.181 218.361 177.432 219.325 176.683C218.433 175.849 217.503 175.011 216.536 174.176ZM175.872 172.327C174.831 173.073 173.827 173.822 172.862 174.573C173.755 175.408 174.686 176.246 175.655 177.083C175.676 176.295 175.706 175.502 175.742 174.706C175.778 173.909 175.821 173.115 175.872 172.327ZM229.99 153.641C227.549 153.057 224.175 152.96 220.004 153.495C218.553 153.681 217.029 153.942 215.443 154.273C215.943 157.679 216.287 161.299 216.458 165.074C219.443 167.389 222.202 169.755 224.696 172.126C225.882 171.021 226.974 169.926 227.962 168.847C230.804 165.746 232.669 162.934 233.598 160.603C234.532 158.26 234.367 156.841 233.937 156.011C233.507 155.181 232.442 154.228 229.99 153.641ZM174.289 151.422C170.183 150.512 166.814 150.303 164.331 150.663C161.835 151.026 160.689 151.878 160.185 152.665C159.682 153.452 159.388 154.852 160.106 157.27C160.821 159.675 162.425 162.644 164.973 165.989C165.859 167.152 166.846 168.341 167.926 169.549C170.625 167.413 173.589 165.305 176.773 163.27C177.285 159.528 177.955 155.955 178.761 152.61C177.211 152.136 175.717 151.739 174.289 151.422ZM208.624 156.035C207.454 156.391 206.263 156.779 205.054 157.199C205.727 157.612 206.4 158.034 207.072 158.464C207.744 158.893 208.408 159.328 209.065 159.765C208.939 158.491 208.791 157.246 208.624 156.035ZM185.393 154.983C185.117 156.173 184.857 157.396 184.617 158.651C185.31 158.276 186.01 157.906 186.717 157.539C187.425 157.172 188.132 156.814 188.838 156.464C187.674 155.936 186.524 155.443 185.393 154.983ZM198.028 133.048C197.094 133.006 195.736 133.452 194.001 135.282C192.275 137.104 190.506 139.977 188.883 143.856C188.319 145.206 187.782 146.657 187.276 148.196C190.474 149.465 193.78 150.977 197.133 152.716C200.631 151.287 204.062 150.081 207.363 149.106C206.999 147.528 206.596 146.036 206.157 144.641C204.892 140.63 203.389 137.608 201.835 135.638C200.274 133.657 198.962 133.09 198.028 133.048Z"/></svg><span class="step-num">04</span><span class="step-label">AI-Powered<br>Development</span></li>
+    </ol>
+  </div>
+</section>
+</div>
+</div>
+
+<!-- FLOOR 3 (variant G): the trailer ribbon assembles into one grid of all projects -->
+<section class="work-section" id="work" aria-labelledby="work-title">
+  <div class="work-stage">
+    <h2 class="font-wide work-title" id="work-title"><img src="img/star.svg" alt="" class="work-star">My Work<img src="img/star.svg" alt="" class="work-star"></h2>
+    <div class="work-ribbon"><div class="work-path">
+        <button class="work-card" type="button" data-goto="0" aria-label="Go to Smartmove"><img src="img/work/r1.webp" alt="" loading="lazy"><span class="work-chip">Smartmove</span></button>
+        <button class="work-card" type="button" data-goto="2" aria-label="Go to Hatzrif" data-hero="2"><img src="img/work/r2.webp" alt="" loading="lazy"><span class="work-chip">Hatzrif</span></button>
+        <button class="work-card" type="button" data-goto="0" aria-label="Go to Smartmove" data-hero="0"><img src="img/work/r3.webp" alt="" loading="lazy"><span class="work-chip">Smartmove</span></button>
+        <button class="work-card" type="button" data-goto="1" aria-label="Go to Arkia"><img src="img/work/r4.webp" alt="" loading="lazy"><span class="work-chip">Arkia</span></button>
+        <button class="work-card" type="button" data-goto="2" aria-label="Go to Hatzrif"><img src="img/work/r5.webp" alt="" loading="lazy"><span class="work-chip">Hatzrif</span></button>
+        <button class="work-card" type="button" data-goto="1" aria-label="Go to Arkia" data-hero="1"><img src="img/work/r6.webp" alt="" loading="lazy"><span class="work-chip">Arkia</span></button>
+        <button class="work-card" type="button" data-goto="3" aria-label="Go to Pulp Fiction" data-hero="3"><img src="img/work/r7.webp" alt="" loading="lazy"><span class="work-chip">Pulp Fiction</span></button>
+        <button class="work-card" type="button" data-goto="0" aria-label="Go to Smartmove"><img src="img/work/r8.webp" alt="" loading="lazy"><span class="work-chip">Smartmove</span></button>
+    </div></div>
+    <div class="g-grid g2" id="g-grid">
+      <div class="g-col" data-p="0">
+        <div class="g-cell"></div>
+        <div class="g-hover" aria-hidden="true" style="--brand:linear-gradient(135deg,#4AC6EE,#5C70D6)"><img class="g-alt" src="img/work/smartmove_mockup_3.webp" alt=""><span class="g-fill"></span><img class="g-logo" src="img/work/smartmove_logo.svg" alt=""><span class="g-sw"><i style="--c:#4AC6EE"><b>#4AC6EE</b></i><i style="--c:#5C70D6"><b>#5C70D6</b></i><i style="--c:#FFFFFF"><b>#FFFFFF</b></i></span></div>
+        <a class="g-cap" href="#" data-soon data-p="0"><span class="g-num">01</span><span class="g-name font-wide">Smartmove</span><span class="g-tags">App Design · Branding</span></a>
+      </div>
+      <div class="g-col" data-p="1">
+        <div class="g-cell"></div>
+        <div class="g-hover" aria-hidden="true" style="--brand:#802173"><img class="g-alt" src="img/work/arkia_mockup_2.webp" alt=""><span class="g-fill"></span><img class="g-logo" src="img/work/arkia_logo.webp" alt=""><span class="g-sw"><i style="--c:#802173"><b>#802173</b></i><i style="--c:#EC4E9C"><b>#EC4E9C</b></i><i style="--c:#29B6E8"><b>#29B6E8</b></i></span></div>
+        <a class="g-cap" href="#" data-soon data-p="1"><span class="g-num">02</span><span class="g-name font-wide">Arkia</span><span class="g-tags">Web Design · Redesign</span></a>
+      </div>
+      <div class="g-col" data-p="2">
+        <div class="g-cell"></div>
+        <div class="g-hover" aria-hidden="true" style="--brand:#F7AA41"><img class="g-alt" src="img/work/hatzrif_mockup_2.webp" alt=""><span class="g-fill"></span><img class="g-logo g-logo-tall" src="img/work/hatzrif_logo_real_cream.svg" alt=""><span class="g-sw"><i style="--c:#F7AA41"><b>#F7AA41</b></i><i style="--c:#33513A"><b>#33513A</b></i><i style="--c:#F4EAD5"><b>#F4EAD5</b></i></span></div>
+        <a class="g-cap" href="#" data-soon data-p="2"><span class="g-num">03</span><span class="g-name font-wide">Hatzrif</span><span class="g-tags">Branding · Social Media</span></a>
+      </div>
+      <div class="g-col" data-p="3">
+        <div class="g-cell"></div>
+        <div class="g-hover" aria-hidden="true" style="--brand:#111111"><img class="g-alt" src="img/work/pulp_fiction_mockup_3.webp" alt=""><span class="g-fill"></span><img class="g-logo g-logo-wide" src="img/work/pulp_fiction_logo_real.webp" alt=""><span class="g-sw"><i style="--c:#111111"><b>#111111</b></i><i style="--c:#E50A0A"><b>#E50A0A</b></i><i style="--c:#F5A000"><b>#F5A000</b></i></span></div>
+        <a class="g-cap" href="#" data-soon data-p="3"><span class="g-num">04</span><span class="g-name font-wide">Pulp Fiction</span><span class="g-tags">Web Design · AI Build</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="soon-toast" id="soon-toast" role="status" aria-live="polite"></div>
+
+</main>
+<!-- FLOOR 4: Let's Talk (footer) -->
+<footer class="ft" id="contact" aria-label="Let's talk">
+  <div class="ft-stage">
+    <div class="ft-content">
+      <div class="ft-portrait">
+        <img class="ft-star ft-r" style="--o:0" src="img/star.svg" alt="" aria-hidden="true">
+        <div class="ft-card ft-r" style="--o:0"><img src="img/justme.webp" alt="Zohar Fine" loading="lazy"></div>
+      </div>
+      <div class="ft-copy">
+        <h2 class="ft-headline font-wide ft-r" style="--o:1">LET’S TALK</h2>
+        <p class="ft-text ft-r" style="--o:2">Have a brand to build<br> or a product to shape?<br>Let’s make it<br><em>clear, bold and yours</em>.</p>
+        <div class="ft-r" style="--o:3"><a class="contact-button rolling-control" href="mailto:zoharf3@gmail.com"><span class="rolling-text"><span>Get in Touch</span><span aria-hidden="true">Get in Touch</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+        <ul class="ft-links ft-r" style="--o:4">
+          <li><a class="rolling-control" href="mailto:zoharf3@gmail.com"><span class="rolling-text"><span>email</span><span aria-hidden="true">email</span></span></a></li>
+          <li><a class="rolling-control" href="https://www.linkedin.com/in/zohar-fine-38863542a" target="_blank" rel="noreferrer"><span class="rolling-text"><span>LinkedIn</span><span aria-hidden="true">LinkedIn</span></span></a></li>
+          <li><a class="rolling-control" href="https://www.instagram.com/zohar.fine" target="_blank" rel="noreferrer"><span class="rolling-text"><span>Instagram</span><span aria-hidden="true">Instagram</span></span></a></li>
+        </ul>
+      </div>
+    </div>
+    <svg class="ft-logo" viewBox="0 0 138.08 21.05" aria-hidden="true" focusable="false"><path d="M8.94,20.35H2.07c-1.62,0-2.07-.75-2.07-1.74,0-3.75,8.1-12.24,8.1-13.47,0-.3-.18-.39-.51-.39h-1.35c-2.22,0-3.15,2.79-4.53,2.79-1.14,0-1.41-1.32-1.41-2.85S.81,1.78,2.31,1.78c.9,0,1.83.39,3.060.39s3.24-.06,5.22-.06c2.19,0,4.26.36,4.26,1.53,0,2.52-8.37,10.71-8.37,13.17,0,.6.42.84,1.29.84h.09c3.42,0,4.26-3.09,5.85-3.09,1.2,0,1.26,1.65,1.26,3.15s-.48,2.82-1.98,2.82c-1.02,0-2.67-.18-4.05-.18Z"/><path d="M18.17,18.73c-3.2-3.2-3.05-7.17.06-10.29s7.04-3.27,10.25-.06,3.05,7.17-.04,10.27-7.08,3.27-10.27.09ZM24.58,12.28c-2.46-2.46-3.71-2.91-4.56-2.06s-.42,2.12,2.04,4.58,3.75,2.91,4.6,2.06.34-2.16-2.08-4.58Z"/><path d="M32.67,19.06c0-.6.42-2.49.42-9.24v-3.81c0-2.91-1.47-2.43-1.47-3.51,0-1.2,2.4-1.8,4.02-1.8,1.77,0,2.58.9,2.58,2.94,0,1.29-.12,3.18-.12,3.99,0,.3.06.39.24.39.6,0,1.35-1.71,4.050-1.71,2.97,0,4.02,2.52,4.02,5.01,0,1.2-.3,3.69-.3,4.56,0,2.19,1.71,1.56,1.71,2.61,0,1.14-1.56,2.16-3.48,2.16-2.1,0-3.36-1.2-3.36-3.66,0-1.56.24-4.26.24-5.37,0-1.17-.18-2.1-1.02-2.1-1.08,0-2.04,1.5-2.04,7.32v2.1c0,.99-.48,1.62-2.88,1.62-1.89,0-2.61-.63-2.61-1.5Z"/><path d="M48.66,13.48c0-4.26,2.7-7.17,5.94-7.17,2.52,0,3.42,1.32,4.02,1.32s1.62-1.23,2.73-1.23c.99,0,1.38.6,1.38,1.74s-.36,3.93-.36,6.21c0,3.78,1.68,3.03,1.68,4.17,0,1.23-1.89,2.07-3.6,2.07-2.61,0-1.74-2.19-2.37-2.19s-1.41,2.19-4.38,2.19c-3.15,0-5.04-2.85-5.040-7.11ZM57.36,12.79c0-2.01-.33-3.84-1.56-3.84s-1.74,2.01-1.74,4.35c0,2.550.45,4.11,1.5,4.11,1.11,0,1.8-1.59,1.8-4.62Z"/><path d="M65.73,19.06c0-.42.36-4.29.36-6.45,0-3.69-1.62-3.09-1.62-4.14,0-1.32,2.52-1.98,4.14-1.98,2.52,0,1.44,2.76,2.07,2.76s1.32-2.76,3.84-2.76c1.5,0,2.16.75,2.16,1.92,0,1.62-.6,3.87-1.74,3.87s-1.68-1.56-2.46-1.56c-.51,0-1.38.45-1.38,4.14,0,1.89.12,3.66.12,4.08,0,.51.06,1.62-2.7,1.62-2.1,0-2.79-.63-2.79-1.5Z"/><path d="M83.33,19.28c0-.78.36-4.02.36-7.2v-4.77c0-2.52-1.47-2.25-1.47-3.33,0-1.14,1.89-1.56,4.56-1.56,1.41,0,2.61.09,4.08.09,1.62,0,3.39-.21,4.5-.21,1.5,0,2.01,1.35,2.01,2.82,0,1.23-.24,2.82-1.38,2.82-1.44,0-2.46-2.79-5.1-2.79h-1.2c-.42,0-.6.21-.6.6v4.23c0,.39.18.63.6.63h3.78c.63,0,.84.36.84,1.11,0,1.17-.54,1.77-1.17,1.77h-3.45c-.42,0-.6.24-.6.63v5.16c0,.96-.63,1.65-2.85,1.65s-2.91-.69-2.91-1.65Z"/><path d="M99.23,17.3c0-1.26.24-3.18.24-4.71,0-3.27-1.32-2.76-1.32-3.81,0-1.26,2.31-1.92,3.99-1.92,1.92,0,2.61,1.02,2.61,3,0,1.47-.3,4.83-.3,6.09,0,2.49,1.65,1.89,1.65,3,0,1.2-1.89,2.04-3.72,2.04-1.98,0-3.15-1.08-3.15-3.69Z"/><path d="M98.32,3.02c0-1.64,1.53-3.02,3.61-3.02s3.61,1.38,3.61,3.05-1.56,3.05-3.61,3.05-3.61-1.41-3.61-3.09Z"/><path d="M107.72,19.4c0-.81.45-3.69.45-6.9s-1.62-2.64-1.62-3.69c0-1.32,2.52-1.98,4.14-1.98,2.4,0,1.41,2.04,2.04,2.04s1.53-2.22,4.65-2.22,4.08,2.52,4.08,5.01c0,1.2-.3,3.69-.3,4.56,0,2.19,1.68,1.56,1.68,2.61,0,1.14-1.53,2.16-3.45,2.16-2.13,0-3.39-1.2-3.39-3.66,0-1.56.27-4.26.27-5.37,0-1.17-.18-2.1-1.02-2.1-1.08,0-2.04,1.5-2.04,7.32v2.1c0,.99-.51,1.62-2.88,1.62-1.89,0-2.61-.63-2.61-1.5Z"/><path d="M125.74,18.71c-3.08-3.08-3.05-7.25.15-10.46,2.86-2.86,5.58-2.95,7.34-1.19,1.87,1.87,1.42,4.69-2.31,8.42-.25.25-.25.47-.08.64.91.91,2.21.64,3.37-.53,1.57-1.57,1.46-3.2,2.08-3.82.34-.34.74-.36,1.1,0,.98.98,1.32,4.12-1.68,7.11s-6.83,2.97-9.97-.17ZM129.64,10.73c-1.02-1.02-1.74-1.23-2.35-.62-.74.74-.57,1.97,1.08,3.630.59.59.89.59,1.19.3,1.17-1.17,1.19-2.21.08-3.31Z"/></svg>
+  </div>
+</footer>
+
+
+<div class="cv-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+  <div class="cv-backdrop" data-close></div>
+  <div class="cv-panel">
+    <div class="cv-bar">
+      <p class="cv-bar-title" id="cv-modal-title">Zohar Fine · Resume</p>
+      <a class="cv-download rolling-control" id="cv-download" href="zohar-fine-cv.pdf" download="Zohar-Fine-CV.pdf"><span class="rolling-text"><span>Download PDF</span><span aria-hidden="true">Download PDF</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
+      <button class="cv-close" type="button" data-close aria-label="Close resume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="cv-doc"><img src="img/cv_preview.webp" alt="Zohar Fine resume: Graphic and UI/UX Product Designer" loading="lazy"></div>
+  </div>
+</div>
+
+<div class="flip-tag soft-glow" id="flip-tag" aria-hidden="true">Flip me</div>
+<script src="three.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
