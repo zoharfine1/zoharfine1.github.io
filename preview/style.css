@@ -739,9 +739,9 @@ html:not(.loading) .loader{display:none}
 .loader-svg .l{transform-box:fill-box;transform-origin:50% 100%}
 .loader-svg .st,.loader-svg .dot{transform-box:fill-box;transform-origin:50% 50%}
 @keyframes ld-rise{from{transform:translateY(14px) scale(.8,.7);opacity:0}10%{opacity:1}55%{transform:translateY(-4px) scale(.96,1.08);opacity:1}78%{transform:scale(1.04,.95)}to{transform:none;opacity:1}}
-@keyframes ld-pop{from{transform:scale(0)}60%{transform:scale(1.22)}80%{transform:scale(.93)}to{transform:none}}
+@keyframes ld-pop{from{transform:scale(.25) rotate(-70deg);opacity:0}12%{opacity:1}65%{transform:scale(1.08) rotate(6deg)}to{transform:none;opacity:1}}
 .loader-svg .l,.loader-svg .st{opacity:0}
-.ld-intro .st{animation:ld-pop .6s ease-out both;opacity:1}.ld-intro .l{animation:ld-rise .6s ease-out both}
+.ld-intro .st{animation:ld-pop 1.05s cubic-bezier(.33,1,.68,1) both;opacity:1}.ld-intro .l{animation:ld-rise .6s ease-out both}
 .ld-intro .l0{animation-delay:220ms}.ld-intro .l1{animation-delay:270ms}.ld-intro .l2{animation-delay:320ms}.ld-intro .l3{animation-delay:370ms}.ld-intro .l4{animation-delay:420ms}.ld-intro .l5{animation-delay:470ms}.ld-intro .l6{animation-delay:520ms}.ld-intro .l7{animation-delay:570ms}.ld-intro .l8{animation-delay:620ms}
 .loader-svg.lg-go .l,.loader-svg.lg-go .st,.loader-svg.lg-at .l,.loader-svg.lg-at .st{opacity:1}
 .loader.out{transform:translateY(-100%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
