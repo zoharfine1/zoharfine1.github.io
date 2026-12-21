@@ -47,7 +47,15 @@
   hit.addEventListener('pointermove', (e) => { tag.style.translate = `${e.clientX + 14}px ${e.clientY + 14}px`; });
 
   // when the dropped badge lands, give the pendulum a push
-  if (!reduced) setTimeout(() => { vel += 55; }, 1350);
+  // start the drop only once the badge images are ready (on a slow phone connection it used to finish before the badge was even visible)
+  let dropped = false;
+  const startDrop = () => {
+    if (dropped) return; dropped = true;
+    document.documentElement.classList.add('badge-ready');
+    if (!reduced) setTimeout(() => { vel += 55; }, 1350);
+  };
+  Promise.all([...document.querySelectorAll('#badge img')].map((im) => im.decode().catch(() => {}))).then(startDrop);
+  setTimeout(startDrop, 3500);
 
   /* ---------- 2. scroll scene ---------- */
   // Phases on the scene's 0..1 progress. Everything is done by about[1]; the rest is a calm pause to read.

@@ -651,3 +651,10 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .scroll-cue{display:flex;bottom:max(22px,env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:767px) and (max-height:679px){.scroll-cue{display:none}}
+/* variant D: the role line tucks above PORTFOLIO, behind the badge; title and badge stay put, the rest moves up */
+@media (max-width:767px){
+  .hero-copy{position:relative}
+  .hero-role{position:absolute;left:0;top:-30px;margin:0;z-index:0}
+}
+/* the drop waits until the badge images are decoded (main.js adds .badge-ready) */
+html:not(.badge-ready) .badge-anchor .badge{animation-play-state:paused}
