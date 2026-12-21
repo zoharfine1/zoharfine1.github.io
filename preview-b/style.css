@@ -627,3 +627,9 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .hero-text{margin:30px 0 0;font-size:clamp(24px,7vw,29px);line-height:1.24}
   html.tag-bottom .hero-text{margin:auto 0 28px}
 }
+/* B v4: room for the star after PORTFOLIO, a clearer overlap with the badge */
+@media (max-width:767px){
+  .hero{padding-top:calc(30svh + min(120px,30vw,17svh) * .984 - 13px)}
+  .hero-copy{height:calc(70svh - min(120px,30vw,17svh) * .984 + 13px - 100px)}
+  .hero-title{font-size:clamp(32px,9.8vw,48px)}
+}
