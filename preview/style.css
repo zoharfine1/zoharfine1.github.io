@@ -604,6 +604,35 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
 /* slower film (2026-12-21): longer scroll for My Work on every screen */
 .work-section{height:650svh}
 @media (max-width:767px){.work-section{height:580svh}}
+/* variant B: text left-aligned under the swinging badge, the two buttons side by side at the bottom of the screen */
+@media (max-width:767px){
+  .hero{text-align:left;padding-left:22px;padding-right:22px;padding-top:calc(30svh + min(120px,30vw,17svh) * .99 + 30px)}
+  .hero-title{margin:6px 0 0}
+  .hero-text{margin:14px 0 0;font-size:19px;max-width:none}
+  .hero-actions{position:absolute;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));margin:0;display:flex;flex-wrap:nowrap;gap:10px;justify-content:stretch}
+  .hero-actions .contact-button{flex:1 1 0;justify-content:center;height:50px;padding:0 12px;gap:8px;font-size:15px;margin:0}
+  .hero-actions .contact-button svg{width:18px;height:18px;min-width:0;min-height:0}
+}
+/* B v2: bigger type, evenly spread; the badge's bottom edge dips just over the top of PORTFOLIO */
+@media (max-width:767px){
+  .hero{position:relative;padding-top:calc(30svh + min(120px,30vw,17svh) * .984 - 4px);padding-bottom:0;min-height:100svh;align-items:stretch}
+  .hero-copy{display:flex;flex-direction:column;height:calc(70svh - min(120px,30vw,17svh) * .984 + 4px - 100px)}
+  .hero-title{order:1;margin:0;font-size:clamp(34px,10.8vw,52px);line-height:1}
+  .hero-role{order:2;margin-top:12px;font-size:18px}
+  .hero-text{order:3;margin:auto 0;font-size:clamp(22px,6.2vw,26px);line-height:1.28}
+  .hero-actions{order:4}
+}
+/* B v3: the tagline joins a group. Default: under the headline block. ?t=bottom: just above the buttons */
+@media (max-width:767px){
+  .hero-text{margin:30px 0 0;font-size:clamp(24px,7vw,29px);line-height:1.38}
+  html.tag-bottom .hero-text{margin:auto 0 28px}
+}
+/* B v4: room for the star after PORTFOLIO, a clearer overlap with the badge */
+@media (max-width:767px){
+  .hero{padding-top:calc(30svh + min(120px,30vw,17svh) * .984 - 13px)}
+  .hero-copy{height:calc(70svh - min(120px,30vw,17svh) * .984 + 13px - 100px)}
+  .hero-title{font-size:clamp(32px,9.8vw,48px)}
+}
 
 /* tagline highlight (2026-12-21): the blue part turns from ink to blue, left to right, once, after the text arrives */
 .hero-text .accent .ink{
@@ -616,3 +645,9 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .hero-text .accent .ink{animation:none;background:none;color:var(--primary)}}
 /* menu button: keep it fully on screen below the top edge (was clipped on iPhone) */
 @media (max-width:767px){.menu-trigger{top:calc(14px + env(safe-area-inset-top,0px))}}
+/* variant C: buttons follow the tagline (like desktop); the Scroll cue takes the bottom of the screen */
+@media (max-width:767px){
+  .hero-actions{position:static;order:4;margin:30px 0 0}
+  .scroll-cue{display:flex;bottom:max(22px,env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:767px) and (max-height:679px){.scroll-cue{display:none}}

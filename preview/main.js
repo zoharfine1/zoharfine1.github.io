@@ -15,7 +15,7 @@
   const sheens = document.querySelectorAll('.sheen');
 
   // pendulum (same constants as the original)
-  const STIFFNESS = 14, DAMPING = 1.6, PUSH = 0.035, IDLE_AMP = 1.2;
+  const STIFFNESS = 14, DAMPING = 1.6, PUSH = 0.035, IDLE_AMP = innerWidth < 768 ? 3 : 1.2;
   let angle = 0, vel = 0, lastX = null;
   const spring = (k, d) => ({ v: 0, x: 0, t: 0, k, d });
   const tiltX = spring(120, 14), tiltY = spring(120, 14), flip = spring(70, 11);
