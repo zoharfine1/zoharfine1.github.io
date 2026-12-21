@@ -39,12 +39,30 @@
   };
   const onCv = (x, y) => { if (!flipped) return false; const b = cv.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; };
   hit.addEventListener('click', (e) => {
+    if (dragged) { dragged = false; return; } // a swing, not a tap
     if (onCv(e.clientX, e.clientY)) { openCv(); return; }
     setFlip(!flipped);
   });
   hit.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') tag.classList.add('on'); });
   hit.addEventListener('pointerleave', () => tag.classList.remove('on'));
   hit.addEventListener('pointermove', (e) => { tag.style.translate = `${e.clientX + 14}px ${e.clientY + 14}px`; });
+
+  // touch: drag the badge sideways with a finger to swing it (vertical swipes still scroll the page)
+  let drag = null, dragged = false;
+  hit.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || reduced) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX }; dragged = false;
+  });
+  hit.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.lx; drag.lx = e.clientX;
+    if (Math.abs(e.clientX - drag.x) > 6) dragged = true;
+    vel += dx * 0.5;
+    tiltY.t = Math.max(-18, Math.min(18, (e.clientX - drag.x) * 0.25));
+  });
+  const endDrag = (e) => { if (drag && e.pointerId === drag.id) { drag = null; tiltY.t = 0; } };
+  hit.addEventListener('pointerup', endDrag);
+  hit.addEventListener('pointercancel', endDrag);
 
   // when the dropped badge lands, give the pendulum a push
   // start the drop only once the badge images are ready (on a slow phone connection it used to finish before the badge was even visible)
