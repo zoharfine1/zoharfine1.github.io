@@ -408,7 +408,6 @@
     workTitle.style.transform = `translateY(${(1 - pre) * 60}px)`;
 
     const B = seg(p, W.build), n = ribbon.length;
-    { const fg = document.querySelector('.film-gl'); if (fg) fg.classList.toggle('landing', B > 0.25); } // G2: lift the bottom fade once frames head for the grid
     // the film keeps turning (and slows down) while the images peel off it
     const t = seg(p, W.ribbon) * 0.85 + ease(B) * 0.25;
     const pr = workPath.getBoundingClientRect();
@@ -418,12 +417,12 @@
     if (MODE === 'gl') {
       if (!gl) { caps.forEach((cap) => { cap.style.opacity = 1; cap.style.transform = 'none'; cap.style.pointerEvents = 'auto'; }); built = true; return; }
       if (r.bottom < -50 || r.top > h + 50) return; // off screen: skip the drawing
-      // G2 (phones): bigger frames; the film rises out of a soft fade at the bottom edge instead of a hard cut (style.css)
+      // G (phones): bigger frames, and the spiral sits higher with a flatter pitch so its front loop never crosses the bottom edge
       const cw = (mobile ? 0.6 : 0.31) * w, ch = cw * 0.75;
       // the strip winds up on a tilted spiral; past the end of the curve it turns its back to you and is not drawn,
       // so the images simply slip away behind the bend, with no fading
-      const R = (mobile ? 0.62 : 0.5) * w, P = (mobile ? 0.17 : 0.2) * h, Lr = Math.hypot(R, P), tilt = mobile ? 0.22 : 0.3;
-      const ca = Math.cos(tilt), sa = Math.sin(tilt), zOff = mobile ? 0 : 200, yOff = (mobile ? 0.02 : 0.08) * h;
+      const R = (mobile ? 0.62 : 0.5) * w, P = (mobile ? 0.12 : 0.2) * h, Lr = Math.hypot(R, P), tilt = mobile ? 0.22 : 0.3;
+      const ca = Math.cos(tilt), sa = Math.sin(tilt), zOff = mobile ? -40 : 200, yOff = (mobile ? -0.07 : 0.08) * h;
       // measure against the canvas's own box (on Windows the scrollbar makes it narrower than the window)
       const sr = gl.box(), SW = sr.width, SH = sr.height;
       const offX = pcx - sr.left - SW / 2, offY = pcy - sr.top - SH / 2;
@@ -443,13 +442,16 @@
       };
       const thIn = -Math.PI * 1.0, thEnd = Math.PI * 0.62;
       const sEdgeOut = 0.5 * Math.PI * Lr;
-      const A1r = seg(p, [0, 0.5]), A1 = A1r + 0.12 * Math.sin(2 * Math.PI * A1r);
+      const PRE = mobile ? 0.14 : 0, mapP = (pp) => PRE * 0.5 + pp * (1 - PRE * 0.5); // H: on phones the film is already on screen as the floor arrives
+      const A1r = seg(mapP(p), [0, 0.5]), A1 = A1r + 0.12 * Math.sin(2 * Math.PI * A1r);
       const s0 = lerp(thIn * Lr, thEnd * Lr + 8 * cw, A1);
-      const vis = (th) => (th > thIn && th < thEnd ? 1 : 0);
+      // H (phones): the strip fades in softly where it starts, so no frame ever shows a hard cut
+      const inRamp = (th) => { if (!mobile) return th > thIn ? 1 : 0; const x = Math.min(1, Math.max(0, (th - thIn) / (0.45 * Math.PI))); return x * x * (3 - 2 * x); };
+      const vis = (th) => (th < thEnd ? inRamp(th) : 0);
       // the four project frames don't leave the strip: they keep riding it round to the back of the bend
       // (seen from inside, so they look concave and smaller), slow down there, then come forward into the grid
       const sS = thIn * Lr, sE = thEnd * Lr + 8 * cw;
-      const rideS = (pp) => { const r1 = pp / 0.5; const A = r1 <= 1 ? r1 + 0.12 * Math.sin(2 * Math.PI * r1) : 1 + 1.754 * (r1 - 1); return sS + (sE - sS) * A; };
+      const rideS = (pp) => { const r1 = mapP(pp) / 0.5; const A = r1 <= 1 ? r1 + 0.12 * Math.sin(2 * Math.PI * r1) : 1 + 1.754 * (r1 - 1); return sS + (sE - sS) * A; };
       const thMax = 1.38 * Math.PI, dl = 0.42 * Math.PI, thGo = 0.98 * Math.PI;
       const soft = (th) => { const x = th - (thMax - dl); return x > 0 ? thMax - dl + dl * (1 - Math.exp(-x / dl)) : th; };
       if (!gl.arrive || gl.arrive.key !== SW + 'x' + SH) { // when each project frame reaches the back of the bend
@@ -484,7 +486,7 @@
           const u = c / GLSEG, f = at(sLeft + u * cw), U = down(f.t);
           let tx = f.p[0] - U[0] * ch / 2, ty = f.p[1] - U[1] * ch / 2, tz = f.p[2] - U[2] * ch / 2;
           let bx = f.p[0] + U[0] * ch / 2, by = f.p[1] + U[1] * ch / 2, bz = f.p[2] + U[2] * ch / 2;
-          let a = g0 >= 0 ? (f.th > thIn ? 1 : 0) : vis(f.th);
+          let a = g0 >= 0 ? inRamp(f.th) : vis(f.th);
           if (cr) {
             // from its curved spot behind the bend straight into the cell, unbending on the way
             // at the back the strip runs right to left and we see the frame's reverse side (the shader un-mirrors it),
