@@ -624,7 +624,7 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
 }
 /* B v3: the tagline joins a group. Default: under the headline block. ?t=bottom: just above the buttons */
 @media (max-width:767px){
-  .hero-text{margin:30px 0 0;font-size:clamp(24px,7vw,29px);line-height:1.24}
+  .hero-text{margin:30px 0 0;font-size:clamp(24px,7vw,29px);line-height:1.38}
   html.tag-bottom .hero-text{margin:auto 0 28px}
 }
 /* B v4: room for the star after PORTFOLIO, a clearer overlap with the badge */
