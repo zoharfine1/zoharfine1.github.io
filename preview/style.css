@@ -614,3 +614,5 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
 @keyframes mark-ink{to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){
   .hero-text .accent .ink{animation:none;background:none;color:var(--primary)}}
+/* menu button: keep it fully on screen below the top edge (was clipped on iPhone) */
+@media (max-width:767px){.menu-trigger{top:calc(14px + env(safe-area-inset-top,0px))}}

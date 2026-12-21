@@ -15,7 +15,7 @@
   const sheens = document.querySelectorAll('.sheen');
 
   // pendulum (same constants as the original)
-  const STIFFNESS = 14, DAMPING = 1.6, PUSH = 0.035, IDLE_AMP = 1.2;
+  const STIFFNESS = 14, DAMPING = 1.6, PUSH = 0.035, IDLE_AMP = innerWidth < 768 ? 3 : 1.2;
   let angle = 0, vel = 0, lastX = null;
   const spring = (k, d) => ({ v: 0, x: 0, t: 0, k, d });
   const tiltX = spring(120, 14), tiltY = spring(120, 14), flip = spring(70, 11);
@@ -52,7 +52,7 @@
   /* ---------- 2. scroll scene ---------- */
   // Phases on the scene's 0..1 progress. Everything is done by about[1]; the rest is a calm pause to read.
   const DESK = { cue: [0, 0.05], role: [0.03, 0.15], title: [0.05, 0.18], text: [0.07, 0.21], actions: [0.09, 0.24], badge: [0.12, 0.46], about: [0.44, 0.7] };
-  const MOB = { ...DESK, badge: [0.13, 0.34], about: [0.44, 0.7] };
+  const MOB = { ...DESK, role: [0.02, 0.12], title: [0.03, 0.14], text: [0.04, 0.16], actions: [0.05, 0.18], badge: [0.12, 0.34], about: [0.24, 0.58] };
   const scene = $('scene'), anchor = $('badge-anchor'), about = $('about');
   const aboutTitle = about.querySelector('h2'), aboutText = about.querySelector('.about-card p');
   const howTitle = about.querySelector('.how-title'), steps = about.querySelectorAll('.step');
@@ -79,8 +79,8 @@
     // hero lines lift away one after another
     for (const [k, el] of exits) {
       const e = seg(p, T[k]);
-      el.style.transform = e ? `translateY(${-180 * e}px)` : '';
-      el.style.opacity = e ? 1 - e : '';
+      el.style.transform = e ? `translateY(${(mobile ? -0.12 * h : -180) * e}px)` : '';
+      el.style.opacity = e ? 1 - Math.min(1, e * (mobile ? 1.6 : 1)) : '';
       el.style.visibility = e >= 1 ? 'hidden' : '';
     }
     // phones and tablets: the logo glides away so the falling lanyard has the top of the screen
@@ -111,10 +111,15 @@
       const short = h < 760, endScale = short ? 0.85 : 1;
       const end = h * (short ? 0.34 : 0.44) - (short ? 14 : w < 350 ? 76 : 48) - endScale * (cardH + cardOffset);
       const centre = h * 0.47 - 1.4 * (cardOffset + cardH / 2);
+      // variant A2: the badge is the hero image from the start, big and centred like a poster
+      const eio = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
+      const s0 = 1.2, heroTop = h * 0.3 - s0 * (cardOffset + cardH / 2);
       left = (w - bw) / 2;
-      top = b < 1 ? lerp(start, centre, b) : lerp(centre, end, a);
-      scale = lerp(1.4, endScale, a);
-      anchor.style.visibility = raw <= T.badge[0] ? 'hidden' : '';
+      // A3: one continuous move, straight from the hero pose to its place above About (no detour through the centre)
+      const m = eio(seg(p, [0.03, 0.6]));
+      top = lerp(heroTop, end, m);
+      scale = lerp(s0, endScale, m);
+      anchor.style.visibility = '';
     }
     const baseRot = b < 0.5 ? -3 * (b / 0.5) : -3 * (1 - (b - 0.5) / 0.5);
     anchor.style.left = left + 'px';
