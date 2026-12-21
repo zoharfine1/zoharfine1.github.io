@@ -449,8 +449,8 @@ body.cv-open{overflow:hidden}
 .g-cap,.g-hover{z-index:20}
 /* G2b: no hand-off, the WebGL image stays; the column carries the shadow */
 .g-cell{transition:none;box-shadow:none}
-.g-col{border-radius:18px;box-shadow:0 22px 50px -24px rgb(20 20 20 / calc(.45 * var(--land,0)))}
-@media (max-width:767px){.g-col{box-shadow:none}}
+/* her call 2026-12-21: no shadow under the project images at all */
+.g-col{border-radius:18px;box-shadow:none}
 
 /* ===== hover ideas (demo) ===== */
 .g-hover{overflow:hidden;background:none;transition:opacity .3s ease}
