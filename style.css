@@ -686,3 +686,13 @@ html:not(.badge-ready) .badge-anchor .badge{animation-play-state:paused}
 p,h2,h3,li,.hero-text,.ft-copy{text-wrap:pretty}
 /* About paragraph: plain line breaking (Safari's "pretty" made its lines look uneven); the last two words still stay together */
 .about-card p{text-wrap:wrap;text-wrap-style:auto}
+/* footer on phones (her calls 2026-12-21): finger-size links, fits short phones, the name bleeds off by a third */
+@media (max-width:767px){
+  .ft-links a{padding:12px 8px;margin:-12px -8px;min-height:44px;align-items:center;box-sizing:border-box}
+  .ft-logo{margin-bottom:-5.08%} /* viewBox 138.08 x 21.05: a third of the letters' height */
+}
+@media (max-width:767px) and (max-height:760px){
+  .ft-portrait{width:min(66vw,300px,calc((100svh - 430px) * .75))}
+  .ft-content{gap:24px}
+  .ft-links{margin-top:20px}
+}
