@@ -39,12 +39,30 @@
   };
   const onCv = (x, y) => { if (!flipped) return false; const b = cv.getBoundingClientRect(); return x >= b.left && x <= b.right && y >= b.top && y <= b.bottom; };
   hit.addEventListener('click', (e) => {
+    if (dragged) { dragged = false; return; } // a swing, not a tap
     if (onCv(e.clientX, e.clientY)) { openCv(); return; }
     setFlip(!flipped);
   });
   hit.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') tag.classList.add('on'); });
   hit.addEventListener('pointerleave', () => tag.classList.remove('on'));
   hit.addEventListener('pointermove', (e) => { tag.style.translate = `${e.clientX + 14}px ${e.clientY + 14}px`; });
+
+  // touch: drag the badge sideways with a finger to swing it (vertical swipes still scroll the page)
+  let drag = null, dragged = false;
+  hit.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || reduced) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX }; dragged = false;
+  });
+  hit.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.lx; drag.lx = e.clientX;
+    if (Math.abs(e.clientX - drag.x) > 6) dragged = true;
+    vel += dx * 0.5;
+    tiltY.t = Math.max(-18, Math.min(18, (e.clientX - drag.x) * 0.25));
+  });
+  const endDrag = (e) => { if (drag && e.pointerId === drag.id) { drag = null; tiltY.t = 0; } };
+  hit.addEventListener('pointerup', endDrag);
+  hit.addEventListener('pointercancel', endDrag);
 
   // when the dropped badge lands, give the pendulum a push
   // start the drop only once the badge images are ready (on a slow phone connection it used to finish before the badge was even visible)
@@ -60,7 +78,7 @@
   /* ---------- 2. scroll scene ---------- */
   // Phases on the scene's 0..1 progress. Everything is done by about[1]; the rest is a calm pause to read.
   const DESK = { cue: [0, 0.05], role: [0.03, 0.15], title: [0.05, 0.18], text: [0.07, 0.21], actions: [0.09, 0.24], badge: [0.12, 0.46], about: [0.44, 0.7] };
-  const MOB = { ...DESK, role: [0.02, 0.12], title: [0.03, 0.14], text: [0.04, 0.16], actions: [0.05, 0.18], badge: [0.12, 0.34], about: [0.24, 0.58] };
+  const MOB = { ...DESK, role: [0.02, 0.12], title: [0.03, 0.14], text: [0.04, 0.16], actions: [0.05, 0.18], badge: [0.12, 0.34], about: [0.12, 0.46] };
   const scene = $('scene'), anchor = $('badge-anchor'), about = $('about');
   const aboutTitle = about.querySelector('h2'), aboutText = about.querySelector('.about-card p');
   const howTitle = about.querySelector('.how-title'), steps = about.querySelectorAll('.step');
@@ -116,15 +134,16 @@
       const cardOffset = bw * 844 / 372, cardH = bw * 610 / 372;
       const start = -h - bw * 1454 / 372;
       // short phones: the badge ends smaller and higher so About + "How I work" fit below it
-      const short = h < 760, endScale = short ? 0.85 : 1;
-      const end = h * (short ? 0.34 : 0.44) - (short ? 14 : w < 350 ? 76 : 48) - endScale * (cardH + cardOffset);
+      // E: the badge ends a bit smaller and its bottom edge rests over the top of the About card
+      const short = h < 760, endScale = short ? 0.7 : 0.8;
+      const end = about.offsetTop + 16 - endScale * (cardH + cardOffset);
       const centre = h * 0.47 - 1.4 * (cardOffset + cardH / 2);
       // variant A2: the badge is the hero image from the start, big and centred like a poster
       const eio = (v) => (v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2);
       const s0 = 1.2, heroTop = h * 0.3 - s0 * (cardOffset + cardH / 2);
       left = (w - bw) / 2;
       // A3: one continuous move, straight from the hero pose to its place above About (no detour through the centre)
-      const m = eio(seg(p, [0.03, 0.6]));
+      const m = eio(seg(p, [0.03, 0.5]));
       top = lerp(heroTop, end, m);
       scale = lerp(s0, endScale, m);
       anchor.style.visibility = '';
@@ -136,7 +155,7 @@
 
     // About card rises, then its title and text follow
     about.style.visibility = a > 0 ? 'visible' : 'hidden';
-    about.style.opacity = a;
+    about.style.opacity = mobile ? Math.min(1, a * 4) : a; // phones: full brand blue fast, then it only rises
     about.style.transform = `translateY(${(1 - a) * 180}px) scale(${0.96 + 0.04 * a})`;
     const t1 = seg(a, [0.25, 0.6]), t2 = seg(a, [0.4, 0.8]);
     aboutTitle.style.opacity = t1; aboutTitle.style.transform = `translateY(${(1 - t1) * 24}px)`;
@@ -790,4 +809,21 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
   if(!('IntersectionObserver' in window)){ft.classList.add('in');return}
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){ft.classList.add('in');io.disconnect()}})},{threshold:.18});
   io.observe(ft);
+})();
+
+/* phones: the hero buttons span exactly the width of the word PORTFOLIO */
+(function(){
+  const t=document.querySelector('.hero-title-word'); if(!t) return;
+  const h1=t.parentElement, root=document.documentElement;
+  const set=()=>{
+    if(innerWidth<768){
+      // F: size PORTFOLIO so the word plus its star (which hangs .54em past the O) fill the text column
+      root.style.removeProperty('--title-fs');
+      const fs=parseFloat(getComputedStyle(h1).fontSize), k=t.getBoundingClientRect().width/fs;
+      const avail=h1.parentElement.clientWidth;
+      root.style.setProperty('--title-fs', Math.min(72, avail/(k+0.56))+'px');
+    } else root.style.removeProperty('--title-fs');
+    root.style.setProperty('--title-w', t.getBoundingClientRect().width+'px');
+  };
+  set(); addEventListener('resize', set); if(document.fonts) document.fonts.ready.then(set);
 })();
