@@ -276,7 +276,9 @@
   // "Full Project" pages are not written yet: say so instead of doing nothing
   const toast = $('soon-toast'); let toastTimer = 0;
   const names = ['Smartmove', 'Arkia', 'Hatzrif', 'Pulp Fiction'];
+  const slugs = ['smartmove', 'arkia', 'hatzrif', 'pulp-fiction'];
   const soon = (k) => {
+    if (k >= 0 && slugs[k]) { location.href = 'project.html?p=' + slugs[k]; return; }
     toast.textContent = (k >= 0 ? names[k] + ': f' : 'F') + 'ull case study coming soon ✦';
     toast.classList.add('on'); clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
