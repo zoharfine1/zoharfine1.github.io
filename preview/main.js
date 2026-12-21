@@ -810,3 +810,10 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){ft.classList.add('in');io.disconnect()}})},{threshold:.18});
   io.observe(ft);
 })();
+
+/* phones: the hero buttons span exactly the width of the word PORTFOLIO */
+(function(){
+  const t=document.querySelector('.hero-title-word'); if(!t) return;
+  const set=()=>document.documentElement.style.setProperty('--title-w', t.getBoundingClientRect().width+'px');
+  set(); addEventListener('resize', set); if(document.fonts) document.fonts.ready.then(set);
+})();
