@@ -601,3 +601,6 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .scroll-cue{display:none}
 }
 @media (max-width:767px){.logo-link{display:none}}
+/* slower film (2026-12-21): longer scroll for My Work on every screen */
+.work-section{height:650svh}
+@media (max-width:767px){.work-section{height:580svh}}

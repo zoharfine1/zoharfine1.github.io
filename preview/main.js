@@ -52,7 +52,7 @@
   /* ---------- 2. scroll scene ---------- */
   // Phases on the scene's 0..1 progress. Everything is done by about[1]; the rest is a calm pause to read.
   const DESK = { cue: [0, 0.05], role: [0.03, 0.15], title: [0.05, 0.18], text: [0.07, 0.21], actions: [0.09, 0.24], badge: [0.12, 0.46], about: [0.44, 0.7] };
-  const MOB = { ...DESK, badge: [0.12, 0.34], about: [0.32, 0.62] };
+  const MOB = { ...DESK, role: [0.02, 0.12], title: [0.03, 0.14], text: [0.04, 0.16], actions: [0.05, 0.18], badge: [0.12, 0.34], about: [0.24, 0.58] };
   const scene = $('scene'), anchor = $('badge-anchor'), about = $('about');
   const aboutTitle = about.querySelector('h2'), aboutText = about.querySelector('.about-card p');
   const howTitle = about.querySelector('.how-title'), steps = about.querySelectorAll('.step');
@@ -79,7 +79,7 @@
     // hero lines lift away one after another
     for (const [k, el] of exits) {
       const e = seg(p, T[k]);
-      el.style.transform = e ? `translateY(${-180 * e}px)` : '';
+      el.style.transform = e ? `translateY(${(mobile ? -24 : -180) * e}px)` : '';
       el.style.opacity = e ? 1 - e : '';
       el.style.visibility = e >= 1 ? 'hidden' : '';
     }
@@ -116,7 +116,7 @@
       const s0 = 1.2, heroTop = h * 0.3 - s0 * (cardOffset + cardH / 2);
       left = (w - bw) / 2;
       // A3: one continuous move, straight from the hero pose to its place above About (no detour through the centre)
-      const m = eio(seg(p, [0.14, 0.62]));
+      const m = eio(seg(p, [0.03, 0.6]));
       top = lerp(heroTop, end, m);
       scale = lerp(s0, endScale, m);
       anchor.style.visibility = '';

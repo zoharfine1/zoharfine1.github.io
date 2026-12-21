@@ -591,3 +591,6 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .ft-star{left:50%;top:-16%;width:62%}
   .ft-logo{width:100%;margin:16px 0 -3.5%}
 }
+/* slower film (2026-12-21): longer scroll for My Work on every screen */
+.work-section{height:650svh}
+@media (max-width:767px){.work-section{height:580svh}}
