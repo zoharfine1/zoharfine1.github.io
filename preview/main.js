@@ -276,9 +276,7 @@
   // "Full Project" pages are not written yet: say so instead of doing nothing
   const toast = $('soon-toast'); let toastTimer = 0;
   const names = ['Smartmove', 'Arkia', 'Hatzrif', 'Pulp Fiction'];
-  const slugs = ['smartmove', 'arkia', 'hatzrif', 'pulp-fiction'];
   const soon = (k) => {
-    if (k >= 0 && slugs[k]) { location.href = 'project.html?p=' + slugs[k]; return; }
     toast.textContent = (k >= 0 ? names[k] + ': f' : 'F') + 'ull case study coming soon ✦';
     toast.classList.add('on'); clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
@@ -846,4 +844,58 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
       if(/\S/.test(trimmed) && trimmed.length>1) return; // a single longer word in its own node: leave it
     }
   });
+})();
+
+/* logo hover animation: plays every time the pointer (or keyboard focus) enters the logo */
+(function(){
+  const link=document.querySelector('.logo-link'); if(!link) return;
+  const svg=link.querySelector('.logo-svg');
+  const q=new URLSearchParams(location.search).get('logo');
+  const mode=['1','2','3','4'].includes(q)?q:'3';
+  document.documentElement.dataset.lg=mode;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t=0, hover=false, state='';
+  const set=c=>{ svg.classList.remove('lg-'+state); state=c; if(c) svg.classList.add('lg-'+c); };
+  const restart=c=>{ set(''); void svg.getBoundingClientRect(); set(c); };
+  // 3: one trip at a time; when it ends it checks whether the pointer is still on
+  const step=()=>{
+    clearTimeout(t);
+    if(state==='go'||state==='back') return;
+    const want=hover?'at':'';
+    if(state===want) return;
+    if(still){ set(want); return; }
+    set(want==='at'?'go':'back');
+    t=setTimeout(()=>{ set(want); t=setTimeout(step,120); },1000);
+  };
+  const enter=()=>{
+    hover=true;
+    if(mode==='1'){ if(state!=='play'){ restart('play'); clearTimeout(t); t=setTimeout(()=>set(''),1100); } }
+    else if(mode==='2'){ set('on'); }
+    else if(mode==='3'){ step(); }
+    else { if(state!=='blink'){ restart('blink'); clearTimeout(t); t=setTimeout(()=>set(''),560); } }
+  };
+  const leave=()=>{
+    hover=false;
+    if(mode==='2') set('off');
+    else if(mode==='3') step();
+  };
+  link.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch') enter(); });
+  link.addEventListener('pointerleave',e=>{ if(e.pointerType!=='touch') leave(); });
+  link.addEventListener('focus',enter); link.addEventListener('blur',leave);
+  if(mode!=='4'||still) return;
+  // 4: the o looks toward the pointer, letters near it lift a little
+  const look=svg.querySelector('.look'), star=svg.querySelector('.sx'), ls=[...svg.querySelectorAll('.l')];
+  const centers=[52,67.9,84.2,100.8,115,134.3,146.6,159.2,175.2];
+  let raf=0, mx=null, my=null;
+  const aim=()=>{
+    raf=0;
+    const r=svg.getBoundingClientRect(); if(!r.width) return;
+    const k=182.6/r.width, px=(mx-r.left)*k, py=(my-r.top)*k;
+    let a=Math.atan2(py-19.6,px-67.9)*180/Math.PI-45; while(a>90)a-=180; while(a<-90)a+=180;
+    look.style.transform='rotate('+a.toFixed(1)+'deg)';
+    const dx=px-16.4, dy=py-16.6, m=Math.hypot(dx,dy)||1, f=Math.min(3,m/6);
+    star.style.transform='translate('+(dx/m*f).toFixed(2)+'px,'+(dy/m*f).toFixed(2)+'px)';
+    ls.forEach((l,i)=>{ const up=py>-12&&py<46?4.5*Math.exp(-Math.pow((px-centers[i])/15,2)):0; l.style.transform=up>.05?'translateY('+(-up).toFixed(2)+'px)':''; });
+  };
+  addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; mx=e.clientX; my=e.clientY; if(!raf) raf=requestAnimationFrame(aim); },{passive:true});
 })();
