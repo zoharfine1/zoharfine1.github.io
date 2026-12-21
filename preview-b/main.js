@@ -417,11 +417,12 @@
     if (MODE === 'gl') {
       if (!gl) { caps.forEach((cap) => { cap.style.opacity = 1; cap.style.transform = 'none'; cap.style.pointerEvents = 'auto'; }); built = true; return; }
       if (r.bottom < -50 || r.top > h + 50) return; // off screen: skip the drawing
-      const cw = (mobile ? 0.5 : 0.31) * w, ch = cw * 0.75;
+      // G (phones): bigger frames, and the spiral sits higher with a flatter pitch so its front loop never crosses the bottom edge
+      const cw = (mobile ? 0.6 : 0.31) * w, ch = cw * 0.75;
       // the strip winds up on a tilted spiral; past the end of the curve it turns its back to you and is not drawn,
       // so the images simply slip away behind the bend, with no fading
-      const R = (mobile ? 0.62 : 0.5) * w, P = (mobile ? 0.17 : 0.2) * h, Lr = Math.hypot(R, P), tilt = mobile ? 0.22 : 0.3;
-      const ca = Math.cos(tilt), sa = Math.sin(tilt), zOff = mobile ? 0 : 200, yOff = (mobile ? 0.02 : 0.08) * h;
+      const R = (mobile ? 0.62 : 0.5) * w, P = (mobile ? 0.12 : 0.2) * h, Lr = Math.hypot(R, P), tilt = mobile ? 0.22 : 0.3;
+      const ca = Math.cos(tilt), sa = Math.sin(tilt), zOff = mobile ? -40 : 200, yOff = (mobile ? -0.07 : 0.08) * h;
       // measure against the canvas's own box (on Windows the scrollbar makes it narrower than the window)
       const sr = gl.box(), SW = sr.width, SH = sr.height;
       const offX = pcx - sr.left - SW / 2, offY = pcy - sr.top - SH / 2;
@@ -826,4 +827,20 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
     root.style.setProperty('--title-w', t.getBoundingClientRect().width+'px');
   };
   set(); addEventListener('resize', set); if(document.fonts) document.fonts.ready.then(set);
+})();
+
+/* no orphans: join the last two words of every paragraph with a non-breaking space,
+   so a single word never sits alone on the last line (works in every browser) */
+(function(){
+  const els=document.querySelectorAll('p, h2, h3, li, .hero-text');
+  els.forEach(el=>{
+    if((el.textContent.trim().split(/\s+/).length)<4) return;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const nodes=[]; let n;
+    while((n=w.nextNode())) nodes.push(n);
+    for(let i=nodes.length-1;i>=0;i--){
+      const t=nodes[i].nodeValue, trimmed=t.replace(/\s+$/,''), k=trimmed.lastIndexOf(' ');
+      if(k>0){ nodes[i].nodeValue=trimmed.slice(0,k)+'\u00A0'+t.slice(k+1); return; }
+      if(/\S/.test(trimmed) && trimmed.length>1) return; // a single longer word in its own node: leave it
+    }
+  });
 })();

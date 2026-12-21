@@ -408,6 +408,7 @@
     workTitle.style.transform = `translateY(${(1 - pre) * 60}px)`;
 
     const B = seg(p, W.build), n = ribbon.length;
+    { const fg = document.querySelector('.film-gl'); if (fg) fg.classList.toggle('landing', B > 0.25); } // G2: lift the bottom fade once frames head for the grid
     // the film keeps turning (and slows down) while the images peel off it
     const t = seg(p, W.ribbon) * 0.85 + ease(B) * 0.25;
     const pr = workPath.getBoundingClientRect();
@@ -417,7 +418,8 @@
     if (MODE === 'gl') {
       if (!gl) { caps.forEach((cap) => { cap.style.opacity = 1; cap.style.transform = 'none'; cap.style.pointerEvents = 'auto'; }); built = true; return; }
       if (r.bottom < -50 || r.top > h + 50) return; // off screen: skip the drawing
-      const cw = (mobile ? 0.5 : 0.31) * w, ch = cw * 0.75;
+      // G2 (phones): bigger frames; the film rises out of a soft fade at the bottom edge instead of a hard cut (style.css)
+      const cw = (mobile ? 0.6 : 0.31) * w, ch = cw * 0.75;
       // the strip winds up on a tilted spiral; past the end of the curve it turns its back to you and is not drawn,
       // so the images simply slip away behind the bend, with no fading
       const R = (mobile ? 0.62 : 0.5) * w, P = (mobile ? 0.17 : 0.2) * h, Lr = Math.hypot(R, P), tilt = mobile ? 0.22 : 0.3;
@@ -814,6 +816,32 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
 /* phones: the hero buttons span exactly the width of the word PORTFOLIO */
 (function(){
   const t=document.querySelector('.hero-title-word'); if(!t) return;
-  const set=()=>document.documentElement.style.setProperty('--title-w', t.getBoundingClientRect().width+'px');
+  const h1=t.parentElement, root=document.documentElement;
+  const set=()=>{
+    if(innerWidth<768){
+      // F: size PORTFOLIO so the word plus its star (which hangs .54em past the O) fill the text column
+      root.style.removeProperty('--title-fs');
+      const fs=parseFloat(getComputedStyle(h1).fontSize), k=t.getBoundingClientRect().width/fs;
+      const avail=h1.parentElement.clientWidth;
+      root.style.setProperty('--title-fs', Math.min(72, avail/(k+0.56))+'px');
+    } else root.style.removeProperty('--title-fs');
+    root.style.setProperty('--title-w', t.getBoundingClientRect().width+'px');
+  };
   set(); addEventListener('resize', set); if(document.fonts) document.fonts.ready.then(set);
+})();
+
+/* no orphans: join the last two words of every paragraph with a non-breaking space,
+   so a single word never sits alone on the last line (works in every browser) */
+(function(){
+  const els=document.querySelectorAll('p, h2, h3, li, .hero-text');
+  els.forEach(el=>{
+    if((el.textContent.trim().split(/\s+/).length)<4) return;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const nodes=[]; let n;
+    while((n=w.nextNode())) nodes.push(n);
+    for(let i=nodes.length-1;i>=0;i--){
+      const t=nodes[i].nodeValue, trimmed=t.replace(/\s+$/,''), k=trimmed.lastIndexOf(' ');
+      if(k>0){ nodes[i].nodeValue=trimmed.slice(0,k)+'\u00A0'+t.slice(k+1); return; }
+      if(/\S/.test(trimmed) && trimmed.length>1) return; // a single longer word in its own node: leave it
+    }
+  });
 })();

@@ -677,3 +677,15 @@ html:not(.badge-ready) .badge-anchor .badge{animation-play-state:paused}
   .hero-actions{width:var(--title-w,auto);max-width:100%;gap:10px}
   .hero-actions .contact-button{flex:1 1 0;justify-content:center;padding:0 8px;gap:6px;font-size:14px}
 }
+/* F: PORTFOLIO (with its star) and the tagline run the full width of the phone, no empty band on the right */
+@media (max-width:767px){
+  .hero-title{font-size:var(--title-fs,clamp(32px,9.8vw,48px))}
+  .hero-text{text-wrap:pretty;max-width:none;padding-right:2px}
+}
+/* no lonely last word: browsers that support it balance the last lines (main.js also glues the last two words) */
+p,h2,h3,li,.hero-text,.ft-copy{text-wrap:pretty}
+/* About paragraph: plain line breaking (Safari's "pretty" made its lines look uneven); the last two words still stay together */
+.about-card p{text-wrap:wrap;text-wrap-style:auto}
+/* G2: on phones the film emerges from a soft fade at the bottom edge, never a hard cut */
+@media (max-width:767px){.film-gl{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 18%);mask-image:linear-gradient(to top,transparent 0,#000 18%)}}
+@media (max-width:767px){.film-gl.landing{-webkit-mask-image:none;mask-image:none}}
