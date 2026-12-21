@@ -731,3 +731,24 @@ html[data-lg="4"] .logo-svg .l,html[data-lg="4"] .logo-svg .sx{transition:transf
 @keyframes lg-peek{0%{transform:scale(.7)}45%{transform:scale(1.14) rotate(14deg)}100%{transform:none}}
 .lg-blink .lid{animation:lg-blink .26s ease-in-out 2}.lg-blink .st{animation:lg-peek .5s ease-out both}
 @media (prefers-reduced-motion:reduce){.logo-svg *{animation:none!important;transition:none!important}}
+
+/* loading screen: the logo builds itself, the star jumps onto the i, then the sand curtain lifts */
+.loader{position:fixed;inset:0;z-index:1000;background:var(--background);display:flex;align-items:center;justify-content:center;will-change:transform}
+html:not(.loading) .loader{display:none}
+.loader-svg{width:min(72vw,440px);height:auto;overflow:visible;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .5s ease}
+.loader-svg .l{transform-box:fill-box;transform-origin:50% 100%}
+.loader-svg .st,.loader-svg .dot{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes ld-rise{from{transform:translateY(16px) scale(.5,.3);opacity:0}55%{transform:translateY(-4px) scale(.94,1.1);opacity:1}78%{transform:scale(1.06,.93)}to{transform:none;opacity:1}}
+@keyframes ld-pop{from{transform:scale(0)}60%{transform:scale(1.22)}80%{transform:scale(.93)}to{transform:none}}
+.loader-svg .l,.loader-svg .st{opacity:0}
+.ld-intro .st{animation:ld-pop .6s ease-out both;opacity:1}.ld-intro .l{animation:ld-rise .6s ease-out both}
+.ld-intro .l0{animation-delay:220ms}.ld-intro .l1{animation-delay:270ms}.ld-intro .l2{animation-delay:320ms}.ld-intro .l3{animation-delay:370ms}.ld-intro .l4{animation-delay:420ms}.ld-intro .l5{animation-delay:470ms}.ld-intro .l6{animation-delay:520ms}.ld-intro .l7{animation-delay:570ms}.ld-intro .l8{animation-delay:620ms}
+.loader-svg.lg-go .l,.loader-svg.lg-go .st,.loader-svg.lg-at .l,.loader-svg.lg-at .st{opacity:1}
+.loader.out{transform:translateY(-100%);transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.loader.out .loader-svg{transform:translateY(30vh);opacity:0}
+/* everything on the page waits under the curtain */
+html.loading .enter,html.loading .scroll-cue img,html.loading .hero-text .accent .ink,html.loading .badge-anchor .badge{animation-play-state:paused}
+html.loading body{overflow:hidden}
+/* once the star leaves, the word slides to the true centre */
+.loader-svg.lg-go,.loader-svg.lg-at{transform:translateX(-12.2%)}
+.loader.out .loader-svg{transform:translateX(-12.2%) translateY(30vh)}

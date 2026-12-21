@@ -1,3 +1,22 @@
+/* loading screen (runs first; the badge drop waits for window.__loader) */
+window.__loader = new Promise((done) => {
+  const html = document.documentElement, box = document.querySelector('.loader');
+  if (!box || !html.classList.contains('loading')) { done(); return; }
+  try { sessionStorage.setItem('zf-loaded', '1'); } catch (e) {}
+  const svg = box.querySelector('.loader-svg');
+  const loaded = new Promise((r) => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); setTimeout(r, 4000); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  svg.classList.add('ld-intro');
+  wait(1250).then(() => { svg.classList.replace('ld-intro', 'lg-go'); return wait(1000); })
+    .then(() => { svg.classList.replace('lg-go', 'lg-at'); return Promise.all([loaded, wait(350)]); })
+    .then(() => {
+      scrollTo(0, 0);
+      box.classList.add('out');
+      html.classList.remove('loading');
+      done();
+      setTimeout(() => box.remove(), 1000);
+    });
+});
 // Zohar Fine portfolio v3
 // 1. ID badge physics (ported from the Lovable IdBadge component)
 // 2. Floors 1+2 scroll scene (ported from ScrollPortfolio): hero leaves, badge travels, About rises
@@ -72,8 +91,10 @@
     document.documentElement.classList.add('badge-ready');
     if (!reduced) setTimeout(() => { vel += 55; }, 1350);
   };
-  Promise.all([...document.querySelectorAll('#badge img')].map((im) => im.complete ? 0 : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }))).then(startDrop);
-  setTimeout(startDrop, 2500);
+  window.__loader.then(() => {
+    Promise.all([...document.querySelectorAll('#badge img')].map((im) => im.complete ? 0 : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }))).then(startDrop);
+    setTimeout(startDrop, 2500);
+  });
 
   /* ---------- 2. scroll scene ---------- */
   // Phases on the scene's 0..1 progress. Everything is done by about[1]; the rest is a calm pause to read.
