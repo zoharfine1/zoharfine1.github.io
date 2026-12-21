@@ -16,7 +16,7 @@
 /* progress bar (phones and tablets) */
 .cs-progress{position:fixed;inset:0 0 auto;height:3px;z-index:320;pointer-events:none}
 .cs-progress span{display:block;height:100%;background:var(--brand);transform-origin:0 50%;transform:scaleX(0)}
-@media (min-width:1024px){.cs-progress{display:none}}
+@media (min-width:760px){.cs-progress{display:none}}
 
 /* split layout: sticky index (left quarter) + content (desktop) */
 .cs-body{width:var(--w);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:clamp(28px,3.4vw,64px)}
@@ -32,7 +32,8 @@
 .cs-index a:hover{color:var(--foreground)}
 .cs-index a[aria-current]{color:var(--foreground);font-weight:600;translate:6px 0}
 .cs-index a[aria-current] .n{color:var(--bacc)}
-@media (max-width:1023px){.cs-body{display:block}.cs-aside{display:none}.cs-body .cs-sec{width:auto}}
+@media (max-width:759px){.cs-body{display:block}.cs-aside{display:none}.cs-body .cs-sec{width:auto}}
+@media (min-width:760px) and (max-width:1023px){.cs-body{grid-template-columns:minmax(150px,1fr) minmax(0,3fr);column-gap:28px}.cs-index a{font-size:14px}.cs-cards3{grid-template-columns:1fr}.cs-phases{grid-template-columns:1fr 1fr}.cs-more-lists{grid-template-columns:1fr}}
 
 /* ---------- hero ---------- */
 .cs-hero{padding-top:calc(clamp(40px,2.5vw,46px) + clamp(12px,1.8vw,34px) * 2 + 3vh)}

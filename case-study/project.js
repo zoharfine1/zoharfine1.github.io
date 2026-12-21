@@ -67,8 +67,8 @@
       <div class="cs-split">
         <p class="cs-text rv" style="--o:2">${t(r.text)}</p>
         <ol class="cs-insights">${(r.insights || []).map((s, i) => typeof s === 'string'
-          ? `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span><p>${t(s)}</p></li>`
-          : `<li class="rv rich" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span><div>${s.stat ? `<b class="font-wide">${esc(s.stat)}</b>` : ''}<h3>${t(s.title)}</h3>${s.text ? `<p>${t(s.text)}</p>` : ''}</div></li>`).join('')}</ol>
+          ? `<li class="rv" style="--o:${i + 2}"><p>${t(s)}</p></li>`
+          : `<li class="rv rich" style="--o:${i + 2}"><div>${s.stat ? `<b class="font-wide">${esc(s.stat)}</b>` : ''}<h3>${t(s.title)}</h3>${s.text ? `<p>${t(s.text)}</p>` : ''}</div></li>`).join('')}</ol>
       ${r.source ? `<p class="cs-source rv">${esc(r.source)}</p>` : ''}
       </div>
       ${more(r.more, 'more-research')}
