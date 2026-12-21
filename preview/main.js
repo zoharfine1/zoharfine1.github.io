@@ -54,8 +54,8 @@
     document.documentElement.classList.add('badge-ready');
     if (!reduced) setTimeout(() => { vel += 55; }, 1350);
   };
-  Promise.all([...document.querySelectorAll('#badge img')].map((im) => im.decode().catch(() => {}))).then(startDrop);
-  setTimeout(startDrop, 3500);
+  Promise.all([...document.querySelectorAll('#badge img')].map((im) => im.complete ? 0 : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }))).then(startDrop);
+  setTimeout(startDrop, 2500);
 
   /* ---------- 2. scroll scene ---------- */
   // Phases on the scene's 0..1 progress. Everything is done by about[1]; the rest is a calm pause to read.
