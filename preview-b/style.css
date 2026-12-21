@@ -634,18 +634,12 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .hero-title{font-size:clamp(32px,9.8vw,48px)}
 }
 
-/* tagline highlight (2026-12-21): the blue part is "marked" left to right once, after the text arrives */
-.hero-text .accent{
-  background-image:linear-gradient(transparent 62%,color-mix(in oklab,var(--primary) 14%,transparent) 62%,color-mix(in oklab,var(--primary) 14%,transparent) 94%,transparent 94%);
-  background-repeat:no-repeat;background-size:0% 100%;
-  animation:mark-band .9s cubic-bezier(.65,0,.35,1) 1.35s forwards}
+/* tagline highlight (2026-12-21): the blue part turns from ink to blue, left to right, once, after the text arrives */
 .hero-text .accent .ink{
   background-image:linear-gradient(90deg,var(--primary) 50%,var(--foreground) 50%);
   background-size:200% 100%;background-position:100% 0;
   -webkit-background-clip:text;background-clip:text;color:transparent;
   animation:mark-ink .9s cubic-bezier(.65,0,.35,1) 1.35s forwards}
-@keyframes mark-band{to{background-size:100% 100%}}
 @keyframes mark-ink{to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){
-  .hero-text .accent{animation:none;background-size:100% 100%}
   .hero-text .accent .ink{animation:none;background:none;color:var(--primary)}}
