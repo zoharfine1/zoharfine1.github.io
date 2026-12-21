@@ -682,3 +682,5 @@ html:not(.badge-ready) .badge-anchor .badge{animation-play-state:paused}
   .hero-title{font-size:var(--title-fs,clamp(32px,9.8vw,48px))}
   .hero-text{text-wrap:pretty;max-width:none;padding-right:2px}
 }
+/* no lonely last word: browsers that support it balance the last lines (main.js also glues the last two words) */
+p,h2,h3,li,.hero-text,.ft-copy{text-wrap:pretty}

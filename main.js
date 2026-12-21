@@ -827,3 +827,19 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
   };
   set(); addEventListener('resize', set); if(document.fonts) document.fonts.ready.then(set);
 })();
+
+/* no orphans: join the last two words of every paragraph with a non-breaking space,
+   so a single word never sits alone on the last line (works in every browser) */
+(function(){
+  const els=document.querySelectorAll('p, h2, h3, li, .hero-text');
+  els.forEach(el=>{
+    if((el.textContent.trim().split(/\s+/).length)<4) return;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const nodes=[]; let n;
+    while((n=w.nextNode())) nodes.push(n);
+    for(let i=nodes.length-1;i>=0;i--){
+      const t=nodes[i].nodeValue, trimmed=t.replace(/\s+$/,''), k=trimmed.lastIndexOf(' ');
+      if(k>0){ nodes[i].nodeValue=trimmed.slice(0,k)+'\u00A0'+t.slice(k+1); return; }
+      if(/\S/.test(trimmed) && trimmed.length>1) return; // a single longer word in its own node: leave it
+    }
+  });
+})();
