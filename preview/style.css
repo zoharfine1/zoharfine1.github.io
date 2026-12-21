@@ -686,19 +686,3 @@ html:not(.badge-ready) .badge-anchor .badge{animation-play-state:paused}
 p,h2,h3,li,.hero-text,.ft-copy{text-wrap:pretty}
 /* About paragraph: plain line breaking (Safari's "pretty" made its lines look uneven); the last two words still stay together */
 .about-card p{text-wrap:wrap;text-wrap-style:auto}
-
-/* J: touch screens peel a dog-ear in the corner of each project image to reveal its brand colour, logo and palette */
-@media (hover:none){
-  html.peel .g-hover{display:grid;bottom:auto;aspect-ratio:auto;height:var(--cell-h,100%);border-radius:12px;opacity:1;
-    clip-path:circle(calc(var(--pk,0) * 150%) at 100% 100%);transition:none}
-  html.peel .g-col.peeling .g-fill{clip-path:none;transition:none}
-  html.peel .g-col:not(.peeling):not(.hot) .g-fill{clip-path:none}
-  html.peel .g-col.settle .g-hover{transition:clip-path .45s cubic-bezier(.22,1,.36,1)}
-  .g-peel{position:absolute;z-index:260;right:0;top:calc(var(--cell-h,100%) - var(--ps));width:var(--ps);height:var(--ps);--ps:calc(38px + var(--pk,0) * 40px);
-    border:0;padding:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;opacity:0;transition:opacity .4s}
-  html.peel .g-grid.built .g-peel{opacity:1}
-  .g-peel::before{content:"";position:absolute;inset:0;border-top-left-radius:10px;
-    background:linear-gradient(135deg,#FBF8F2 0%,#E9E1D2 48%,rgb(0 0 0 / .18) 50%,transparent 58%);
-    clip-path:polygon(0 0,100% 0,0 100%);filter:drop-shadow(-2px -2px 3px rgb(0 0 0 / .18))}
-  .g-peel::after{content:"";position:absolute;inset:0;background:var(--background);clip-path:polygon(100% 0,100% 100%,0 100%)}
-}
