@@ -684,3 +684,5 @@ html:not(.badge-ready) .badge-anchor .badge{animation-play-state:paused}
 }
 /* no lonely last word: browsers that support it balance the last lines (main.js also glues the last two words) */
 p,h2,h3,li,.hero-text,.ft-copy{text-wrap:pretty}
+/* About paragraph: plain line breaking (Safari's "pretty" made its lines look uneven); the last two words still stay together */
+.about-card p{text-wrap:wrap}
