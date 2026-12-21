@@ -1,0 +1,329 @@
+/* Case study template.
+   project.html?p=<slug> loads projects/<slug>.js, which calls CASE({...}) with the content.
+   Every section is optional: if the data has no "research", that section is not drawn. */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = $('cs');
+  const list = window.PROJECTS || [];
+  const slug = (new URLSearchParams(location.search).get('p') || list[0]?.slug || 'smartmove').replace(/[^a-z0-9-]/g, '');
+
+  /* ---------- helpers ---------- */
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  // text in [brackets] is a placeholder: show it, but mark it so it is easy to spot
+  const t = (s) => { const v = String(s ?? ''); return /^\[.*\]$/s.test(v.trim()) ? `<span class="ph">${esc(v.trim().slice(1, -1))}</span>` : esc(v); };
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  const roll = (label) => `<span class="rolling-text"><span>${label}</span><span aria-hidden="true">${label}</span></span>`;
+  const toast = (msg) => {
+    const el = $('soon-toast'); el.textContent = msg; el.classList.add('on');
+    clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200);
+  };
+
+  /* ---------- section builders ---------- */
+  let n = 0; const index = [];
+  const head = (id, label, title) => {
+    n += 1; const num = String(n).padStart(2, '0'); index.push({ id, num, label });
+    return `<div class="cs-head rv"><span class="cs-num" data-num="${num}">${num}</span><span class="cs-label">${label}</span></div>
+      <h2 class="cs-h2 rv" style="--o:1">${t(title)}</h2>`;
+  };
+
+  const hero = (d, k) => `
+    <section class="cs-hero" id="top">
+      <a class="cs-back rolling-control enter" style="--d:0" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${roll('All projects')}</a>
+      <p class="cs-kicker enter" style="--d:1"><span>Case study ${String(k + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}</span><span class="dot"></span><span>${esc(d.tags || '')}</span></p>
+      <h1 class="cs-title font-wide text-glow enter" style="--d:2">${esc(d.name)}<img src="img/star.svg" alt="" class="cs-title-star"></h1>
+      <p class="cs-lead enter" style="--d:3">${t(d.oneLiner)}</p>
+      <div class="cs-hero-card enter" style="--d:4">
+        ${d.hero?.logo ? `<img class="cs-hero-logo" src="${esc(d.hero.logo)}" alt="" aria-hidden="true">` : ''}
+        <img class="cs-hero-star" src="img/star.svg" alt="" aria-hidden="true">
+        ${d.hero?.image ? `<img class="cs-hero-img" data-par="-0.12" src="${esc(d.hero.image)}" alt="${esc(d.hero.alt || d.name)}">` : ''}
+      </div>
+      ${d.meta ? `<dl class="cs-meta">${d.meta.map((m, i) => `<div class="rv" style="--o:${i}"><dt>${esc(m.label)}</dt><dd>${t(m.value)}</dd></div>`).join('')}</dl>` : ''}
+    </section>`;
+
+  const overview = (o) => `
+    <section class="cs-sec" id="overview">
+      ${head('overview', 'Overview', o.title)}
+      <div class="cs-cards3">
+        ${[['The challenge', o.challenge], ['The solution', o.solution], ['My role', o.role]].map(([h, v], i) => `
+          <article class="cs-card rv" style="--o:${i + 2}"><h3>${h}</h3><p>${t(v)}</p></article>`).join('')}
+      </div>
+    </section>`;
+
+  const more = (m, id) => m ? `
+      <div class="cs-more rv">
+        <button class="cs-more-btn" type="button" aria-expanded="false" aria-controls="${id}"><span>${esc(m.label || 'Read more')}</span><i aria-hidden="true"></i></button>
+        <div class="cs-more-body" id="${id}"><div>
+          ${m.text ? `<p>${t(m.text)}</p>` : ''}
+          ${m.images ? `<div class="cs-more-grid">${m.images.map((s) => /\.(webp|png|jpe?g|svg|gif)$/i.test(s) ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<div class="cs-ph-box">${t(s)}</div>`).join('')}</div>` : ''}
+        </div></div>
+      </div>` : '';
+
+  const research = (r) => `
+    <section class="cs-sec" id="research">
+      ${head('research', 'Research', r.title)}
+      <div class="cs-split">
+        <p class="cs-text rv" style="--o:2">${t(r.text)}</p>
+        <ol class="cs-insights">${(r.insights || []).map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span><p>${t(s)}</p></li>`).join('')}</ol>
+      </div>
+      ${more(r.more, 'more-research')}
+    </section>`;
+
+  const process = (p) => `
+    <section class="cs-sec" id="process">
+      ${head('process', 'Process', p.title)}
+      <p class="cs-text rv" style="--o:2">${t(p.text)}</p>
+      ${p.steps ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>` : ''}
+      ${p.before && p.after ? `
+      <div class="ba rv" style="--o:3" id="ba">
+        <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
+        <div class="ba-before${p.before.placeholder ? ' is-ph' : ''}"><img src="${esc(p.before.src)}" alt="${esc(p.before.label)}" loading="lazy" draggable="false"></div>
+        <span class="ba-tag l">${esc(p.before.label)}</span><span class="ba-tag r">${esc(p.after.label)}</span>
+        <div class="ba-handle" role="slider" tabindex="0" aria-label="Compare wireframe and final design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <p class="ba-hint rv" style="--o:4">Drag to compare</p>` : ''}
+      ${more(p.more, 'more-process')}
+    </section>`;
+
+  const branding = (b) => `
+    <section class="cs-sec" id="branding">
+      ${head('branding', 'Branding', b.title)}
+      <p class="cs-text rv" style="--o:2">${t(b.text)}</p>
+      <div class="cs-brand">
+        ${b.logo ? `<div class="cs-logo-card rv${b.logoOn === 'light' ? ' light' : ''}" style="--o:2"><img src="${esc(b.logo)}" alt="${esc(window.__case.name)} logo" loading="lazy"><span>Logo</span></div>` : ''}
+        ${b.colors ? `<div class="cs-swatches rv" style="--o:3">${b.colors.map((c, i) => `<div class="sw" style="--c:${esc(c.hex)};--i:${i}"><i></i><b>${esc(c.hex)}</b><small>${t(c.name)}</small></div>`).join('')}</div>` : ''}
+        ${b.fonts ? `<div class="cs-type rv" style="--o:4">${b.fonts.map((f) => `<div><span class="aa">Aa</span><b>${t(f.name)}</b><small>${esc(f.role)}</small></div>`).join('')}</div>` : ''}
+      </div>
+    </section>`;
+
+  const final = (f) => `
+    <section class="cs-sec" id="final">
+      ${head('final', 'Final design', f.title)}
+      <p class="cs-text rv" style="--o:2">${t(f.text)}</p>
+      <div class="cs-gallery">${(f.gallery || []).map((g, i) => `<figure class="rv${g.wide ? ' wide' : ''}" style="--o:${i + 2}"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" data-par="${g.wide ? '0' : '0.05'}"></figure>`).join('')}</div>
+      ${f.prototype ? `<div class="cs-proto rv"><a class="contact-button cs-brand-btn rolling-control" href="${esc(f.prototype.url || '#')}" ${f.prototype.url ? 'target="_blank" rel="noopener"' : 'data-soon'}>${roll(esc(f.prototype.label || 'Try the prototype'))}${arrow}</a><span>Interactive Figma prototype</span></div>` : ''}
+    </section>`;
+
+  const results = (r) => `
+    <section class="cs-sec" id="results">
+      ${head('results', 'Results', r.title)}
+      ${r.stats ? `<div class="cs-stats">${r.stats.map((s, i) => `<div class="rv" style="--o:${i + 2}"><b class="font-wide"><span data-count="${+s.value || 0}">0</span>${esc(s.suffix || '')}</b><p>${t(s.label)}</p></div>`).join('')}</div>` : ''}
+      ${r.learnings ? `<div class="cs-learn rv" style="--o:2"><h3>What I learned</h3><ul>${r.learnings.map((l) => `<li>${t(l)}</li>`).join('')}</ul></div>` : ''}
+    </section>`;
+
+  const next = (k) => {
+    const p = list[(k + 1) % list.length]; if (!p || list.length < 2) return '';
+    return `<section class="cs-next-wrap"><a class="cs-next rv" href="project.html?p=${esc(p.slug)}" style="--na:${esc(p.brand[0])};--nb:${esc(p.brand[1])}">
+      <span class="cs-next-k">Next project</span>
+      <span class="cs-next-name font-wide">${esc(p.name)}</span>
+      <span class="cs-next-tags">${esc(p.tags)}</span>
+      <span class="cs-next-arrow">${arrow}</span>
+      ${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : ''}
+    </a></section>`;
+  };
+
+  /* ---------- render ---------- */
+  window.CASE = (d) => {
+    window.__case = d;
+    const k = Math.max(0, list.findIndex((p) => p.slug === d.slug));
+    const b = d.brand || {};
+    const s = document.documentElement.style;
+    s.setProperty('--ba', b.a || '#2E33CF'); s.setProperty('--bb', b.b || b.a || '#2E33CF');
+    s.setProperty('--bacc', b.accent || b.b || '#2E33CF'); s.setProperty('--bink', b.ink || '#fff');
+    document.title = `${d.name} · Case study · Zohar Fine`;
+
+    root.innerHTML = hero(d, k)
+      + (d.overview ? overview(d.overview) : '')
+      + (d.research ? research(d.research) : '')
+      + (d.process ? process(d.process) : '')
+      + (d.branding ? branding(d.branding) : '')
+      + (d.final ? final(d.final) : '')
+      + (d.results ? results(d.results) : '')
+      + next(k);
+
+    $('cs-index').innerHTML = `<ol>${index.map((i) => `<li><a href="#${i.id}" data-id="${i.id}"><span class="n">${i.num}</span><span class="l">${i.label}</span></a></li>`).join('')}</ol>`;
+    wire();
+  };
+
+  const script = document.createElement('script');
+  script.src = `projects/${slug}.js?v=${document.querySelector('script[src^="project.js"]')?.src.split('v=')[1] || ''}`;
+  script.onerror = () => { root.innerHTML = `<section class="cs-hero"><a class="cs-back" href="index.html#work">← All projects</a><h1 class="cs-title font-wide">Not found</h1><p class="cs-lead">This project page does not exist yet.</p></section>`; };
+  document.body.appendChild(script);
+
+  /* ---------- behaviour ---------- */
+  function wire() {
+    // header, menu
+    const trigger = $('menu-trigger'), menu = $('mobile-menu'), overlay = $('menu-overlay');
+    const close = () => { document.body.classList.remove('menu-open'); trigger.setAttribute('aria-expanded', 'false'); menu.setAttribute('aria-hidden', 'true'); };
+    trigger.addEventListener('click', () => { document.body.classList.add('menu-open'); trigger.setAttribute('aria-expanded', 'true'); menu.setAttribute('aria-hidden', 'false'); $('menu-close').focus(); });
+    $('menu-close').addEventListener('click', close); overlay.addEventListener('click', close);
+    addEventListener('keydown', (e) => e.key === 'Escape' && close());
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+    document.querySelectorAll('a[href="#contact"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); close(); $('contact').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }));
+    document.querySelectorAll('[data-soon]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast('Prototype link coming soon ✦'); }));
+    // CV links: the modal lives on the home page, here they just open the PDF
+
+    // long project names: shrink the title until it (and its star) fits the column
+    const title = root.querySelector('.cs-title');
+    const fit = () => {
+      if (!title) return; title.style.fontSize = '';
+      const room = root.querySelector('.cs-hero').clientWidth * 0.9;
+      const w = title.scrollWidth; if (w > room) title.style.fontSize = parseFloat(getComputedStyle(title).fontSize) * room / w + 'px';
+    };
+    fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
+
+    // hero entrance waits for the hero image
+    const heroImg = root.querySelector('.cs-hero-img');
+    const go = () => document.body.classList.add('cs-ready');
+    if (!heroImg || heroImg.complete) requestAnimationFrame(go); else { heroImg.addEventListener('load', go); heroImg.addEventListener('error', go); setTimeout(go, 2500); }
+
+    // reveal on scroll
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in'); io.unobserve(e.target);
+      e.target.querySelectorAll('[data-count]').forEach(countUp);
+      if (e.target.classList.contains('cs-head')) rollNum(e.target.querySelector('.cs-num'));
+      if (e.target.id === 'ba') nudge();
+    }), { rootMargin: '0px 0px -12% 0px' });
+    root.querySelectorAll('.rv').forEach((el) => io.observe(el));
+    const ft = $('contact');
+    new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { ft.classList.add('in'); o.disconnect(); } }), { threshold: .25 }).observe(ft);
+
+    // read more
+    root.querySelectorAll('.cs-more-btn').forEach((b) => b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open); b.parentElement.classList.toggle('open', open);
+    }));
+
+    // before / after slider
+    const ba = $('ba');
+    let setX = () => {};
+    if (ba) {
+      const handle = ba.querySelector('.ba-handle');
+      setX = (x) => { x = Math.max(0, Math.min(100, x)); ba.style.setProperty('--x', x + '%'); handle.setAttribute('aria-valuenow', Math.round(x)); ba.dataset.x = x; };
+      setX(50);
+      let drag = false;
+      const at = (e) => { const r = ba.getBoundingClientRect(); setX(((e.clientX - r.left) / r.width) * 100); };
+      ba.addEventListener('pointerdown', (e) => { drag = true; ba.classList.add('dragging'); ba.setPointerCapture(e.pointerId); at(e); });
+      ba.addEventListener('pointermove', (e) => drag && at(e));
+      const up = () => { drag = false; ba.classList.remove('dragging'); };
+      ba.addEventListener('pointerup', up); ba.addEventListener('pointercancel', up);
+      handle.addEventListener('keydown', (e) => {
+        const step = e.shiftKey ? 10 : 2, x = +ba.dataset.x;
+        if (e.key === 'ArrowLeft') { setX(x - step); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { setX(x + step); e.preventDefault(); }
+      });
+    }
+    // a one-time nudge shows that the slider can be dragged
+    function nudge() {
+      if (reduced || !ba) return;
+      const keys = [[0, 50], [500, 28], [1100, 68], [1600, 50]], t0 = performance.now() + 500;
+      const ease = (p) => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2;
+      const tick = (now) => {
+        if (ba.classList.contains('dragging')) return;
+        const t1 = now - t0; if (t1 < 0) return requestAnimationFrame(tick);
+        let i = 0; while (i < keys.length - 2 && t1 > keys[i + 1][0]) i++;
+        const [ta, xa] = keys[i], [tb, xb] = keys[i + 1];
+        const p = Math.min(1, (t1 - ta) / (tb - ta));
+        setX(xa + (xb - xa) * ease(p));
+        if (t1 < keys[keys.length - 1][0]) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    // count-up numbers in Results
+    function countUp(el) {
+      const to = +el.dataset.count; if (reduced) { el.textContent = to; return; }
+      const t0 = performance.now(), dur = 1400;
+      const tick = (now) => { const p = Math.min(1, (now - t0) / dur); el.textContent = Math.round(to * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }
+    // section numbers roll in like an odometer
+    function rollNum(el) {
+      if (!el || reduced) return;
+      const s = el.dataset.num;
+      el.innerHTML = [...s].map((c, i) => `<span class="odo" style="--i:${i}"><span style="--to:${+c}">${'0123456789'.split('').map((x) => `<span>${x}</span>`).join('')}</span></span>`).join('');
+      el.setAttribute('aria-label', s);
+      requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('go')));
+    }
+
+    // side index + progress bar + parallax
+    const links = [...document.querySelectorAll('#cs-index a')];
+    const secs = links.map((a) => $(a.dataset.id));
+    const bar = $('cs-progress');
+    const par = [...root.querySelectorAll('[data-par]')].filter((el) => +el.dataset.par);
+    const indexEl = $('cs-index');
+    const onScroll = () => {
+      const h = innerHeight, max = document.documentElement.scrollHeight - h;
+      bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < h * .45) cur = i; });
+      links.forEach((a, i) => a.toggleAttribute('aria-current', i === cur));
+      // the index shows only between the hero and the footer
+      const ftTop = $('contact').getBoundingClientRect().top;
+      indexEl.classList.toggle('on', cur >= 0 && ftTop > h * .6);
+      if (!reduced) par.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        const off = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
+        el.style.translate = `0 ${(off * +el.dataset.par * 100).toFixed(2)}%`;
+      });
+    };
+    let raf = 0;
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; onScroll(); }); }, { passive: true });
+    addEventListener('resize', onScroll);
+    onScroll();
+  }
+})();
+
+/* logo hover animation: plays every time the pointer (or keyboard focus) enters the logo */
+(function(){
+  const link=document.querySelector('.logo-link'); if(!link) return;
+  const svg=link.querySelector('.logo-svg');
+  const q=new URLSearchParams(location.search).get('logo');
+  const mode=['1','2','3','4'].includes(q)?q:'3';
+  document.documentElement.dataset.lg=mode;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t=0, hover=false, state='';
+  const set=c=>{ svg.classList.remove('lg-'+state); state=c; if(c) svg.classList.add('lg-'+c); };
+  const restart=c=>{ set(''); void svg.getBoundingClientRect(); set(c); };
+  // 3: one trip at a time; when it ends it checks whether the pointer is still on
+  const step=()=>{
+    clearTimeout(t);
+    if(state==='go'||state==='back') return;
+    const want=hover?'at':'';
+    if(state===want) return;
+    if(still){ set(want); return; }
+    set(want==='at'?'go':'back');
+    t=setTimeout(()=>{ set(want); t=setTimeout(step,120); },1000);
+  };
+  const enter=()=>{
+    hover=true;
+    if(mode==='1'){ if(state!=='play'){ restart('play'); clearTimeout(t); t=setTimeout(()=>set(''),1100); } }
+    else if(mode==='2'){ set('on'); }
+    else if(mode==='3'){ step(); }
+    else { if(state!=='blink'){ restart('blink'); clearTimeout(t); t=setTimeout(()=>set(''),560); } }
+  };
+  const leave=()=>{
+    hover=false;
+    if(mode==='2') set('off');
+    else if(mode==='3') step();
+  };
+  link.addEventListener('pointerenter',e=>{ if(e.pointerType!=='touch') enter(); });
+  link.addEventListener('pointerleave',e=>{ if(e.pointerType!=='touch') leave(); });
+  link.addEventListener('focus',enter); link.addEventListener('blur',leave);
+  if(mode!=='4'||still) return;
+  // 4: the o looks toward the pointer, letters near it lift a little
+  const look=svg.querySelector('.look'), star=svg.querySelector('.sx'), ls=[...svg.querySelectorAll('.l')];
+  const centers=[52,67.9,84.2,100.8,115,134.3,146.6,159.2,175.2];
+  let raf=0, mx=null, my=null;
+  const aim=()=>{
+    raf=0;
+    const r=svg.getBoundingClientRect(); if(!r.width) return;
+    const k=182.6/r.width, px=(mx-r.left)*k, py=(my-r.top)*k;
+    let a=Math.atan2(py-19.6,px-67.9)*180/Math.PI-45; while(a>90)a-=180; while(a<-90)a+=180;
+    look.style.transform='rotate('+a.toFixed(1)+'deg)';
+    const dx=px-16.4, dy=py-16.6, m=Math.hypot(dx,dy)||1, f=Math.min(3,m/6);
+    star.style.transform='translate('+(dx/m*f).toFixed(2)+'px,'+(dy/m*f).toFixed(2)+'px)';
+    ls.forEach((l,i)=>{ const up=py>-12&&py<46?4.5*Math.exp(-Math.pow((px-centers[i])/15,2)):0; l.style.transform=up>.05?'translateY('+(-up).toFixed(2)+'px)':''; });
+  };
+  addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; mx=e.clientX; my=e.clientY; if(!raf) raf=requestAnimationFrame(aim); },{passive:true});
+})();
