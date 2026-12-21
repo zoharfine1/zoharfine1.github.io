@@ -56,6 +56,7 @@
         <button class="cs-more-btn" type="button" aria-expanded="false" aria-controls="${id}"><span>${esc(m.label || 'Read more')}</span><i aria-hidden="true"></i></button>
         <div class="cs-more-body" id="${id}"><div>
           ${m.text ? `<p>${t(m.text)}</p>` : ''}
+          ${m.lists ? `<div class="cs-more-lists">${m.lists.map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
           ${m.images ? `<div class="cs-more-grid">${m.images.map((s) => /\.(webp|png|jpe?g|svg|gif)$/i.test(s) ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<div class="cs-ph-box">${t(s)}</div>`).join('')}</div>` : ''}
         </div></div>
       </div>` : '';
@@ -65,7 +66,10 @@
       ${head('research', 'Research', r.title)}
       <div class="cs-split">
         <p class="cs-text rv" style="--o:2">${t(r.text)}</p>
-        <ol class="cs-insights">${(r.insights || []).map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span><p>${t(s)}</p></li>`).join('')}</ol>
+        <ol class="cs-insights">${(r.insights || []).map((s, i) => typeof s === 'string'
+          ? `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span><p>${t(s)}</p></li>`
+          : `<li class="rv rich" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span><div>${s.stat ? `<b class="font-wide">${esc(s.stat)}</b>` : ''}<h3>${t(s.title)}</h3>${s.text ? `<p>${t(s.text)}</p>` : ''}</div></li>`).join('')}</ol>
+      ${r.source ? `<p class="cs-source rv">${esc(r.source)}</p>` : ''}
       </div>
       ${more(r.more, 'more-research')}
     </section>`;
@@ -74,7 +78,9 @@
     <section class="cs-sec" id="process">
       ${head('process', 'Process', p.title)}
       <p class="cs-text rv" style="--o:2">${t(p.text)}</p>
-      ${p.steps ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>` : ''}
+      ${p.steps ? (typeof p.steps[0] === 'string'
+        ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>`
+        : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
       ${p.before && p.after ? `
       <div class="ba rv" style="--o:3" id="ba">
         <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
@@ -90,10 +96,11 @@
     <section class="cs-sec" id="branding">
       ${head('branding', 'Branding', b.title)}
       <p class="cs-text rv" style="--o:2">${t(b.text)}</p>
+      ${b.image ? `<figure class="cs-brand-story rv" style="--o:3"><img src="${esc(b.image)}" alt="${esc(b.imageAlt || '')}" loading="lazy"></figure>` : ''}
       <div class="cs-brand">
         ${b.logo ? `<div class="cs-logo-card rv${b.logoOn === 'light' ? ' light' : ''}" style="--o:2"><img src="${esc(b.logo)}" alt="${esc(window.__case.name)} logo" loading="lazy"><span>Logo</span></div>` : ''}
         ${b.colors ? `<div class="cs-swatches rv" style="--o:3">${b.colors.map((c, i) => `<div class="sw" style="--c:${esc(c.hex)};--i:${i}"><i></i><b>${esc(c.hex)}</b><small>${t(c.name)}</small></div>`).join('')}</div>` : ''}
-        ${b.fonts ? `<div class="cs-type rv" style="--o:4">${b.fonts.map((f) => `<div><span class="aa">Aa</span><b>${t(f.name)}</b><small>${esc(f.role)}</small></div>`).join('')}</div>` : ''}
+        ${b.fonts ? `<div class="cs-type rv" style="--o:4">${b.fonts.map((f) => `<div><span class="aa"${f.family ? ` style="font-family:'${esc(f.family)}',sans-serif;font-stretch:100%;font-weight:${+f.weight || 500}"` : ''}>Aa</span><b>${t(f.name)}</b><small>${esc(f.role)}</small></div>`).join('')}</div>` : ''}
       </div>
     </section>`;
 
@@ -101,7 +108,7 @@
     <section class="cs-sec" id="final">
       ${head('final', 'Final design', f.title)}
       <p class="cs-text rv" style="--o:2">${t(f.text)}</p>
-      <div class="cs-gallery">${(f.gallery || []).map((g, i) => `<figure class="rv${g.wide ? ' wide' : ''}" style="--o:${i + 2}"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" data-par="${g.wide ? '0' : '0.05'}"></figure>`).join('')}</div>
+      <div class="cs-gallery">${(f.gallery || []).map((g, i) => `<figure class="rv${g.wide ? ' wide' : ''}${g.caption ? ' has-cap' : ''}" style="--o:${(i % 2) + 2}"><div class="ph-img"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy"></div>${g.caption || g.label ? `<figcaption>${g.label ? `<small>${esc(g.label)}</small>` : ''}${g.caption ? t(g.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>
       ${f.prototype ? `<div class="cs-proto rv"><a class="contact-button cs-brand-btn rolling-control" href="${esc(f.prototype.url || '#')}" ${f.prototype.url ? 'target="_blank" rel="noopener"' : 'data-soon'}>${roll(esc(f.prototype.label || 'Try the prototype'))}${arrow}</a><span>Interactive Figma prototype</span></div>` : ''}
     </section>`;
 
@@ -132,6 +139,8 @@
     s.setProperty('--ba', b.a || '#2E33CF'); s.setProperty('--bb', b.b || b.a || '#2E33CF');
     s.setProperty('--bacc', b.accent || b.b || '#2E33CF'); s.setProperty('--bink', b.ink || '#fff');
     document.title = `${d.name} · Case study · Zohar Fine`;
+    const fams = (d.branding?.fonts || []).map((f) => f.family).filter(Boolean);
+    if (fams.length) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?' + [...new Set(fams)].map((f) => 'family=' + encodeURIComponent(f) + ':wght@400;500;600;700').join('&') + '&display=swap'; document.head.appendChild(l); }
 
     const body = (d.overview ? overview(d.overview) : '')
       + (d.research ? research(d.research) : '')

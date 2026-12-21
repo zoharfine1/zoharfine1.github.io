@@ -1,88 +1,107 @@
-/* Smartmove case study content.
-   Text in [square brackets] is a placeholder: replace it with the real text from Figma.
+/* Smartmove case study content (from Zohar's Figma case study).
+   Text in [square brackets] is a placeholder: replace it with the real text.
    Delete a whole section (e.g. research) and it simply disappears from the page. */
 CASE({
   slug: 'smartmove',
   name: 'Smartmove',
   tags: 'App Design · Branding',
-  oneLiner: '[One sentence: what Smartmove is and who it helps. e.g. An app that matches renters with apartments that fit their life.]',
+  oneLiner: 'Finding a home shouldn’t feel like a full-time job. Smartmove simplifies apartment and roommate hunting with smart matching based on lifestyle, budget and compatibility.',
 
   // brand colours: a + b make the gradient, accent = readable on sand (numbers, progress), ink = text on the gradient
-  brand: { a: '#4AC6EE', b: '#5C70D6', accent: '#4E5FD0', ink: '#FFFFFF' },
+  brand: { a: '#4BC1ED', b: '#5B6FD4', accent: '#4E5FD0', ink: '#FFFFFF' },
 
   hero: { image: 'img/work/smartmove_phone_side.webp', alt: 'Smartmove app on a phone', logo: 'img/work/smartmove_logo.svg' },
 
   meta: [
-    { label: 'Role',     value: '[UX/UI & Brand Designer]' },
-    { label: 'Year',     value: '[2025]' },
-    { label: 'Tools',    value: '[Figma, Illustrator]' },
-    { label: 'Duration', value: '[8 weeks]' }
+    { label: 'Role',     value: 'Co-Lead UX/UI Designer' },
+    { label: 'Team',     value: 'With Lior Rom' },
+    { label: 'Platform', value: 'iOS · Mobile' },
+    { label: 'Tools',    value: 'Figma, Illustrator, After Effects, Gemini, Firefly' }
   ],
 
   overview: {
-    title: '[The project in one short headline]',
-    challenge: '[What was the problem? 1–2 sentences.]',
-    solution:  '[What did you make? 1–2 sentences.]',
-    role:      '[What exactly did you do? Research, UX, UI, branding…]'
+    title: 'An AI assistant that turns apartment hunting into one conversation',
+    challenge: 'Young renters aged 20–35 juggle chaotic social media feeds and endless group chats to find a home. The result: search fatigue, wasted time and poor living matches.',
+    solution:  'Smartmove, an AI-driven assistant that streamlines the search, removes visual noise and instantly matches you with verified listings and compatible roommates.',
+    role:      'End-to-end UX/UI together with Lior Rom: research, wireframing, visual design and interactive prototyping.'
   },
 
   research: {
-    title: '[What I learned about the users]',
-    text: '[2–3 sentences: who the users are and what you checked: interviews, survey, competitors.]',
+    title: 'Searching for a home had become a second job',
+    text: 'We ran user surveys with young renters to understand how they search today, what slows them down and what they expect from AI.',
     insights: [
-      '[Insight 1: a short, clear finding]',
-      '[Insight 2: a short, clear finding]',
-      '[Insight 3: a short, clear finding]'
+      { stat: '72%', title: 'The current search is lengthy and inefficient', text: 'Of renters spend over a month (and up to 6 months) searching for their current apartment.' },
+      { title: 'House hunting spills over into personal time', text: 'Renters feel it turns into an exhausting second job, consuming their evenings and weekends.' },
+      { stat: '88%', title: 'Users expect AI to be a smart deal finder, not just a chatbot', text: '22 of 25 respondents want real-time alerts for listings that strictly match their budget.' }
     ],
+    source: 'Insights gathered from user surveys.',
     more: {
-      label: 'Read the full research',
-      text: '[The deep dive for curious readers: personas, user journey, competitor analysis.]',
-      images: ['[Persona from Figma]', '[User journey from Figma]']
+      label: 'Meet the persona',
+      text: 'Maya Cohen, 23, is relocating to northern Israel to live on her own for the first time.',
+      lists: [
+        { title: 'Motivations', items: ['Live independently, without roommates', 'An active urban life near malls, supermarkets and restaurants', 'A clear, visual search with smart assistance'] },
+        { title: 'Pain points', items: ['Cluttered UI and low-quality, outdated listing photos', 'Unresponsive landlords and agents delay viewings', 'No quick neighbourhood insights'] },
+        { title: 'Needs', items: ['A clean, minimal UI with high-resolution images', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
+      ],
+      images: ['img/work/smartmove/sm_persona.webp', 'img/work/smartmove/sm_hand.webp']
     }
   },
 
   process: {
-    title: '[From grey wireframes to the final screens]',
-    text: '[2–3 sentences about how the design evolved and one key decision you made.]',
-    steps: ['Discover', 'Define', 'Wireframe', 'Design', 'Test'],
+    title: 'From research to a conversation-first product',
+    text: 'We worked in four phases, from mapping how renters search today to a tested, high-fidelity prototype. The core decision: replace filters and endless scrolling with a conversation.',
+    steps: [
+      { title: 'Research & Discovery', items: ['User interviews', 'Deceptive listing analysis', 'User personas', 'User journey mapping'] },
+      { title: 'Concept Design & Logic', items: ['Market benchmarking', 'AI matching logic', 'Information architecture', 'Smart search flows'] },
+      { title: 'Ideation & Characteristics', items: ['Design principles', 'AI mechanics & flow specs', 'Feature functionality', 'Low-fi wireframes'] },
+      { title: 'Detailed Design & Solution', items: ['Design system & components', 'UI design (high-fi)', 'Interactive prototyping', 'Usability testing'] }
+    ],
     before: { src: 'img/work/smartmove_mockup_1.webp', label: 'UX wireframe', placeholder: true },
-    after:  { src: 'img/work/smartmove_mockup_1.webp', label: 'Final UI' }
+    after:  { src: 'img/work/smartmove_mockup_1.webp', label: 'Final UI' },
+    more: {
+      label: 'See the user flow',
+      text: 'The user describes what they want in the chat, the AI analyses it and returns matching listings, and an automated bot contacts landlords and books viewings.',
+      images: ['img/work/smartmove/sm_userflow.webp']
+    }
   },
 
   branding: {
-    title: '[A brand that feels light and trustworthy]',
-    text: '[2 sentences about the brand idea: the roof in the S, the soft gradient…]',
+    title: 'A home, a spark of AI and a friendly wordmark',
+    text: 'The logo joins three ideas: the roof of a home, the four-point spark that stands for AI, and a soft rounded wordmark. The palette moves from calm navy to light sky blue, set in Rubik.',
+    image: 'img/work/smartmove/sm_logo_build.webp',
+    imageAlt: 'House + AI spark + SmartMove wordmark = the Smartmove logo',
     logo: 'img/work/smartmove_logo.svg',
     colors: [
-      { hex: '#4AC6EE', name: '[Sky]' },
-      { hex: '#5C70D6', name: '[Indigo]' },
-      { hex: '#FFFFFF', name: '[White]' },
-      { hex: '#1E2240', name: '[Night]' }
+      { hex: '#37437F', name: 'Navy' },
+      { hex: '#5B6FD4', name: 'Indigo' },
+      { hex: '#B3D1FF', name: 'Sky' },
+      { hex: '#D8E7FF', name: 'Mist' },
+      { hex: '#FFFDF9', name: 'Cream' },
+      { hex: '#252525', name: 'Ink' }
     ],
     fonts: [
-      { name: '[Headline font]', role: 'Headlines' },
-      { name: '[Body font]',     role: 'Body text' }
+      { name: 'Rubik SemiBold', role: 'Headlines', family: 'Rubik', weight: 600 },
+      { name: 'Rubik Regular',  role: 'Body text', family: 'Rubik', weight: 400 }
     ]
   },
 
   final: {
-    title: '[The final design]',
-    text: '[1–2 sentences: what the user can do now.]',
+    title: 'Just talk. Smartmove builds the perfect match',
+    text: 'Finding a home is finally effortless. The AI analyses every listing against your conversation and turns vague wants into a short list of verified places.',
     gallery: [
-      { src: 'img/work/smartmove_mockup_1.webp', wide: true },
-      { src: 'img/work/smartmove_mockup_2.webp' },
-      { src: 'img/work/smartmove_mockup_3.webp' }
+      { src: 'img/work/smartmove/sm_search.webp', wide: true, label: 'Search' },
+      { src: 'img/work/smartmove/sm_onboarding.webp', label: 'Onboarding', caption: 'Your ideal home begins with a conversation. Just speak or text, and Smartmove finds your apartment and handles the rest.' },
+      { src: 'img/work/smartmove/sm_analysis.webp', label: 'Listing page', caption: 'Where home search moves at the speed of AI.' },
+      { src: 'img/work/smartmove/sm_ai_insights.webp', wide: true, label: 'AI insights', caption: 'Match score, commute fit and budget health, explained in plain words.' },
+      { src: 'img/work/smartmove/sm_sofa.webp', label: 'Viewings', caption: 'Book a viewing straight from the landlord’s calendar.' },
+      { src: 'img/work/smartmove/sm_components.webp', label: 'Components', caption: 'A friendly component kit built around the chat.' },
+      { src: 'img/work/smartmove/sm_happy.webp', wide: true, label: 'The happy end', caption: 'You’ve got an apartment!' }
     ],
     prototype: { url: '', label: 'Try the prototype' }   // paste the Figma prototype link in url
   },
 
   results: {
     title: '[What came out of it]',
-    stats: [
-      { value: 85, suffix: '%', label: '[Match score shown to users]' },
-      { value: 12, suffix: '',  label: '[Screens designed]' },
-      { value: 5,  suffix: '',  label: '[Usability tests]' }
-    ],
     learnings: [
       '[Learning 1: what you would keep doing]',
       '[Learning 2: what you would do differently next time]'
