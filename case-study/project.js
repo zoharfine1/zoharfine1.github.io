@@ -34,11 +34,13 @@
       <h1 class="cs-title font-wide text-glow enter" style="--d:2">${esc(d.name)}<img src="img/star.svg" alt="" class="cs-title-star"></h1>
       <p class="cs-lead enter" style="--d:3">${t(d.oneLiner)}</p>
       <div class="cs-hero-card enter" style="--d:4">
-        ${d.hero?.logo ? `<img class="cs-hero-logo" src="${esc(d.hero.logo)}" alt="" aria-hidden="true">` : ''}
+        <div class="cs-hero-info">
+          ${d.hero?.logo ? `<img class="cs-hero-logo" src="${esc(d.hero.logo)}" alt="${esc(d.name)} logo">` : ''}
+          ${d.meta ? `<dl class="cs-meta">${d.meta.map((m, i) => `<div class="enter" style="--d:${6 + i}"><dt>${esc(m.label)}</dt><dd>${t(m.value)}</dd></div>`).join('')}</dl>` : ''}
+        </div>
         <img class="cs-hero-star" src="img/star.svg" alt="" aria-hidden="true">
         ${d.hero?.image ? `<img class="cs-hero-img" data-par="-0.12" src="${esc(d.hero.image)}" alt="${esc(d.hero.alt || d.name)}">` : ''}
       </div>
-      ${d.meta ? `<dl class="cs-meta">${d.meta.map((m, i) => `<div class="rv" style="--o:${i}"><dt>${esc(m.label)}</dt><dd>${t(m.value)}</dd></div>`).join('')}</dl>` : ''}
     </section>`;
 
   const overview = (o) => `
@@ -132,16 +134,17 @@
     s.setProperty('--bacc', b.accent || b.b || '#2E33CF'); s.setProperty('--bink', b.ink || '#fff');
     document.title = `${d.name} · Case study · Zohar Fine`;
 
-    root.innerHTML = hero(d, k)
-      + (d.overview ? overview(d.overview) : '')
+    const body = (d.overview ? overview(d.overview) : '')
       + (d.research ? research(d.research) : '')
       + (d.process ? process(d.process) : '')
       + (d.branding ? branding(d.branding) : '')
       + (d.final ? final(d.final) : '')
-      + (d.results ? results(d.results) : '')
+      + (d.results ? results(d.results) : '');
+    // from Overview on the page splits: a sticky index on the left quarter, the story on the right
+    const nav = `<nav class="cs-index" id="cs-index" aria-label="On this page"><p class="cs-index-k">${esc(d.name)}</p><ol>${index.map((i) => `<li><a href="#${i.id}" data-id="${i.id}"><span class="n">${i.num}</span><span class="l">${i.label}</span></a></li>`).join('')}</ol></nav>`;
+    root.innerHTML = hero(d, k)
+      + (body ? `<div class="cs-body" id="cs-body"><aside class="cs-aside">${nav}</aside><div class="cs-main">${body}</div></div>` : '')
       + next(k);
-
-    $('cs-index').innerHTML = `<ol>${index.map((i) => `<li><a href="#${i.id}" data-id="${i.id}"><span class="n">${i.num}</span><span class="l">${i.label}</span></a></li>`).join('')}</ol>`;
     wire();
   };
 
@@ -258,9 +261,9 @@
       bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
       let cur = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < h * .45) cur = i; });
       links.forEach((a, i) => a.toggleAttribute('aria-current', i === cur));
-      // the index shows only between the hero and the footer
-      const ftTop = $('contact').getBoundingClientRect().top;
-      indexEl.classList.toggle('on', cur >= 0 && ftTop > h * .6);
+      // the fill line beside the index follows the reading position
+      const bd = $('cs-body');
+      if (bd && indexEl) { const r = bd.getBoundingClientRect(); indexEl.style.setProperty('--fill', Math.max(0, Math.min(1, (h * .45 - r.top) / r.height)).toFixed(4)); }
       if (!reduced) par.forEach((el) => {
         const r = el.parentElement.getBoundingClientRect();
         const off = Math.max(-1, Math.min(1, (r.top + r.height / 2 - h / 2) / h));
