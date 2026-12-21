@@ -282,7 +282,7 @@
     toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
   };
   document.querySelectorAll('[data-soon]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); soon(b.dataset.p !== undefined ? +b.dataset.p : -1); }));
-  let built = false;
+  let built = false; const gridEl = document.getElementById("g-grid");
   ribbon.forEach((c) => c.addEventListener('click', () => (built ? soon(+c.dataset.goto) : goToGrid())));
   const hot = (k) => {
     ribbon.forEach((c) => c.classList.toggle('dim', built && k >= 0 && +c.dataset.goto !== k));
@@ -516,7 +516,7 @@
         if (raw >= 0.999) landed++;
       });
       gl.render();
-      built = landed === 4;
+      built = landed === 4; gridEl.classList.toggle("built", built);
       caps.forEach((cap, k) => {
         const pa = gl.arrive.arr[hero.indexOf(k)] + DUR;
         const v = ease(seg(p, [pa - 0.04, pa + 0.04]));
@@ -844,4 +844,41 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
       if(/\S/.test(trimmed) && trimmed.length>1) return; // a single longer word in its own node: leave it
     }
   });
+})();
+
+/* ===== J: peel the corner of a project image (touch screens) ===== */
+(function(){
+  if(!matchMedia('(hover:none)').matches) return;
+  document.documentElement.classList.add('peel');
+  const grid=document.getElementById('g-grid'); if(!grid) return;
+  const cols=[...grid.querySelectorAll('.g-col')];
+  const sizeAll=()=>cols.forEach(c=>{const cell=c.querySelector('.g-cell');c.style.setProperty('--cell-h',cell.offsetHeight+'px')});
+  addEventListener('resize',sizeAll);
+  const setK=(c,k)=>c.style.setProperty('--pk',k);
+  const close=(c)=>{c.classList.add('settle');c.classList.remove('hot','open');setK(c,0);setTimeout(()=>c.classList.remove('settle'),460)};
+  const open=(c)=>{cols.forEach(o=>{if(o!==c&&o.classList.contains('open'))close(o)});c.classList.add('settle','open','hot');setK(c,1);setTimeout(()=>c.classList.remove('settle'),460)};
+  cols.forEach(c=>{
+    const b=document.createElement('button'); b.type='button'; b.className='g-peel'; b.setAttribute('aria-label','Peel to see the brand colours and logo');
+    c.appendChild(b);
+    let d=null;
+    b.addEventListener('pointerdown',e=>{e.stopPropagation();d={x:e.clientX,y:e.clientY,moved:false,w:c.offsetWidth};b.setPointerCapture(e.pointerId);c.classList.add('peeling')});
+    b.addEventListener('pointermove',e=>{if(!d)return;const dist=Math.max(d.x-e.clientX,d.y-e.clientY);if(Math.abs(dist)>6)d.moved=true;if(d.moved)setK(c,Math.max(0,Math.min(1,dist/(d.w*0.8))))});
+    const up=e=>{if(!d)return;c.classList.remove('peeling');const k=parseFloat(c.style.getPropertyValue('--pk'))||0;
+      if(!d.moved){c.classList.contains('open')?close(c):open(c)} else if(k>0.3) open(c); else close(c); d=null};
+    b.addEventListener('pointerup',up); b.addEventListener('pointercancel',up);
+    b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+    // tapping the revealed brand side folds it back
+    c.addEventListener('click',e=>{if(c.classList.contains('open')&&!e.target.closest('.g-cap')){e.stopPropagation();close(c)}},true);
+  });
+  // once the grid is built, the first card's corner lifts a little, twice, as a hint
+  let hinted=false;
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!hinted){
+    const tick=()=>{ if(!grid.classList.contains('built')) return requestAnimationFrame(tick); sizeAll(); hinted=true;
+      const c=cols[0]; let t0=performance.now();
+      const run=(now)=>{const t=(now-t0)/1400; if(t>2){setK(c,0);return} if(!c.classList.contains('open')&&!c.classList.contains('peeling'))setK(c,0.16*Math.sin(Math.PI*(t%1))); requestAnimationFrame(run)};
+      setTimeout(()=>{t0=performance.now();requestAnimationFrame(run)},600);
+    }; tick();
+  }})},{threshold:.5});
+  io.observe(grid);
+  sizeAll();
 })();
