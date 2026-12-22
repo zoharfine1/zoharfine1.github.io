@@ -16,7 +16,9 @@ CASE({
     { label: 'Role',     value: 'Co-Lead UX/UI Designer' },
     { label: 'Team',     value: 'With Lior Rom' },
     { label: 'Platform', value: 'iOS · Mobile' },
-    { label: 'Tools',    value: 'Figma, Illustrator, After Effects' }
+    { label: 'Tools',    value: 'Figma, Illustrator, After Effects' },
+    { label: 'Year',     value: '2026' },
+    { label: 'Duration', value: '~1 month' }
   ],
 
   overview: {
@@ -56,8 +58,9 @@ CASE({
       { title: 'Ideation & Characteristics', items: ['Design principles', 'AI mechanics & flow specs', 'Feature functionality', 'Low-fi wireframes'] },
       { title: 'Detailed Design & Solution', items: ['Design system & components', 'UI design (high-fi)', 'Interactive prototyping', 'Usability testing'] }
     ],
-    before: { src: 'img/work/smartmove_mockup_1.webp', label: 'UX wireframe', placeholder: true },
-    after:  { src: 'img/work/smartmove_mockup_1.webp', label: 'Final UI' },
+    phone: true,   // tall phone-screen slider
+    before: { src: 'img/work/smartmove/sm_wire_home.webp', label: 'UX wireframe' },
+    after:  { src: 'img/work/smartmove/sm_ui_home.webp', label: 'Final UI' },
     more: {
       label: 'See the user flow',
       text: 'The user describes what they want in the chat, the AI analyses it and returns matching listings, and an automated bot contacts landlords and books viewings.',
@@ -97,7 +100,10 @@ CASE({
       { src: 'img/work/smartmove/sm_components.webp', label: 'Components', caption: 'A friendly component kit built around the chat.' },
       { src: 'img/work/smartmove/sm_happy.webp', wide: true, label: 'The happy end', caption: 'You’ve got an apartment!' }
     ],
-    prototype: { url: '', label: 'Try the prototype' }   // paste the Figma prototype link in url
+    prototype: [
+      { url: 'https://www.figma.com/proto/2V9rICzMjFud35shDCf5qe/smartmove?node-id=307-4135&starting-point-node-id=307%3A4135&scaling=scale-down&content-scaling=fixed', label: 'Try the full app' },
+      { url: 'https://www.figma.com/proto/2V9rICzMjFud35shDCf5qe/smartmove?node-id=465-20500&starting-point-node-id=465%3A20500&scaling=scale-down&content-scaling=fixed', label: 'Try the onboarding' }
+    ]
   },
 
   results: {

@@ -13,6 +13,12 @@
   // text in [brackets] is a placeholder: show it, but mark it so it is easy to spot
   const t = (s) => { const v = String(s ?? ''); return /^\[.*\]$/s.test(v.trim()) ? `<span class="ph">${esc(v.trim().slice(1, -1))}</span>` : esc(v); };
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  const protos = (pr) => {
+    const list = Array.isArray(pr) ? pr : pr ? [pr] : [];
+    if (!list.length) return '';
+    const btn = (x, i) => `<a class="contact-button ${i ? 'ghost cs-ghost-btn' : 'cs-brand-btn'} rolling-control" href="${esc(x.url || '#')}" ${x.url ? 'target="_blank" rel="noopener"' : 'data-soon'}>${roll(esc(x.label || 'Try the prototype'))}${arrow}</a>`;
+    return `<div class="cs-proto rv">${list.map(btn).join('')}<span>Interactive Figma prototype${list.length > 1 ? 's' : ''}</span></div>`;
+  };
   const roll = (label) => `<span class="rolling-text"><span>${label}</span><span aria-hidden="true">${label}</span></span>`;
   const toast = (msg) => {
     const el = $('soon-toast'); el.textContent = msg; el.classList.add('on');
@@ -82,7 +88,7 @@
         ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>`
         : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
       ${p.before && p.after ? `
-      <div class="ba rv" style="--o:3" id="ba">
+      <div class="ba rv${p.phone ? ' phone' : ''}" style="--o:3" id="ba">
         <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
         <div class="ba-before${p.before.placeholder ? ' is-ph' : ''}"><img src="${esc(p.before.src)}" alt="${esc(p.before.label)}" loading="lazy" draggable="false"></div>
         <span class="ba-tag l">${esc(p.before.label)}</span><span class="ba-tag r">${esc(p.after.label)}</span>
@@ -109,7 +115,7 @@
       ${head('final', 'Final design', f.title)}
       <p class="cs-text rv" style="--o:2">${t(f.text)}</p>
       <div class="cs-gallery">${(f.gallery || []).map((g, i) => `<figure class="rv${g.wide ? ' wide' : ''}${g.caption ? ' has-cap' : ''}" style="--o:${(i % 2) + 2}"><div class="ph-img"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy"></div>${g.caption || g.label ? `<figcaption>${g.label ? `<small>${esc(g.label)}</small>` : ''}${g.caption ? t(g.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>
-      ${f.prototype ? `<div class="cs-proto rv"><a class="contact-button cs-brand-btn rolling-control" href="${esc(f.prototype.url || '#')}" ${f.prototype.url ? 'target="_blank" rel="noopener"' : 'data-soon'}>${roll(esc(f.prototype.label || 'Try the prototype'))}${arrow}</a><span>Interactive Figma prototype</span></div>` : ''}
+      ${protos(f.prototype)}
     </section>`;
 
   const results = (r) => `
