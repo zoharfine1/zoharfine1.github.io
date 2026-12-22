@@ -87,7 +87,8 @@
       ${p.steps ? (typeof p.steps[0] === 'string'
         ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>`
         : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
-      ${p.screens ? (p.before = p.screens[0].before, p.after = p.screens[0].after, `<div class="ba-tabs rv" role="tablist" aria-label="Choose a screen">${p.screens.map((x, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-b="${esc(x.before.src)}" data-a="${esc(x.after.src)}">${esc(x.name)}</button>`).join('')}</div>`) : ''}
+      ${p.screens && p.reveal ? `<div class="uxs-grid${p.screens.length > 3 ? ' four' : ''}">${p.screens.map((x, i) => `<figure class="uxs rv" style="--o:${i + 3}" tabindex="0" aria-label="${esc(x.name)}: wireframe, hover or tap to see the final UI"><div class="uxs-frame"><img class="uxs-ui" src="${esc(x.after.src)}" alt="${esc(x.name)} final UI" loading="lazy" draggable="false"><img class="uxs-ux" src="${esc(x.before.src)}" alt="${esc(x.name)} wireframe" loading="lazy" draggable="false"></div><figcaption><b>${esc(x.name)}</b><span class="uxs-state"><i>UX</i><i>UI</i></span></figcaption></figure>`).join('')}</div><p class="ba-hint rv"><span class="h-hover">Hover a screen to see the final design</span><span class="h-touch">Tap a screen to switch between wireframe and final</span></p>` : ''}
+      ${p.screens && !p.reveal ? (p.before = p.screens[0].before, p.after = p.screens[0].after, `<div class="ba-tabs rv" role="tablist" aria-label="Choose a screen">${p.screens.map((x, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-b="${esc(x.before.src)}" data-a="${esc(x.after.src)}">${esc(x.name)}</button>`).join('')}</div>`) : ''}
       ${p.before && p.after ? `
       <div class="ba rv${p.phone ? ' phone' : ''}" style="--o:3" id="ba">
         <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
@@ -231,6 +232,18 @@
         if (e.key === 'ArrowLeft') { setX(x - step); e.preventDefault(); }
         if (e.key === 'ArrowRight') { setX(x + step); e.preventDefault(); }
       });
+    }
+    // UX -> UI reveal cards: hover on desktop; on touch they flip once in view, tap toggles
+    const sws = document.querySelectorAll('.uxs');
+    const touch = matchMedia('(hover: none)').matches;
+    sws.forEach((f) => f.addEventListener('click', () => f.classList.toggle('flip')));
+    if (touch && sws.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        setTimeout(() => e.target.classList.add('flip'), 700 + [...sws].indexOf(e.target) % 2 * 250);
+      }), { threshold: .75 });
+      sws.forEach((f) => io.observe(f));
     }
     // screen tabs above the slider swap the compared pair
     document.querySelectorAll('.ba-tabs button').forEach((b) => b.addEventListener('click', () => {

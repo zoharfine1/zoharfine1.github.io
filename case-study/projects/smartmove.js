@@ -60,6 +60,7 @@ CASE({
     ],
     phone: true,   // tall phone-screen slider
     // each screen = one wireframe/final pair; tabs above the slider switch between them
+    reveal: true,  // true = row of UX screens that turn into UI on hover; false = tabs + slider
     screens: [
       { name: 'Home',  before: { src: 'img/work/smartmove/sm_wire_home.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_home.webp', label: 'Final UI' } },
       { name: 'Chat',  before: { src: 'img/work/smartmove/sm_wire_chat.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_chat.webp', label: 'Final UI' } }
