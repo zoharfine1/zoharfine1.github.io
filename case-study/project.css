@@ -68,7 +68,9 @@
 .cs-num{display:inline-flex;font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(15px,1.1vw,19px);color:var(--bacc);line-height:1;font-variant-numeric:tabular-nums}
 .cs-label{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in oklab,var(--foreground) 62%,transparent);display:flex;align-items:center;gap:14px}
 .cs-label{color:var(--bacc)}
-.cs-label::before{content:"";width:clamp(28px,3vw,56px);height:1.5px;background:currentColor;opacity:.6}
+.cs-label{gap:10px}
+.cs-label::before{content:"";width:clamp(16px,1.2vw,20px);aspect-ratio:1;background:url(img/star.svg) center/contain no-repeat;rotate:-90deg;scale:.4;transition:rotate 1s cubic-bezier(.34,1.56,.64,1) .15s,scale .6s cubic-bezier(.34,1.56,.64,1) .15s}
+.cs-head.in .cs-label::before{rotate:0deg;scale:1}
 .odo{display:inline-block;height:1em;overflow:hidden}
 .odo>span{display:flex;flex-direction:column;transition:transform 1.2s cubic-bezier(.22,1,.36,1);transition-delay:calc(var(--i) * .12s + .1s)}
 .odo>span>span{height:1em;line-height:1}
