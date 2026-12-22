@@ -80,7 +80,7 @@ CASE({
     imageAlt: 'House + AI spark + SmartMove wordmark = the Smartmove logo',
     videos: [
       { src: 'img/work/smartmove/sm_logo_anim.svg', alt: 'Smartmove logo animation: home, spark of AI, S and the wordmark', bg: '#fff' },
-      { src: 'img/work/smartmove/sm_v_logo_white.mp4', poster: 'img/work/smartmove/sm_v_logo_white.jpg', alt: 'Smartmove logo animation on white', bg: '#fff' }
+      { src: 'img/work/smartmove/sm_icons.webp', alt: 'The Smartmove app icon on an iPhone home screen', bg: '#e9e9e9' }
     ],
     logo: 'img/work/smartmove_logo.svg',
     colors: [
