@@ -348,3 +348,11 @@
 @media (max-width:1023px){.ic-viewport{--per:2}}
 @media (max-width:759px){.ic-viewport{--per:1.2;--gap:12px;margin-inline:-20px;padding-inline:20px}}
 @media (prefers-reduced-motion:reduce){.ic-viewport{overflow-x:auto;scroll-snap-type:x mandatory}.ic{scroll-snap-align:start}.ic.clone{display:none}.ic-glow{animation:none}.ic-ring .arc{transition:none}}
+/* drag-to-pan diagram (wide user flow): same frame height as before, the rest is revealed by dragging */
+.cs-pan{position:relative;margin-top:clamp(16px,2.4vh,24px);aspect-ratio:var(--ratio);overflow-x:auto;overflow-y:hidden;border-radius:clamp(14px,1.4vw,22px);background:#fff;cursor:grab;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent);overscroll-behavior-x:contain}
+.cs-pan.at-end{-webkit-mask-image:none;mask-image:none}
+.cs-pan.grabbing{cursor:grabbing;user-select:none}
+.cs-pan img{display:block;height:100%;width:auto;max-width:none;pointer-events:none}
+.cs-pan:focus-visible{outline:2px solid var(--bacc);outline-offset:3px}
+.cs-pan-hint{margin:10px 0 0;font-size:13px;opacity:.6}
+.cs-pan-hint::after{content:" →"}
