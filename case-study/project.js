@@ -80,7 +80,7 @@
         <div class="cs-more-body" id="${id}"><div>
           ${m.text ? `<p>${t(m.text)}</p>` : ''}
           ${m.lists ? `<div class="cs-more-lists">${m.lists.map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
-          ${m.pan ? `<div class="cs-pan" tabindex="0" role="region" aria-label="${esc(m.panAlt || 'Scrollable diagram')}" style="--ratio:${m.panRatio || '1320/765'}"><img src="${esc(m.pan)}" alt="${esc(m.panAlt || '')}" loading="lazy" draggable="false"></div><p class="cs-pan-hint">Drag sideways to follow the full flow</p>` : ''}
+          ${m.pan ? `<div class="cs-pan${m.panHeight ? ' free' : ''}" tabindex="0" role="region" aria-label="${esc(m.panAlt || 'Scrollable diagram')}" style="--ratio:${m.panRatio || '1320/765'}${m.panHeight ? `;--ph:${+m.panHeight}px` : ''}"><img src="${esc(m.pan)}" alt="${esc(m.panAlt || '')}" loading="lazy" draggable="false"></div><p class="cs-pan-hint">${m.panHeight ? 'Drag to explore the full flow' : 'Drag sideways to follow the full flow'}</p>` : ''}
           ${m.images ? `<div class="cs-more-grid">${m.images.map((s) => /\.(webp|png|jpe?g|svg|gif)$/i.test(s) ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<div class="cs-ph-box">${t(s)}</div>`).join('')}</div>` : ''}
         </div></div>
       </div>` : '';
@@ -274,9 +274,9 @@
     });
     // drag-to-pan diagrams (mouse drag; touch scrolls natively)
     document.querySelectorAll('.cs-pan').forEach((el) => {
-      let x0 = 0, s0 = 0, down = false;
-      el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = el.scrollLeft; el.classList.add('grabbing'); el.setPointerCapture(e.pointerId); });
-      el.addEventListener('pointermove', (e) => { if (down) el.scrollLeft = s0 - (e.clientX - x0); });
+      let x0 = 0, s0 = 0, y0 = 0, t0 = 0, down = false;
+      el.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; x0 = e.clientX; s0 = el.scrollLeft; y0 = e.clientY; t0 = el.scrollTop; el.classList.add('grabbing'); el.setPointerCapture(e.pointerId); });
+      el.addEventListener('pointermove', (e) => { if (down) { el.scrollLeft = s0 - (e.clientX - x0); el.scrollTop = t0 - (e.clientY - y0); } });
       const up = () => { down = false; el.classList.remove('grabbing'); };
       el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
       const edge = () => { el.classList.toggle('at-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 4); el.classList.toggle('at-start', el.scrollLeft <= 4); };

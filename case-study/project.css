@@ -354,5 +354,8 @@
 .cs-pan.grabbing{cursor:grabbing;user-select:none}
 .cs-pan img{display:block;height:100%;width:auto;max-width:none;pointer-events:none}
 .cs-pan:focus-visible{outline:2px solid var(--bacc);outline-offset:3px}
+.cs-pan.free{overflow:auto;overscroll-behavior:auto}
+.cs-pan.free img{height:var(--ph)}
+@media (max-width:759px){.cs-pan.free{aspect-ratio:4/3}.cs-pan.free img{height:calc(var(--ph)*.9)}}
 .cs-pan-hint{margin:10px 0 0;font-size:13px;opacity:.6}
 .cs-pan-hint::after{content:" →"}
