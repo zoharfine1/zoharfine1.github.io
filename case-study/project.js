@@ -23,7 +23,7 @@
   let n = 0; const index = [];
   const head = (id, label, title) => {
     n += 1; const num = String(n).padStart(2, '0'); index.push({ id, num, label });
-    return `<div class="cs-head rv"><span class="cs-num" data-num="${num}">${num}</span><span class="cs-label">${label}</span></div>
+    return `<div class="cs-head rv"><span class="cs-label">${label}</span></div>
       <h2 class="cs-h2 rv" style="--o:1">${t(title)}</h2>`;
   };
 
@@ -80,7 +80,7 @@
       <p class="cs-text rv" style="--o:2">${t(p.text)}</p>
       ${p.steps ? (typeof p.steps[0] === 'string'
         ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>`
-        : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
+        : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
       ${p.before && p.after ? `
       <div class="ba rv" style="--o:3" id="ba">
         <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
@@ -149,7 +149,7 @@
       + (d.final ? final(d.final) : '')
       + (d.results ? results(d.results) : '');
     // from Overview on the page splits: a sticky index on the left quarter, the story on the right
-    const nav = `<nav class="cs-index" id="cs-index" aria-label="On this page"><p class="cs-index-k">${esc(d.name)}</p><ol>${index.map((i) => `<li><a href="#${i.id}" data-id="${i.id}"><span class="n">${i.num}</span><span class="l">${i.label}</span></a></li>`).join('')}</ol></nav>`;
+    const nav = `<nav class="cs-index" id="cs-index" aria-label="On this page"><p class="cs-index-k">${esc(d.name)}</p><ol>${index.map((i) => `<li><a href="#${i.id}" data-id="${i.id}"><span class="l">${i.label}</span></a></li>`).join('')}</ol></nav>`;
     root.innerHTML = hero(d, k)
       + (body ? `<div class="cs-body" id="cs-body"><aside class="cs-aside">${nav}</aside><div class="cs-main">${body}</div></div>` : '')
       + next(k);
