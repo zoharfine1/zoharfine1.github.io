@@ -79,7 +79,7 @@ CASE({
     image: 'img/work/smartmove/sm_logo_build.webp',
     imageAlt: 'House + AI spark + SmartMove wordmark = the Smartmove logo',
     videos: [
-      { src: 'img/work/smartmove/sm_v_logo.mp4', poster: 'img/work/smartmove/sm_v_logo.jpg', alt: 'Smartmove logo animation on the brand gradient', bg: 'linear-gradient(135deg,#4BC1ED,#5B6FD4)' },
+      { src: 'img/work/smartmove/sm_logo_anim.svg', alt: 'Smartmove logo animation: home, spark of AI, S and the wordmark', bg: '#fff' },
       { src: 'img/work/smartmove/sm_v_logo_white.mp4', poster: 'img/work/smartmove/sm_v_logo_white.jpg', alt: 'Smartmove logo animation on white', bg: '#fff' }
     ],
     logo: 'img/work/smartmove_logo.svg',

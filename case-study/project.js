@@ -13,7 +13,7 @@
   // text in [brackets] is a placeholder: show it, but mark it so it is easy to spot
   const t = (s) => { const v = String(s ?? ''); return /^\[.*\]$/s.test(v.trim()) ? `<span class="ph">${esc(v.trim().slice(1, -1))}</span>` : esc(v); };
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
-  const vid = (src, poster, label) => `<video src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(label || '')}"></video>`;
+  const vid = (src, poster, label) => /\.svg$/.test(src) ? `<img src="${esc(src)}" alt="${esc(label || '')}" loading="lazy">` : `<video src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(label || '')}"></video>`;
   const protos = (pr) => {
     const list = Array.isArray(pr) ? pr : pr ? [pr] : [];
     if (!list.length) return '';
