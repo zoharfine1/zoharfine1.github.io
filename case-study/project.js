@@ -13,6 +13,7 @@
   // text in [brackets] is a placeholder: show it, but mark it so it is easy to spot
   const t = (s) => { const v = String(s ?? ''); return /^\[.*\]$/s.test(v.trim()) ? `<span class="ph">${esc(v.trim().slice(1, -1))}</span>` : esc(v); };
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  const vid = (src, poster, label) => `<video src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(label || '')}"></video>`;
   const protos = (pr) => {
     const list = Array.isArray(pr) ? pr : pr ? [pr] : [];
     if (!list.length) return '';
@@ -75,6 +76,7 @@
         <ol class="cs-insights">${(r.insights || []).map((s, i) => typeof s === 'string'
           ? `<li class="rv" style="--o:${i + 2}"><p>${t(s)}</p></li>`
           : `<li class="rv rich" style="--o:${i + 2}"><div>${s.stat ? `<b class="font-wide">${esc(s.stat)}</b>` : ''}<h3>${t(s.title)}</h3>${s.text ? `<p>${t(s.text)}</p>` : ''}</div></li>`).join('')}</ol>
+      ${r.video ? `<figure class="cs-wide-video rv" style="aspect-ratio:${r.videoRatio || '16/9'}">${vid(r.video, r.videoPoster, r.videoAlt)}</figure>` : ''}
       ${r.source ? `<p class="cs-source rv">${esc(r.source)}</p>` : ''}
       </div>
       ${more(r.more, 'more-research')}
@@ -105,6 +107,7 @@
       ${head('branding', 'Branding', b.title)}
       <p class="cs-text rv" style="--o:2">${t(b.text)}</p>
       ${b.image ? `<figure class="cs-brand-story rv" style="--o:3"><img src="${esc(b.image)}" alt="${esc(b.imageAlt || '')}" loading="lazy"></figure>` : ''}
+      ${b.videos ? `<div class="cs-brand-videos">${b.videos.map((x, i) => `<figure class="cs-brand-video rv" style="--o:${i + 3};background:${esc(x.bg || 'transparent')}">${vid(x.src, x.poster, x.alt)}</figure>`).join('')}</div>` : ''}
       <div class="cs-brand">
         ${b.logo ? `<div class="cs-logo-card rv${b.logoOn === 'light' ? ' light' : ''}" style="--o:2"><img src="${esc(b.logo)}" alt="${esc(window.__case.name)} logo" loading="lazy"><span>Logo</span></div>` : ''}
         ${b.colors ? `<div class="cs-swatches rv" style="--o:3">${b.colors.map((c, i) => `<div class="sw" style="--c:${esc(c.hex)};--i:${i}"><i></i><b>${esc(c.hex)}</b><small>${t(c.name)}</small></div>`).join('')}</div>` : ''}
@@ -116,6 +119,7 @@
     <section class="cs-sec" id="final">
       ${head('final', 'Final design', f.title)}
       <p class="cs-text rv" style="--o:2">${t(f.text)}</p>
+      ${f.clips ? `<div class="cs-clips">${f.clips.map((c, i) => `<figure class="cs-clip rv" style="--o:${i + 2}"><div class="cs-clip-frame">${vid(c.src, c.poster, c.label)}</div>${c.label || c.caption ? `<figcaption>${c.label ? `<small>${esc(c.label)}</small>` : ''}${c.caption ? t(c.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
       <div class="cs-gallery">${(f.gallery || []).map((g, i) => `<figure class="rv${g.wide ? ' wide' : ''}${g.caption ? ' has-cap' : ''}" style="--o:${(i % 2) + 2}"><div class="ph-img"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy"></div>${g.caption || g.label ? `<figcaption>${g.label ? `<small>${esc(g.label)}</small>` : ''}${g.caption ? t(g.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>
       ${protos(f.prototype)}
     </section>`;
@@ -232,6 +236,18 @@
         if (e.key === 'ArrowLeft') { setX(x - step); e.preventDefault(); }
         if (e.key === 'ArrowRight') { setX(x + step); e.preventDefault(); }
       });
+    }
+    // looping clips play only while on screen (saves battery); reduced motion = tap to play
+    const vids = document.querySelectorAll('.cs-clip video, .cs-brand-video video, .cs-wide-video video');
+    if (vids.length && 'IntersectionObserver' in window) {
+      if (reduced) vids.forEach((v) => { v.controls = true; v.preload = 'metadata'; });
+      else {
+        const vo = new IntersectionObserver((es) => es.forEach((e) => {
+          const v = e.target;
+          if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+        }), { threshold: .35 });
+        vids.forEach((v) => vo.observe(v));
+      }
     }
     // UX -> UI reveal cards: hover on desktop; on touch they flip once in view, tap toggles
     const sws = document.querySelectorAll('.uxs');

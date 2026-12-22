@@ -36,6 +36,7 @@ CASE({
       { title: 'House hunting spills over into personal time', text: 'Renters feel it turns into an exhausting second job, consuming their evenings and weekends.' },
       { stat: '88%', title: 'Users expect AI to be a smart deal finder, not just a chatbot', text: '22 of 25 respondents want real-time alerts for listings that strictly match their budget.' }
     ],
+    video: 'img/work/smartmove/sm_v_insights.mp4', videoPoster: 'img/work/smartmove/sm_v_insights.jpg', videoRatio: '1220/768', videoAlt: 'Problem statement and insight cards animation',
     source: 'Insights gathered from user surveys.',
     more: {
       label: 'Meet the persona',
@@ -77,6 +78,10 @@ CASE({
     text: 'The logo joins three ideas: the roof of a home, the four-point spark that stands for AI, and a soft rounded wordmark. The palette moves from calm navy to light sky blue, set in Rubik.',
     image: 'img/work/smartmove/sm_logo_build.webp',
     imageAlt: 'House + AI spark + SmartMove wordmark = the Smartmove logo',
+    videos: [
+      { src: 'img/work/smartmove/sm_v_logo.mp4', poster: 'img/work/smartmove/sm_v_logo.jpg', alt: 'Smartmove logo animation on the brand gradient', bg: 'linear-gradient(135deg,#4BC1ED,#5B6FD4)' },
+      { src: 'img/work/smartmove/sm_v_logo_white.mp4', poster: 'img/work/smartmove/sm_v_logo_white.jpg', alt: 'Smartmove logo animation on white', bg: '#fff' }
+    ],
     logo: 'img/work/smartmove_logo.svg',
     colors: [
       { hex: '#37437F', name: 'Navy' },
@@ -95,6 +100,13 @@ CASE({
   final: {
     title: 'Just talk. Smartmove builds the perfect match',
     text: 'Finding a home is finally effortless. The AI analyses every listing against your conversation and turns vague wants into a short list of verified places.',
+    // short muted loops shown in a phone frame (MP4 H.264, cropped to the phone)
+    clips: [
+      { src: 'img/work/smartmove/sm_v_onboarding.mp4', poster: 'img/work/smartmove/sm_v_onboarding.jpg', label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
+      { src: 'img/work/smartmove/sm_v_search.mp4', poster: 'img/work/smartmove/sm_v_search.jpg', label: 'Search', caption: 'Describe the home you want in your own words, and the matches arrive.' },
+      { src: 'img/work/smartmove/sm_v_flow.mp4', poster: 'img/work/smartmove/sm_v_flow.jpg', label: 'From match to message', caption: 'Open a listing, read the AI insights and contact the landlord in one flow.' },
+      { src: 'img/work/smartmove/sm_v_walkthrough.mp4', poster: 'img/work/smartmove/sm_v_walkthrough.jpg', label: 'Full walkthrough', caption: 'From the first screen to a signed contract: viewing, calendar and documents.' }
+    ],
     gallery: [
       { src: 'img/work/smartmove/sm_search.webp', wide: true, label: 'Search' },
       { src: 'img/work/smartmove/sm_onboarding.webp', label: 'Onboarding', caption: 'Your ideal home begins with a conversation. Just speak or text, and Smartmove finds your apartment and handles the rest.' },
