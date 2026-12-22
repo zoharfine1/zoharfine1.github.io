@@ -59,8 +59,11 @@ CASE({
       { title: 'Detailed Design & Solution', items: ['Design system & components', 'UI design (high-fi)', 'Interactive prototyping', 'Usability testing'] }
     ],
     phone: true,   // tall phone-screen slider
-    before: { src: 'img/work/smartmove/sm_wire_home.webp', label: 'UX wireframe' },
-    after:  { src: 'img/work/smartmove/sm_ui_home.webp', label: 'Final UI' },
+    // each screen = one wireframe/final pair; tabs above the slider switch between them
+    screens: [
+      { name: 'Home',  before: { src: 'img/work/smartmove/sm_wire_home.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_home.webp', label: 'Final UI' } },
+      { name: 'Chat',  before: { src: 'img/work/smartmove/sm_wire_chat.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_chat.webp', label: 'Final UI' } }
+    ],
     more: {
       label: 'See the user flow',
       text: 'The user describes what they want in the chat, the AI analyses it and returns matching listings, and an automated bot contacts landlords and books viewings.',

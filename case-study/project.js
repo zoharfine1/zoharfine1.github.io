@@ -87,6 +87,7 @@
       ${p.steps ? (typeof p.steps[0] === 'string'
         ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>`
         : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
+      ${p.screens ? (p.before = p.screens[0].before, p.after = p.screens[0].after, `<div class="ba-tabs rv" role="tablist" aria-label="Choose a screen">${p.screens.map((x, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-b="${esc(x.before.src)}" data-a="${esc(x.after.src)}">${esc(x.name)}</button>`).join('')}</div>`) : ''}
       ${p.before && p.after ? `
       <div class="ba rv${p.phone ? ' phone' : ''}" style="--o:3" id="ba">
         <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
@@ -231,6 +232,18 @@
         if (e.key === 'ArrowRight') { setX(x + step); e.preventDefault(); }
       });
     }
+    // screen tabs above the slider swap the compared pair
+    document.querySelectorAll('.ba-tabs button').forEach((b) => b.addEventListener('click', () => {
+      if (!ba || b.classList.contains('on')) return;
+      document.querySelectorAll('.ba-tabs button').forEach((x) => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
+      ba.classList.add('swap');
+      setTimeout(() => {
+        ba.querySelector('.ba-after').src = b.dataset.a; ba.querySelector('.ba-before img').src = b.dataset.b;
+        setX(50); ba.classList.remove('swap');
+      }, 180);
+    }));
+    // preload the other pairs so switching is instant
+    document.querySelectorAll('.ba-tabs button').forEach((b) => { new Image().src = b.dataset.a; new Image().src = b.dataset.b; });
     // a one-time nudge shows that the slider can be dragged
     function nudge() {
       if (reduced || !ba) return;
