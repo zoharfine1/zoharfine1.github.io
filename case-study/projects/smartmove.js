@@ -101,10 +101,13 @@ CASE({
   },
 
   results: {
-    title: '[What came out of it]',
+    label: 'Reflection',
+    title: 'What I’m taking into the next project',
+    boxTitle: '',
     learnings: [
-      '[Learning 1: what you would keep doing]',
-      '[Learning 2: what you would do differently next time]'
+      { title: 'The hardest part', text: 'Fitting a lot of content into one system that still has to feel calm and easy to use.' },
+      { title: 'What changed along the way', text: 'Midway we added shortcuts: one tap sends a message we had already written for the user, without leaving the screen.' },
+      { title: 'What I’d do next', text: 'Test how people actually use Smartmove: do they use all the features, and do they find what they are looking for faster?' }
     ]
   }
 });

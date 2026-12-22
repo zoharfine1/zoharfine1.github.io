@@ -114,9 +114,9 @@
 
   const results = (r) => `
     <section class="cs-sec" id="results">
-      ${head('results', 'Results', r.title)}
+      ${head('results', r.label || 'Results', r.title)}
       ${r.stats ? `<div class="cs-stats">${r.stats.map((s, i) => `<div class="rv" style="--o:${i + 2}"><b class="font-wide"><span data-count="${+s.value || 0}">0</span>${esc(s.suffix || '')}</b><p>${t(s.label)}</p></div>`).join('')}</div>` : ''}
-      ${r.learnings ? `<div class="cs-learn rv" style="--o:2"><h3>What I learned</h3><ul>${r.learnings.map((l) => `<li>${t(l)}</li>`).join('')}</ul></div>` : ''}
+      ${r.learnings ? `<div class="cs-learn rv${typeof r.learnings[0] === 'object' ? ' rich' : ''}" style="--o:2">${r.boxTitle === '' ? '' : `<h3>${esc(r.boxTitle || 'What I learned')}</h3>`}<ul>${r.learnings.map((l) => typeof l === 'object' ? `<li><b>${esc(l.title)}</b>${t(l.text)}</li>` : `<li>${t(l)}</li>`).join('')}</ul></div>` : ''}
     </section>`;
 
   const next = (k) => {

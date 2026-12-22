@@ -190,6 +190,9 @@
 .cs-learn ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px 40px}
 .cs-learn li{position:relative;padding-left:30px;font-size:clamp(16px,1.25vw,21px);line-height:1.45}
 .cs-learn li::before{content:"";position:absolute;left:0;top:.25em;width:18px;height:18px;background:url(img/star.svg) center/contain no-repeat;filter:brightness(0) invert(1)}
+.cs-learn.rich ul{grid-template-columns:repeat(3,1fr);gap:24px 32px}
+.cs-learn.rich li b{display:block;margin-bottom:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+@media (max-width:1023px){.cs-learn.rich ul{grid-template-columns:1fr}}
 .cs-learn .ph{color:rgb(255 255 255 / .75);background-image:repeating-linear-gradient(90deg,rgb(255 255 255 / .6) 0 5px,transparent 5px 9px)}
 
 /* next project */
