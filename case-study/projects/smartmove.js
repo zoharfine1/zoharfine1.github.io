@@ -30,14 +30,20 @@ CASE({
 
   research: {
     title: 'Searching for a home had become a second job',
-    text: 'We ran user surveys with young renters to understand how they search today, what slows them down and what they expect from AI.',
-    insights: [
-      { stat: '72%', title: 'The current search is lengthy and inefficient', text: 'Of renters spend over a month (and up to 6 months) searching for their current apartment.' },
-      { title: 'House hunting spills over into personal time', text: 'Renters feel it turns into an exhausting second job, consuming their evenings and weekends.' },
-      { stat: '88%', title: 'Users expect AI to be a smart deal finder, not just a chatbot', text: '22 of 25 respondents want real-time alerts for listings that strictly match their budget.' }
-    ],
-    video: 'img/work/smartmove/sm_v_insights.mp4', videoPoster: 'img/work/smartmove/sm_v_insights.jpg', videoRatio: '1220/768', videoAlt: 'Problem statement and insight cards animation',
-    source: 'Insights gathered from user surveys.',
+    // insight carousel rebuilt from the Figma problem-statement slide (cards slide by themselves)
+    carousel: {
+      label: 'Problem statement',
+      statement: 'Young renters aged 20–35 need a centralized platform to find compatible roommates and apartments aligned with their lifestyle.',
+      text: 'Their current struggle to navigate chaotic social media feeds and endless group chats leads to severe search fatigue, wasted time, and poor living dynamics.',
+      cards: [
+        { top: 'The current search process is lengthy and inefficient, causing severe search fatigue.', stat: '72', text: 'Of renters spend over a month (and up to 6 months) searching for their current apartment.' },
+        { top: 'Searching for a home constantly **spills over** into personal time', text: 'Renters feel that apartment hunting turns into an exhausting second job, consuming their evenings and weekends.', glow: 'corner' },
+        { top: 'Users expect AI features to act as a **smart deal finder**, not just a chatbot.', ring: 88, text: '22 out of 25 respondents want real-time notifications for high-value listings that strictly match their exact budget.' },
+        { mid: 'Current search platforms break user trust through deceptive content, cluttered layouts, and dead-end communication.', glow: 'bottom' },
+        { stat: '80', statLabel: 'Active Renters', text: '80% of survey respondents currently live in rented housing, validating direct alignment with our core user base.' }
+      ],
+      source: 'A collection of insights gathered from **user surveys**'
+    },
     more: {
       label: 'Meet the persona',
       text: 'Maya Cohen, 23, is relocating to northern Israel to live on her own for the first time.',

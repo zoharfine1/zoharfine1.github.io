@@ -13,6 +13,21 @@
   // text in [brackets] is a placeholder: show it, but mark it so it is easy to spot
   const t = (s) => { const v = String(s ?? ''); return /^\[.*\]$/s.test(v.trim()) ? `<span class="ph">${esc(v.trim().slice(1, -1))}</span>` : esc(v); };
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
+  const rt = (v) => esc(v).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const icard = (c, i) => `<li class="ic${c.glow ? ' glow-' + esc(c.glow) : ''}" aria-roledescription="slide"><small>Insight ${i + 1}</small>
+      ${c.top ? `<h3>${rt(c.top)}</h3>` : ''}
+      ${c.stat ? `<b class="ic-stat">${esc(c.stat)}<i>%</i></b>${c.statLabel ? `<span class="ic-statlabel">${esc(c.statLabel)}</span>` : ''}` : ''}
+      ${c.ring ? `<span class="ic-ring" style="--p:${+c.ring}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="icg${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4BC1ED"/><stop offset="1" stop-color="#5B6FD4"/></linearGradient></defs><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc" stroke="url(#icg${i})" pathLength="100"/></svg><em>${+c.ring}%</em></span>` : ''}
+      ${c.mid ? `<h3 class="ic-mid">${rt(c.mid)}</h3>` : ''}
+      ${c.text ? `<p>${rt(c.text)}</p>` : ''}
+      ${c.glow ? '<span class="ic-glow" aria-hidden="true"></span>' : ''}</li>`;
+  const carousel = (c) => `<div class="cs-ins rv" style="--o:3">
+      ${c.label ? `<span class="cs-ins-label">${esc(c.label)}</span>` : ''}
+      ${c.statement ? `<p class="cs-ins-statement">${rt(c.statement)}</p>` : ''}
+      ${c.text ? `<p class="cs-ins-text">${rt(c.text)}</p>` : ''}
+      <div class="ic-viewport" aria-roledescription="carousel" aria-label="Research insights"><ol class="ic-track">${c.cards.map(icard).join('')}${c.cards.map(icard).join('').replace(/<li class="ic/g, '<li aria-hidden="true" class="clone ic')}</ol></div>
+      ${c.source ? `<p class="cs-ins-source">${rt(c.source)}</p>` : ''}
+    </div>`;
   const vid = (src, poster, label) => /\.(svg|webp|png|jpe?g)$/.test(src) ? `<img src="${esc(src)}" alt="${esc(label || '')}" loading="lazy">` : `<video src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(label || '')}"></video>`;
   const protos = (pr) => {
     const list = Array.isArray(pr) ? pr : pr ? [pr] : [];
@@ -72,7 +87,8 @@
     <section class="cs-sec" id="research">
       ${head('research', 'Research', r.title)}
       <div class="cs-split">
-        <p class="cs-text rv" style="--o:2">${t(r.text)}</p>
+        ${r.text ? `<p class="cs-text rv" style="--o:2">${t(r.text)}</p>` : ''}
+        ${r.carousel ? carousel(r.carousel) : ''}
         <ol class="cs-insights">${(r.insights || []).map((s, i) => typeof s === 'string'
           ? `<li class="rv" style="--o:${i + 2}"><p>${t(s)}</p></li>`
           : `<li class="rv rich" style="--o:${i + 2}"><div>${s.stat ? `<b class="font-wide">${esc(s.stat)}</b>` : ''}<h3>${t(s.title)}</h3>${s.text ? `<p>${t(s.text)}</p>` : ''}</div></li>`).join('')}</ol>
@@ -237,6 +253,19 @@
         if (e.key === 'ArrowRight') { setX(x + step); e.preventDefault(); }
       });
     }
+    // research insight carousel: one card step every 3.2s, endless loop, pauses on hover / when off screen
+    document.querySelectorAll('.ic-viewport').forEach((vp) => {
+      const track = vp.querySelector('.ic-track'), n = track.children.length / 2;
+      let i = 0, timer = null, onScreen = false, hover = false;
+      const step = () => { const c = track.children[0]; return c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0); };
+      const go = (k, anim = true) => { i = k; track.style.transition = anim ? '' : 'none'; track.style.transform = `translateX(${-i * step()}px)`; };
+      track.addEventListener('transitionend', () => { if (i >= n) { go(i - n, false); track.offsetWidth; track.style.transition = ''; } });
+      const run = () => { clearInterval(timer); timer = null; if (onScreen && !hover && !reduced) timer = setInterval(() => go(i + 1), 3200); };
+      vp.addEventListener('mouseenter', () => { hover = true; run(); });
+      vp.addEventListener('mouseleave', () => { hover = false; run(); });
+      addEventListener('resize', () => go(i, false));
+      if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { onScreen = e.isIntersecting; vp.classList.toggle('live', onScreen); run(); }), { threshold: .3 }).observe(vp);
+    });
     // looping clips play only while on screen (saves battery); reduced motion = tap to play
     const vids = document.querySelectorAll('.cs-clip video, .cs-brand-video video, .cs-wide-video video');
     if (vids.length && 'IntersectionObserver' in window) {
