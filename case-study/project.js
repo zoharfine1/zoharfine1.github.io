@@ -26,6 +26,7 @@
       ${c.statement ? `<p class="cs-ins-statement">${rt(c.statement)}</p>` : ''}
       ${c.text ? `<p class="cs-ins-text">${rt(c.text)}</p>` : ''}
       <div class="ic-viewport" aria-roledescription="carousel" aria-label="Research insights"><ol class="ic-track">${c.cards.map(icard).join('')}${c.cards.map(icard).join('').replace(/<li class="ic/g, '<li aria-hidden="true" class="clone ic')}</ol></div>
+      <div class="ic-dots" role="tablist" aria-label="Choose an insight">${c.cards.map((_, i) => `<button type="button" role="tab" aria-label="Insight ${i + 1}"${i ? '' : ' class="on" aria-selected="true"'}></button>`).join('')}</div>
       ${c.source ? `<p class="cs-ins-source">${rt(c.source)}</p>` : ''}
     </div>`;
   const vid = (src, poster, label) => /\.(svg|webp|png|jpe?g)$/.test(src) ? `<img src="${esc(src)}" alt="${esc(label || '')}" loading="lazy">` : `<video src="${esc(src)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="none" aria-label="${esc(label || '')}"></video>`;
@@ -258,7 +259,9 @@
       const track = vp.querySelector('.ic-track'), n = track.children.length / 2;
       let i = 0, timer = null, onScreen = false, hover = false;
       const step = () => { const c = track.children[0]; return c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0); };
-      const go = (k, anim = true) => { i = k; track.style.transition = anim ? '' : 'none'; track.style.transform = `translateX(${-i * step()}px)`; };
+      const dots = vp.parentElement.querySelectorAll('.ic-dots button');
+      const go = (k, anim = true) => { i = k; track.style.transition = anim ? '' : 'none'; track.style.transform = `translateX(${-i * step()}px)`; dots.forEach((d, j) => { const on = j === i % n; d.classList.toggle('on', on); d.setAttribute('aria-selected', on); }); };
+      dots.forEach((d, j) => d.addEventListener('click', () => { if (i >= n) go(i - n, false), track.offsetWidth; go(j); run(); }));
       track.addEventListener('transitionend', () => { if (i >= n) { go(i - n, false); track.offsetWidth; track.style.transition = ''; } });
       const next = () => { if (i >= n) { go(i - n, false); track.offsetWidth; } go(i + 1); };
       const run = () => { clearInterval(timer); timer = null; if (onScreen && !hover && !reduced && !document.hidden) timer = setInterval(next, 3200); };

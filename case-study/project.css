@@ -338,7 +338,13 @@
 .glow-bottom .ic-glow{left:5%;right:5%;bottom:-28%;height:72%;opacity:.75;animation:icBreath 5s ease-in-out infinite alternate}
 @keyframes icBreath{from{transform:scale(.92) translateY(5%)}to{transform:scale(1.06) translateY(-4%)}}
 @keyframes icDrift{from{transform:translate(0,0) scale(1)}to{transform:translate(18%,-8%) scale(1.08)}}
-.cs-ins-source{margin:4px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;text-align:center}
+.ic-dots{display:flex;justify-content:center;align-items:center;gap:2px;margin-top:-6px}
+.ic-dots button{width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.ic-dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:color-mix(in oklab,var(--foreground) 22%,transparent);transition:background .35s,scale .35s}
+.ic-dots button.on::before{background:var(--bacc);scale:1.25}
+.ic-dots button:hover::before{background:color-mix(in oklab,var(--bacc) 55%,transparent)}
+.ic-dots button:focus-visible{outline:2px solid var(--bacc);outline-offset:1px;border-radius:50%}
+.cs-ins-source{margin:14px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;text-align:center}
 @media (max-width:1023px){.ic-viewport{--per:2}}
 @media (max-width:759px){.ic-viewport{--per:1.2;--gap:12px;margin-inline:-20px;padding-inline:20px}}
 @media (prefers-reduced-motion:reduce){.ic-viewport{overflow-x:auto;scroll-snap-type:x mandatory}.ic{scroll-snap-align:start}.ic.clone{display:none}.ic-glow{animation:none}.ic-ring .arc{transition:none}}
