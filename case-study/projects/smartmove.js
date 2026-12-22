@@ -16,7 +16,7 @@ CASE({
     { label: 'Role',     value: 'Co-Lead UX/UI Designer' },
     { label: 'Team',     value: 'With Lior Rom' },
     { label: 'Platform', value: 'iOS · Mobile' },
-    { label: 'Tools',    value: 'Figma, Illustrator, After Effects, Gemini, Firefly' }
+    { label: 'Tools',    value: 'Figma, Illustrator, After Effects' }
   ],
 
   overview: {
