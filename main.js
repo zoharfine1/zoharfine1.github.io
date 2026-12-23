@@ -880,8 +880,8 @@ document.querySelectorAll('.hover-switch button').forEach((b) => b.addEventListe
   const restart=c=>{ set(''); void svg.getBoundingClientRect(); set(c); };
   // 3: one trip at a time; when it ends it checks whether the pointer is still on
   const step=()=>{
+    if(state==='go'||state==='back') return; // mid-jump: keep its timer, it calls step() again when it lands
     clearTimeout(t);
-    if(state==='go'||state==='back') return;
     const want=hover?'at':'';
     if(state===want) return;
     if(still){ set(want); return; }
