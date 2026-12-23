@@ -61,10 +61,10 @@ CASE({
     title: 'From research to a conversation-first product',
     text: 'We worked in four phases, from mapping how renters search today to a tested, high-fidelity prototype. The core decision: replace filters and endless scrolling with a conversation.',
     steps: [
-      { title: 'Research & Discovery', items: ['User interviews', 'Deceptive listing analysis', 'User personas', 'User journey mapping'] },
-      { title: 'Concept Design & Logic', items: ['Market benchmarking', 'AI matching logic', 'Information architecture', 'Smart search flows'] },
-      { title: 'Ideation & Characteristics', items: ['Design principles', 'AI mechanics & flow specs', 'Feature functionality', 'Low-fi wireframes'] },
-      { title: 'Detailed Design & Solution', items: ['Design system & components', 'UI design (high-fi)', 'Interactive prototyping', 'Usability testing'] }
+      { title: 'Research', items: ['User interviews', 'Listing analysis', 'Personas & journeys'] },
+      { title: 'Concept', items: ['Benchmarking', 'AI matching logic', 'Information architecture'] },
+      { title: 'Ideation', items: ['Design principles', 'AI flow specs', 'Low-fi wireframes'] },
+      { title: 'Design', items: ['Design system', 'Hi-fi UI & prototype', 'Usability testing'] }
     ],
     phone: true,   // tall phone-screen slider
     // each screen = one wireframe/final pair; tabs above the slider switch between them
