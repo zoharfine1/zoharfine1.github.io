@@ -81,7 +81,7 @@
           ${m.text ? `<p>${t(m.text)}</p>` : ''}
           ${m.persona ? `<div class="cs-persona"><img src="${esc(m.persona)}" alt="${esc(m.personaAlt || '')}" loading="lazy"><div class="cs-persona-cards">${(m.lists || []).map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>` : ''}
           ${m.lists && !m.persona ? `<div class="cs-more-lists">${m.lists.map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
-          ${m.pan ? `<div class="cs-pan${m.panHeight ? ' free' : ''}" tabindex="0" role="region" aria-label="${esc(m.panAlt || 'Scrollable diagram')}" style="--ratio:${m.panRatio || '1320/765'}${m.panHeight ? `;--ph:${+m.panHeight}px` : ''}"><img src="${esc(m.pan)}" alt="${esc(m.panAlt || '')}" loading="lazy" draggable="false"></div><p class="cs-pan-hint">${m.panHeight ? 'Drag to explore the full flow' : 'Drag sideways to follow the full flow'}</p>` : ''}
+          ${m.pan ? `<div class="cs-pan-wrap"><div class="cs-pan${m.panHeight ? ' free' : ''}${m.panZoom ? ' zoomable' : ''}" tabindex="0" role="region" aria-label="${esc(m.panAlt || 'Scrollable diagram')}" style="--ratio:${m.panRatio || '1320/765'}${m.panHeight ? `;--ph:${+m.panHeight}px` : ''}"><img src="${esc(m.pan)}" alt="${esc(m.panAlt || '')}" loading="lazy" draggable="false"></div>${m.panZoom ? `<div class="cs-zoom" role="toolbar" aria-label="Zoom"><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><output aria-live="polite">100%</output><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="fs" class="cs-zoom-fs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>` : ''}</div><p class="cs-pan-hint">${m.panZoom ? '<span class="h-hover">Drag to explore. Double-click or use + to zoom in</span><span class="h-touch">Drag sideways to explore. Tap + to zoom in</span>' : m.panHeight ? 'Drag to explore the full flow' : 'Drag sideways to follow the full flow'}</p>` : ''}
           ${m.images ? `<div class="cs-more-grid">${m.images.map((s) => /\.(webp|png|jpe?g|svg|gif)$/i.test(s) ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<div class="cs-ph-box">${t(s)}</div>`).join('')}</div>` : ''}
         </div></div>
       </div>` : '';
@@ -283,6 +283,29 @@
       const edge = () => { el.classList.toggle('at-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 4); el.classList.toggle('at-start', el.scrollLeft <= 4); };
       el.addEventListener('scroll', edge, { passive: true }); edge();
       el.querySelector('img').addEventListener('load', edge);
+      // zoom: buttons, double-click, ctrl/cmd + wheel; keeps the point under the cursor in place
+      const bar = el.parentElement.querySelector('.cs-zoom');
+      if (!bar) return;
+      const Z = [1, 1.5, 2, 3, 4], out = bar.querySelector('output');
+      let zi = 0;
+      const setZ = (k, cx = el.clientWidth / 2, cy = el.clientHeight / 2) => {
+        k = Math.max(0, Math.min(Z.length - 1, k)); if (k === zi) return;
+        const fx = (el.scrollLeft + cx) / el.scrollWidth, fy = (el.scrollTop + cy) / el.scrollHeight;
+        zi = k; el.style.setProperty('--z', Z[k]); el.classList.toggle('zoomed', k > 0);
+        el.scrollLeft = fx * el.scrollWidth - cx; el.scrollTop = fy * el.scrollHeight - cy;
+        out.textContent = Math.round(Z[k] * 100) + '%';
+        bar.querySelector('[data-z="out"]').disabled = k === 0; bar.querySelector('[data-z="in"]').disabled = k === Z.length - 1; edge();
+      };
+      bar.querySelector('[data-z="out"]').disabled = true;
+      bar.addEventListener('click', (e) => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.z === 'in') setZ(zi + 1); else if (b.dataset.z === 'out') setZ(zi - 1);
+        else { const w = el.parentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (w.requestFullscreen) w.requestFullscreen(); }
+      });
+      if (!document.fullscreenEnabled) bar.querySelector('.cs-zoom-fs').hidden = true;
+      el.addEventListener('dblclick', (e) => { const r = el.getBoundingClientRect(); setZ(zi === Z.length - 1 ? 0 : zi + 1, e.clientX - r.left, e.clientY - r.top); });
+      el.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = el.getBoundingClientRect(); setZ(zi + (e.deltaY < 0 ? 1 : -1), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+      el.addEventListener('keydown', (e) => { if (e.key === '+' || e.key === '=') setZ(zi + 1); else if (e.key === '-') setZ(zi - 1); });
     });
     // looping clips play only while on screen (saves battery); reduced motion = tap to play
     const vids = document.querySelectorAll('.cs-clip video, .cs-brand-video video, .cs-wide-video video');

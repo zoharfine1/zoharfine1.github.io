@@ -303,8 +303,8 @@
 .uxs:hover .uxs-state i:last-child,.uxs:focus-visible .uxs-state i:last-child,.uxs.flip .uxs-state i:last-child{translate:0 0}
 @media (max-width:1023px){.uxs-grid{--n:2}}
 @media (prefers-reduced-motion:reduce){.uxs-ux,.uxs-frame,.uxs-state i{transition:none}}
-.ba-hint .h-touch{display:none}
-@media (hover:none){.ba-hint .h-hover{display:none}.ba-hint .h-touch{display:inline}}
+.ba-hint .h-touch,.cs-pan-hint .h-touch{display:none}
+@media (hover:none){.ba-hint .h-hover,.cs-pan-hint .h-hover{display:none}.ba-hint .h-touch,.cs-pan-hint .h-touch{display:inline}}
 /* looping phone clips + brand video */
 .cs-clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:clamp(16px,2vw,32px);margin:clamp(24px,4vh,40px) 0 clamp(28px,5vh,56px)}
 .cs-clip{margin:0}
@@ -372,5 +372,19 @@
 .cs-pan.free{overflow:auto;overscroll-behavior:auto}
 .cs-pan.free img{height:var(--ph)}
 @media (max-width:759px){.cs-pan.free{aspect-ratio:4/3}.cs-pan.free img{height:calc(var(--ph)*.9)}}
+.cs-pan-wrap{position:relative}
+.cs-pan.zoomable{overflow:auto;overscroll-behavior:auto;-webkit-mask-image:none;mask-image:none}
+.cs-pan.zoomable img{height:calc(100% * var(--z,1));transition:none}
+.cs-pan.zoomable:not(.zoomed){overflow-y:hidden}
+.cs-zoom{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgb(255 255 255 / .92);box-shadow:0 6px 18px -8px rgb(0 0 0 / .35),0 0 0 1px rgb(0 0 0 / .06);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cs-zoom button{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--primary);font:500 20px/1 var(--sans);cursor:pointer;display:grid;place-items:center;transition:background-color .2s}
+.cs-zoom button:hover:not(:disabled){background:var(--secondary)}
+.cs-zoom button:disabled{opacity:.3;cursor:default}
+.cs-zoom button:focus-visible{outline:2px solid var(--bacc);outline-offset:1px}
+.cs-zoom svg{width:18px;height:18px}
+.cs-zoom output{min-width:44px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums;opacity:.7}
+.cs-pan-wrap:fullscreen{background:#fff;display:flex;align-items:center}
+.cs-pan-wrap:fullscreen .cs-pan{width:100%;height:100%;aspect-ratio:auto;margin:0;border-radius:0}
+@media (max-width:759px){.cs-pan.zoomable{aspect-ratio:4/3}}
 .cs-pan-hint{margin:10px 0 0;font-size:13px;opacity:.6}
 .cs-pan-hint::after{content:" →"}
