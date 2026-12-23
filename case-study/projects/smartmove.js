@@ -52,7 +52,7 @@ CASE({
         { title: 'Pain points', items: ['Cluttered UI and low-quality, outdated listing photos', 'Unresponsive landlords and agents delay viewings', 'No quick neighbourhood insights'] },
         { title: 'User needs', items: ['A clean, minimal UI with high-resolution images', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
       ],
-      persona: 'img/work/smartmove/sm_persona.webp',
+      persona: 'img/work/smartmove/sm_persona_photo.webp',
       personaAlt: 'Maya Cohen, 23, the Smartmove persona'
     }
   },
