@@ -392,8 +392,8 @@
   const restart=c=>{ set(''); void svg.getBoundingClientRect(); set(c); };
   // 3: one trip at a time; when it ends it checks whether the pointer is still on
   const step=()=>{
-    clearTimeout(t);
     if(state==='go'||state==='back') return;
+    clearTimeout(t);
     const want=hover?'at':'';
     if(state===want) return;
     if(still){ set(want); return; }
