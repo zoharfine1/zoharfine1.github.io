@@ -79,7 +79,8 @@
         <button class="cs-more-btn" type="button" aria-expanded="false" aria-controls="${id}"><span>${esc(m.label || 'Read more')}</span><i aria-hidden="true"></i></button>
         <div class="cs-more-body" id="${id}"><div>
           ${m.text ? `<p>${t(m.text)}</p>` : ''}
-          ${m.lists ? `<div class="cs-more-lists">${m.lists.map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
+          ${m.persona ? `<div class="cs-persona"><img src="${esc(m.persona)}" alt="${esc(m.personaAlt || '')}" loading="lazy"><div class="cs-persona-cards">${(m.lists || []).map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>` : ''}
+          ${m.lists && !m.persona ? `<div class="cs-more-lists">${m.lists.map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
           ${m.pan ? `<div class="cs-pan${m.panHeight ? ' free' : ''}" tabindex="0" role="region" aria-label="${esc(m.panAlt || 'Scrollable diagram')}" style="--ratio:${m.panRatio || '1320/765'}${m.panHeight ? `;--ph:${+m.panHeight}px` : ''}"><img src="${esc(m.pan)}" alt="${esc(m.panAlt || '')}" loading="lazy" draggable="false"></div><p class="cs-pan-hint">${m.panHeight ? 'Drag to explore the full flow' : 'Drag sideways to follow the full flow'}</p>` : ''}
           ${m.images ? `<div class="cs-more-grid">${m.images.map((s) => /\.(webp|png|jpe?g|svg|gif)$/i.test(s) ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<div class="cs-ph-box">${t(s)}</div>`).join('')}</div>` : ''}
         </div></div>

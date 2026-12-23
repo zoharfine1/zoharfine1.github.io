@@ -50,9 +50,10 @@ CASE({
       lists: [
         { title: 'Motivations', items: ['Live independently, without roommates', 'An active urban life near malls, supermarkets and restaurants', 'A clear, visual search with smart assistance'] },
         { title: 'Pain points', items: ['Cluttered UI and low-quality, outdated listing photos', 'Unresponsive landlords and agents delay viewings', 'No quick neighbourhood insights'] },
-        { title: 'Needs', items: ['A clean, minimal UI with high-resolution images', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
+        { title: 'User needs', items: ['A clean, minimal UI with high-resolution images', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
       ],
-      images: ['img/work/smartmove/sm_persona.webp']
+      persona: 'img/work/smartmove/sm_persona.webp',
+      personaAlt: 'Maya Cohen, 23, the Smartmove persona'
     }
   },
 
