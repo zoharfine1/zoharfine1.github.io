@@ -52,7 +52,7 @@ CASE({
         { title: 'Pain points', items: ['Cluttered UI and low-quality, outdated listing photos', 'Unresponsive landlords and agents delay viewings', 'No quick neighbourhood insights'] },
         { title: 'Needs', items: ['A clean, minimal UI with high-resolution images', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
       ],
-      images: ['img/work/smartmove/sm_persona.webp', 'img/work/smartmove/sm_hand.webp']
+      images: ['img/work/smartmove/sm_persona.webp']
     }
   },
 
