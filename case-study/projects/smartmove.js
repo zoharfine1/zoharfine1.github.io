@@ -90,7 +90,8 @@ CASE({
       { src: 'img/work/smartmove/sm_logo_anim_brand.svg', alt: 'Smartmove logo animation on the brand gradient: home, spark of AI, S and the wordmark', bg: '#5B6FD4' },
       { src: 'img/work/smartmove/sm_icon_phone.webp', alt: 'The Smartmove app icon on an iPhone home screen', bg: '#d9d9d9' }
     ],
-    logo: 'img/work/smartmove_logo.svg',
+    logo: 'img/work/smartmove/sm_logo_construction.svg',
+    logoFull: true,
     colors: [
       { hex: '#37437F', name: 'Navy' },
       { hex: '#5B6FD4', name: 'Indigo' },

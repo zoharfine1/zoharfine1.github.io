@@ -127,7 +127,7 @@
       ${b.image ? `<figure class="cs-brand-story rv" style="--o:3"><img src="${esc(b.image)}" alt="${esc(b.imageAlt || '')}" loading="lazy"></figure>` : ''}
       ${b.videos ? `<div class="cs-brand-videos">${b.videos.map((x, i) => `<figure class="cs-brand-video rv" style="--o:${i + 3};background:${esc(x.bg || 'transparent')}">${vid(x.src, x.poster, x.alt)}</figure>`).join('')}</div>` : ''}
       <div class="cs-brand">
-        ${b.logo ? `<div class="cs-logo-card rv${b.logoOn === 'light' ? ' light' : ''}" style="--o:2"><img src="${esc(b.logo)}" alt="${esc(window.__case.name)} logo" loading="lazy"><span>Logo</span></div>` : ''}
+        ${b.logo ? `<div class="cs-logo-card rv${b.logoOn === 'light' ? ' light' : ''}${b.logoFull ? ' full' : ''}" style="--o:2"><img src="${esc(b.logo)}" alt="${esc(window.__case.name)} logo" loading="lazy"><span>Logo</span></div>` : ''}
         ${b.colors ? `<div class="cs-swatches rv" style="--o:3">${b.colors.map((c, i) => `<div class="sw" style="--c:${esc(c.hex)};--i:${i}"><i></i><b>${esc(c.hex)}</b><small>${t(c.name)}</small></div>`).join('')}</div>` : ''}
         ${b.fonts ? `<div class="cs-type rv" style="--o:4">${b.fonts.map((f) => `<div><span class="aa"${f.family ? ` style="font-family:'${esc(f.family)}',sans-serif;font-stretch:100%;font-weight:${+f.weight || 500}"` : ''}>Aa</span><b>${t(f.name)}</b><small>${esc(f.role)}</small></div>`).join('')}</div>` : ''}
       </div>
