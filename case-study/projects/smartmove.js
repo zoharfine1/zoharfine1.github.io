@@ -31,8 +31,8 @@ CASE({
   research: {
     title: 'Searching for a home had become a second job',
     text: [
-      'We surveyed 25 people about how they look for a home. 80% of them rent, and young renters aged 20–35 are the core of that group, so we chose to focus on them.',
-      'In short: the search drags on for over a month, eats into their evenings and leaves them doubting what they see. They don’t want another chatbot, they want a smart assistant that finds the right home for them.'
+      'From the start, we designed Smartmove for young renters aged 20–35. We surveyed 25 people about how they look for a home and focused on what this group told us.',
+      'In short: most of them spent over a month searching for their current apartment, and the hunt ate into their evenings. Above all, they want **a home that fits the way they live**, and a smart assistant that finds it for them.'
     ],
     // insight cards from the survey (slide by themselves)
     carousel: {
