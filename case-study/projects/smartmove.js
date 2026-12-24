@@ -109,8 +109,7 @@ CASE({
     ],
     // the brand at work: boards shown after the type specimens
     applied: [
-      { src: 'img/work/smartmove/sm_components.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', wide: true },
-      { src: 'img/work/smartmove/sm_mock_icon.webp', alt: 'The Smartmove app icon on an iPhone home screen', wide: true }
+      { src: 'img/work/smartmove/sm_components.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', wide: true }
     ]
   },
 
@@ -128,6 +127,7 @@ CASE({
       { proto: 'https://www.figma.com/proto/2V9rICzMjFud35shDCf5qe/smartmove?node-id=307-4135&starting-point-node-id=307%3A4135&scaling=scale-down&content-scaling=fixed&hide-ui=1', label: 'Try it yourself', caption: 'The working prototype, right here. Tap through it like the real app.' }
     ],
     gallery: [
+      { src: 'img/work/smartmove/sm_mock_icon.webp', wide: true, label: 'On the home screen', alt: 'The Smartmove app icon on an iPhone home screen' },
       { src: 'img/work/smartmove/sm_search.webp', wide: true, label: 'Search' },
       { src: 'img/work/smartmove/sm_onboarding.webp', label: 'Onboarding', caption: 'Your ideal home begins with a conversation. Just speak or text, and Smartmove finds your apartment and handles the rest.' },
       { src: 'img/work/smartmove/sm_analysis.webp', label: 'Listing page', caption: 'Where home search moves at the speed of AI.' },
