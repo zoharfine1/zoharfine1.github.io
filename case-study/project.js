@@ -36,6 +36,14 @@
     const btn = (x, i) => `<a class="contact-button ${i ? 'ghost cs-ghost-btn' : 'cs-brand-btn'} rolling-control" href="${esc(x.url || '#')}" ${x.url ? 'target="_blank" rel="noopener"' : 'data-soon'}>${roll(esc(x.label || 'Try the prototype'))}${arrow}</a>`;
     return `<div class="cs-proto rv">${list.map(btn).join('')}<span>Interactive Figma prototype${list.length > 1 ? 's' : ''}</span></div>`;
   };
+  // showcase: one clip at a time in a phone (left), its text in a clickable list (right)
+  const figmaEmbed = (u) => 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(u);
+  const showcase = (clips) => `<div class="cs-show rv">
+      <div class="cs-show-stage"><div class="cs-clip-frame">${clips.map((c, i) => `<div class="cs-show-item${i ? '' : ' on'}${c.proto ? ' is-proto' : ''}">${c.proto
+        ? `<div class="cs-proto-embed" data-src="${esc(figmaEmbed(c.proto))}"><span>Loading the prototype…</span></div>`
+        : vid(c.src, c.poster, c.label).replace(' loop ', ' ')}</div>`).join('')}</div></div>
+      <ol class="cs-show-list" role="tablist" aria-label="App screens">${clips.map((c, i) => `<li><button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}"${c.proto ? ' class="is-proto"' : ''}><small>${esc(c.label || '')}</small>${c.caption ? `<span>${esc(c.caption)}</span>` : ''}<i class="cs-show-bar" aria-hidden="true"></i></button>${c.proto ? `<a class="cs-show-open" href="${esc(c.proto)}" target="_blank" rel="noopener">Open full screen ↗</a>` : ''}</li>`).join('')}</ol>
+    </div>`;
   const roll = (label) => `<span class="rolling-text"><span>${label}</span><span aria-hidden="true">${label}</span></span>`;
   const toast = (msg) => {
     const el = $('soon-toast'); el.textContent = msg; el.classList.add('on');
@@ -138,7 +146,8 @@
     <section class="cs-sec" id="final">
       ${head('final', 'Final design', f.title)}
       <p class="cs-text rv" style="--o:2">${t(f.text)}</p>
-      ${f.clips ? `<div class="cs-clips">${f.clips.map((c, i) => `<figure class="cs-clip rv" style="--o:${i + 2}"><div class="cs-clip-frame">${vid(c.src, c.poster, c.label)}</div>${c.label || c.caption ? `<figcaption>${c.label ? `<small>${esc(c.label)}</small>` : ''}${c.caption ? t(c.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+      ${f.clips && f.showcase ? showcase(f.clips) : ''}
+      ${f.clips && !f.showcase ? `<div class="cs-clips">${f.clips.map((c, i) => `<figure class="cs-clip rv" style="--o:${i + 2}"><div class="cs-clip-frame">${vid(c.src, c.poster, c.label)}</div>${c.label || c.caption ? `<figcaption>${c.label ? `<small>${esc(c.label)}</small>` : ''}${c.caption ? t(c.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
       <div class="cs-gallery">${(f.gallery || []).map((g, i) => `<figure class="rv${g.wide ? ' wide' : ''}${g.caption ? ' has-cap' : ''}" style="--o:${(i % 2) + 2}"><div class="ph-img"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy"></div>${g.caption || g.label ? `<figcaption>${g.label ? `<small>${esc(g.label)}</small>` : ''}${g.caption ? t(g.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>
       ${protos(f.prototype)}
     </section>`;
@@ -319,6 +328,47 @@
         vids.forEach((v) => vo.observe(v));
       }
     }
+    // showcase player: plays the active clip while in view, moves to the next clip when it ends
+    document.querySelectorAll('.cs-show').forEach((box) => {
+      const items = [...box.querySelectorAll('.cs-show-item')];
+      const tabs = [...box.querySelectorAll('.cs-show-list button')];
+      let cur = 0, inView = false, raf = 0;
+      const video = (i) => items[i].querySelector('video');
+      const tick = () => {
+        const v = video(cur);
+        if (v && v.duration) tabs[cur].style.setProperty('--p', (v.currentTime / v.duration).toFixed(4));
+        raf = requestAnimationFrame(tick);
+      };
+      const run = () => {
+        cancelAnimationFrame(raf);
+        const v = video(cur);
+        if (!v) return;
+        if (reduced) { v.controls = true; v.preload = 'metadata'; return; }
+        if (inView) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); raf = requestAnimationFrame(tick); } else v.pause();
+      };
+      const go = (i) => {
+        if (i === cur) return;
+        const old = video(cur); if (old) { old.pause(); old.currentTime = 0; }
+        tabs[cur].style.removeProperty('--p');
+        items[cur].classList.remove('on'); tabs[cur].setAttribute('aria-selected', 'false');
+        cur = i;
+        items[cur].classList.add('on'); tabs[cur].setAttribute('aria-selected', 'true');
+        const emb = items[cur].querySelector('.cs-proto-embed:not(.loaded)');
+        if (emb) { emb.classList.add('loaded'); emb.insertAdjacentHTML('beforeend', `<iframe src="${emb.dataset.src}" title="Interactive Smartmove prototype" allowfullscreen loading="lazy"></iframe>`); }
+        run();
+      };
+      const nextVideo = () => { for (let k = 1; k <= items.length; k++) { const j = (cur + k) % items.length; if (video(j)) return j; } return cur; };
+      items.forEach((it) => { const v = it.querySelector('video'); if (v) v.addEventListener('ended', () => go(nextVideo())); });
+      tabs.forEach((b, i) => {
+        b.addEventListener('click', () => go(i));
+        b.addEventListener('keydown', (e) => {
+          const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return; e.preventDefault(); const j = (cur + d + tabs.length) % tabs.length; go(j); tabs[j].focus();
+        });
+      });
+      if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[0].isIntersecting; run(); }, { threshold: .35 }).observe(box);
+      else { inView = true; run(); }
+    });
     // UX -> UI reveal cards: hover on desktop; on touch they flip once in view, tap toggles
     const sws = document.querySelectorAll('.uxs');
     const touch = matchMedia('(hover: none)').matches;
