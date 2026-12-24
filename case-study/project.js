@@ -140,6 +140,7 @@
         ${b.colors ? `<div class="cs-swatches rv" style="--o:3">${b.colors.map((c, i) => `<div class="sw" style="--c:${esc(c.hex)};--i:${i}"><i></i><b>${esc(c.hex)}</b><small>${t(c.name)}</small></div>`).join('')}</div>` : ''}
         ${b.fonts ? `<div class="cs-type rv" style="--o:4">${b.fonts.map((f) => `<div><span class="aa"${f.family ? ` style="font-family:'${esc(f.family)}',sans-serif;font-stretch:100%;font-weight:${+f.weight || 500}"` : ''}>Aa</span><b>${t(f.name)}</b><small>${esc(f.role)}</small></div>`).join('')}</div>` : ''}
       </div>
+      ${b.applied ? `<div class="cs-applied">${b.applied.map((x, i) => `<figure class="rv${x.wide ? ' wide' : ''}" style="--o:${i + 2}"><img src="${esc(x.src)}" alt="${esc(x.alt || '')}" loading="lazy">${x.caption ? `<figcaption>${t(x.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
     </section>`;
 
   const final = (f) => `

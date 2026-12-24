@@ -106,6 +106,11 @@ CASE({
     fonts: [
       { name: 'Rubik SemiBold', role: 'Headlines', family: 'Rubik', weight: 600 },
       { name: 'Rubik Regular',  role: 'Body text', family: 'Rubik', weight: 400 }
+    ],
+    // the brand at work: boards shown after the type specimens
+    applied: [
+      { src: 'img/work/smartmove/sm_ui_board.webp', alt: 'Smartmove brand board: gradient button, search bar, Rubik type, the symbol and the colour palette', caption: 'One gradient, one rounded type family and a soft glow carry the brand into every screen.' },
+      { src: 'img/work/smartmove/sm_components.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', caption: 'A friendly component kit built around the chat.' }
     ]
   },
 
@@ -126,7 +131,6 @@ CASE({
       { src: 'img/work/smartmove/sm_analysis.webp', label: 'Listing page', caption: 'Where home search moves at the speed of AI.' },
       { src: 'img/work/smartmove/sm_ai_insights.webp', wide: true, label: 'AI insights', caption: 'Match score, commute fit and budget health, explained in plain words.' },
       { src: 'img/work/smartmove/sm_sofa.webp', label: 'Viewings', caption: 'Book a viewing straight from the landlord’s calendar.' },
-      { src: 'img/work/smartmove/sm_components.webp', label: 'Components', caption: 'A friendly component kit built around the chat.' },
       { src: 'img/work/smartmove/sm_happy.webp', wide: true, label: 'The happy end', caption: 'You’ve got an apartment!' }
     ],
     prototype: [
