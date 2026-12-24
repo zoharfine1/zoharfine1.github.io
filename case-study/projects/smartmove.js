@@ -109,7 +109,8 @@ CASE({
     ],
     // the brand at work: boards shown after the type specimens
     applied: [
-      { src: 'img/work/smartmove/sm_components.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', wide: true }
+      { src: 'img/work/smartmove/sm_components.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', wide: true },
+      { src: 'img/work/smartmove/sm_mock_icon.webp', alt: 'The Smartmove app icon on an iPhone home screen', wide: true }
     ]
   },
 
@@ -117,6 +118,8 @@ CASE({
     title: 'Just talk. Smartmove builds the perfect match',
     text: 'Finding a home is finally effortless. The AI analyses every listing against your conversation and turns vague wants into a short list of verified places.',
     // one clip at a time in a phone frame, text list beside it (showcase); last item = live Figma prototype
+    lead: 'img/work/smartmove/sm_mock_hand.webp',
+    leadAlt: 'A hand holding an iPhone with a Smartmove listing: 85% match, Tel Aviv apartment',
     showcase: true,
     clips: [
       { src: 'img/work/smartmove/sm_v_onboarding2.mp4', poster: 'img/work/smartmove/sm_v_onboarding2.jpg', label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
