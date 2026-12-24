@@ -114,7 +114,7 @@ CASE({
     text: 'Finding a home is finally effortless. The AI analyses every listing against your conversation and turns vague wants into a short list of verified places.',
     // short muted loops shown in a phone frame (MP4 H.264, cropped to the phone)
     clips: [
-      { src: 'img/work/smartmove/sm_v_onboarding.mp4', poster: 'img/work/smartmove/sm_v_onboarding.jpg', label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
+      { src: 'img/work/smartmove/sm_v_onboarding2.mp4', poster: 'img/work/smartmove/sm_v_onboarding2.jpg', label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
       { src: 'img/work/smartmove/sm_v_search.mp4', poster: 'img/work/smartmove/sm_v_search.jpg', label: 'Search', caption: 'Describe the home you want in your own words, and the matches arrive.' },
       { src: 'img/work/smartmove/sm_v_flow.mp4', poster: 'img/work/smartmove/sm_v_flow.jpg', label: 'From match to message', caption: 'Open a listing, read the AI insights and contact the landlord in one flow.' },
       { src: 'img/work/smartmove/sm_v_walkthrough.mp4', poster: 'img/work/smartmove/sm_v_walkthrough.jpg', label: 'Full walkthrough', caption: 'From the first screen to a signed contract: viewing, calendar and documents.' }
