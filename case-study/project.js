@@ -39,10 +39,10 @@
   // showcase: one clip at a time in a phone (left), its text in a clickable list (right)
   const figmaEmbed = (u) => 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(u);
   const showcase = (clips) => `<div class="cs-show rv">
-      <div class="cs-show-stage"><div class="cs-clip-frame">${clips.map((c, i) => `<div class="cs-show-item${i ? '' : ' on'}${c.proto ? ' is-proto' : ''}">${c.proto
+      <div class="cs-show-stage"><div class="cs-clip-frame">${clips.map((c, i) => `<div class="cs-show-item${i ? '' : ' on'}${c.proto || !c.src ? ' is-proto' : ''}">${c.proto
         ? `<div class="cs-proto-embed" data-src="${esc(figmaEmbed(c.proto))}"><span>Loading the prototype…</span></div>`
-        : vid(c.src, c.poster, c.label).replace(' loop ', ' ')}</div>`).join('')}</div></div>
-      <ol class="cs-show-list" role="tablist" aria-label="App screens">${clips.map((c, i) => `<li><button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}"${c.proto ? ' class="is-proto"' : ''}><small>${esc(c.label || '')}</small>${c.caption ? `<span>${esc(c.caption)}</span>` : ''}<i class="cs-show-bar" aria-hidden="true"></i></button>${c.proto ? `<a class="cs-show-open" href="${esc(c.proto)}" target="_blank" rel="noopener">Open full screen ↗</a>` : ''}</li>`).join('')}</ol>
+        : c.src ? vid(c.src, c.poster, c.label).replace(' loop ', ' ') : `<div class="cs-show-ph"><span>Video coming soon</span></div>`}</div>`).join('')}</div></div>
+      <ol class="cs-show-list" role="tablist" aria-label="App screens">${clips.map((c, i) => `<li><button type="button" role="tab" aria-selected="${i ? 'false' : 'true'}"${c.proto || !c.src ? ' class="is-proto"' : ''}><small>${esc(c.label || '')}</small>${c.caption ? `<span>${esc(c.caption)}</span>` : ''}<i class="cs-show-bar" aria-hidden="true"></i></button>${c.proto ? `<a class="cs-show-open" href="${esc(c.proto)}" target="_blank" rel="noopener">Open full screen ↗</a>` : ''}</li>`).join('')}</ol>
     </div>`;
   const roll = (label) => `<span class="rolling-text"><span>${label}</span><span aria-hidden="true">${label}</span></span>`;
   const toast = (msg) => {
