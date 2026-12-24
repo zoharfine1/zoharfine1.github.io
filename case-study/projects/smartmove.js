@@ -129,7 +129,6 @@ CASE({
     ],
     gallery: [
       { src: 'img/work/smartmove/sm_mock_icon.webp', wide: true, label: 'On the home screen', alt: 'The Smartmove app icon on an iPhone home screen' },
-      { src: 'img/work/smartmove/sm_search.webp', wide: true, label: 'Search' },
       { src: 'img/work/smartmove/sm_onboarding.webp', label: 'Onboarding', caption: 'Your ideal home begins with a conversation. Just speak or text, and Smartmove finds your apartment and handles the rest.' },
       { src: 'img/work/smartmove/sm_analysis.webp', label: 'Listing page', caption: 'Where home search moves at the speed of AI.' },
       { src: 'img/work/smartmove/sm_ai_insights.webp', wide: true, label: 'AI insights', caption: 'Match score, commute fit and budget health, explained in plain words.' },
