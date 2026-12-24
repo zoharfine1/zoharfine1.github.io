@@ -432,3 +432,7 @@
 .cs-text.cs-text-sum{margin-top:clamp(10px,1.4vh,16px)}
 .cs-split > .cs-texts{grid-column:1 / -1}
 .cs-texts strong{font-weight:600;color:var(--bacc)}
+/* phone never taller than the window (leaves room for the nav) */
+.cs-show{grid-template-columns:auto minmax(0,1fr)}
+.cs-show-stage{width:min(320px,calc((100svh - 140px) * 422 / 872));min-width:180px}
+@media (max-width:759px){.cs-show{grid-template-columns:none}.cs-show-stage{width:min(64vw,270px,calc((100svh - 150px) * 422 / 872))}}
