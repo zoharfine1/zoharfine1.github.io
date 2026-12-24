@@ -109,8 +109,7 @@ CASE({
     ],
     // the brand at work: boards shown after the type specimens
     applied: [
-      { src: 'img/work/smartmove/sm_ui_board.webp', alt: 'Smartmove brand board: gradient button, search bar, Rubik type, the symbol and the colour palette', caption: 'One gradient, one rounded type family and a soft glow carry the brand into every screen.' },
-      { src: 'img/work/smartmove/sm_components.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', caption: 'A friendly component kit built around the chat.' }
+      { src: 'img/work/smartmove/sm_components.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', wide: true }
     ]
   },
 
