@@ -96,6 +96,7 @@ CASE({
     logo: 'img/work/smartmove/sm_logo_construction.svg',
     logoFull: true,
     colors: [
+      { gradient: ['#4BC1ED', '#5B6FD4'], name: 'Brand gradient' },
       { hex: '#37437F', name: 'Navy' },
       { hex: '#5B6FD4', name: 'Indigo' },
       { hex: '#B3D1FF', name: 'Sky' },

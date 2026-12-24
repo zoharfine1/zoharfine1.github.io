@@ -176,7 +176,10 @@
 .cs-swatches.in .sw i{scale:1 1}
 .sw b{margin-top:8px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .sw small{font-size:13px}
-@media (hover:hover){.sw i{transition:scale .8s cubic-bezier(.22,1,.36,1) calc(.25s + var(--i) * .12s),translate .3s}.sw:hover i{translate:0 -6px}}
+.cs-swatches:has(.grad){grid-auto-flow:row;grid-template-columns:repeat(6,1fr);row-gap:18px}
+.sw.grad{grid-column:1 / -1}
+.sw.grad i{height:clamp(70px,6vw,100px)}
+.sw b{white-space:nowrap;overflow:hidden;text-overflow:clip}
 .cs-type{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cs-type>div{display:flex;flex-direction:column;gap:2px;padding:20px;border-radius:16px;background:var(--secondary)}
 .cs-type .aa{font-family:var(--display);font-stretch:125%;font-weight:800;font-size:clamp(40px,4vw,68px);line-height:1;color:var(--bacc);margin-bottom:10px}
@@ -255,6 +258,8 @@
   .ba-handle span{width:46px;height:46px}
   .cs-swatches{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);gap:14px 10px}
   .sw i{height:96px}
+  .cs-swatches:has(.grad){grid-template-columns:repeat(2,1fr)}
+  .sw.grad i{height:80px}
   .cs-gallery{grid-template-columns:1fr}
   .cs-gallery figure.wide{grid-column:auto}
   .cs-phases{grid-template-columns:1fr 1fr}
