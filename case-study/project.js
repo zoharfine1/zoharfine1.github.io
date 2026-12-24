@@ -98,7 +98,7 @@
     <section class="cs-sec" id="research">
       ${head('research', 'Research', r.title)}
       <div class="cs-split">
-        ${r.text ? `<p class="cs-text rv" style="--o:2">${t(r.text)}</p>` : ''}
+        ${r.text ? `<div class="cs-texts">${[].concat(r.text).map((x, i) => `<p class="cs-text rv${i ? ' cs-text-sum' : ''}" style="--o:${i + 2}">${t(x)}</p>`).join('')}</div>` : ''}
         ${r.carousel ? carousel(r.carousel) : ''}
         <ol class="cs-insights">${(r.insights || []).map((s, i) => typeof s === 'string'
           ? `<li class="rv" style="--o:${i + 2}"><p>${t(s)}</p></li>`
