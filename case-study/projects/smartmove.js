@@ -46,11 +46,11 @@ CASE({
     },
     more: {
       label: 'Meet the persona',
-      text: 'Maya Cohen, 23, is relocating to northern Israel to live on her own for the first time.',
+      text: 'Maya Cohen, 23, is moving to northern Israel to live on her own for the first time. She isn’t just looking for four walls: she wants a place that fits her routine.',
       lists: [
-        { title: 'Motivations', items: ['Live independently, without roommates', 'An active urban life near malls, supermarkets and restaurants', 'A clear, visual search with smart assistance'] },
-        { title: 'Pain points', items: ['Cluttered UI and low-quality, outdated listing photos', 'Unresponsive landlords and agents delay viewings', 'No quick neighbourhood insights'] },
-        { title: 'User needs', items: ['A clean, minimal UI with high-resolution images', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
+        { title: 'Motivations', items: ['Live independently, without roommates', 'Cafés, a gym and her workplace within a short walk', 'Feel at home from the first week'] },
+        { title: 'Pain points', items: ['Cluttered listings with blurry, outdated photos', 'Unresponsive landlords and agents delay viewings', 'No quick way to get to know the neighbourhood'] },
+        { title: 'User needs', items: ['A calm, uncluttered app with sharp, up-to-date photos', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
       ],
       persona: 'img/work/smartmove/sm_persona_photo.webp',
       personaAlt: 'Maya Cohen, 23, the Smartmove persona'
