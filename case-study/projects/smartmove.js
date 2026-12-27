@@ -61,10 +61,10 @@ CASE({
     title: 'From research to a conversation-first product',
     text: 'We worked in four phases, from mapping how renters search today to a clickable, high-fidelity prototype. The core decision: replace filters and endless scrolling with a conversation.',
     steps: [
-      { title: 'Research', items: ['User survey (25 people)', 'Competitor analysis', 'Problem statement'] },
-      { title: 'Define', items: ['Persona & journey map', 'User flow (two paths)', 'Information architecture'] },
-      { title: 'Design', items: ['Design principles', 'Low-fi wireframes', 'Brand identity'] },
-      { title: 'Prototype', items: ['Component kit', 'Hi-fi screens', 'Clickable Figma prototype'] }
+      { title: 'Research', items: ['User survey (25 people)', 'Competitor analysis', 'Key insights'] },
+      { title: 'Define', items: ['Problem statement', 'Persona & journey map', 'Design principles'] },
+      { title: 'Ideation', items: ['Information architecture', 'User flow (two paths)', 'Wireframes'] },
+      { title: 'Design', items: ['Brand identity', 'Component kit', 'Hi-fi screens & prototype'] }
     ],
     phone: true,   // tall phone-screen slider
     // each screen = one wireframe/final pair; tabs above the slider switch between them
