@@ -1,6 +1,6 @@
 /* Case study template. Uses the site's tokens from style.css.
    Project colours come from the data file: --ba/--bb (gradient), --bacc (accent on sand), --bink (text on gradient). */
-.cs-page{--brand:linear-gradient(135deg,var(--ba),var(--bb));--w:min(1760px,calc(100vw - 2 * var(--pad)))}
+.cs-page{--brand:linear-gradient(135deg,var(--ba),var(--bb));--w:min(2200px,calc(100vw - 2 * var(--pad)))}
 .cs-page:not(.cs-ready) .enter{animation-play-state:paused}
 .cs{display:block}
 .cs-sec,.cs-hero,.cs-next-wrap{width:var(--w);margin-inline:auto}
