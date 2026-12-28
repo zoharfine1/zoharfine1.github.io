@@ -150,6 +150,9 @@
       ${f.lead ? `<figure class="cs-lead rv" style="--o:2"><img src="${esc(f.lead)}" alt="${esc(f.leadAlt || '')}" loading="lazy"></figure>` : ''}
       ${f.clips && f.showcase ? showcase(f.clips) : ''}
       ${f.clips && !f.showcase ? `<div class="cs-clips">${f.clips.map((c, i) => `<figure class="cs-clip rv" style="--o:${i + 2}"><div class="cs-clip-frame">${vid(c.src, c.poster, c.label)}</div>${c.label || c.caption ? `<figcaption>${c.label ? `<small>${esc(c.label)}</small>` : ''}${c.caption ? t(c.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+      ${f.mosaic ? `<div class="cs-mosaic rv">${[0, 1, 2, 3].map((c) => `<div class="cs-mosaic-col${c % 2 ? ' flip' : ''}">${f.mosaic.slice(c * 2, c * 2 + 2).map((g) => g && g.src
+        ? `<figure><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" style="object-position:${esc(g.pos || '50% 50%')}"></figure>`
+        : `<figure class="ph"><span>Image coming soon</span></figure>`).join('')}</div>`).join('')}</div>` : ''}
       <div class="cs-gallery">${(f.gallery || []).map((g, i) => `<figure class="rv${g.wide ? ' wide' : ''}${g.caption ? ' has-cap' : ''}" style="--o:${(i % 2) + 2}"><div class="ph-img"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy"></div>${g.caption || g.label ? `<figcaption>${g.label ? `<small>${esc(g.label)}</small>` : ''}${g.caption ? t(g.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>
       ${protos(f.prototype)}
     </section>`;

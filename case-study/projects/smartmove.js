@@ -127,13 +127,16 @@ CASE({
       { src: 'img/work/smartmove/sm_v_flow.mp4', poster: 'img/work/smartmove/sm_v_flow.jpg', label: 'From match to message', caption: 'Open a listing, read the AI insights and contact the landlord in one flow.' },
       { label: 'Signing the contract', caption: 'Review the lease with the AI, sign it inside the app and get ready to move in.' }
     ],
-    gallery: [
-      { src: 'img/work/smartmove/sm_mock_icon.webp', wide: true, label: 'On the home screen', alt: 'The Smartmove app icon on an iPhone home screen' },
-      { src: 'img/work/smartmove/sm_onboarding.webp', label: 'Onboarding', caption: 'Your ideal home begins with a conversation. Just speak or text, and Smartmove finds your apartment and handles the rest.' },
-      { src: 'img/work/smartmove/sm_analysis.webp', label: 'Listing page', caption: 'Where home search moves at the speed of AI.' },
-      { src: 'img/work/smartmove/sm_ai_insights.webp', wide: true, label: 'AI insights', caption: 'Match score, commute fit and budget health, explained in plain words.' },
-      { src: 'img/work/smartmove/sm_sofa.webp', label: 'Viewings', caption: 'Book a viewing straight from the landlord’s calendar.' },
-      { src: 'img/work/smartmove/sm_happy.webp', wide: true, label: 'The happy end', caption: 'You’ve got an apartment!' }
+    // photo mosaic, 4 columns (tall/short alternating), no captions; null = placeholder until she sends a better image
+    mosaic: [
+      null,
+      { src: 'img/work/smartmove/sm_mock_icon.webp', alt: 'The Smartmove app icon on an iPhone home screen' },
+      { src: 'img/work/smartmove/sm_sofa.webp', alt: 'Smartmove calendar screen on a phone resting on a sofa' },
+      null,
+      null,
+      { src: 'img/work/smartmove/sm_happy.webp', alt: 'A happy renter showing the Smartmove “You’ve got an apartment” screen', pos: '50% 30%' },
+      null,
+      null
     ],
     prototype: [
       { url: 'https://www.figma.com/proto/2V9rICzMjFud35shDCf5qe/smartmove?node-id=307-4135&starting-point-node-id=307%3A4135&scaling=scale-down&content-scaling=fixed', label: 'Try the full app' }
