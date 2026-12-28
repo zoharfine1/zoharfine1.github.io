@@ -127,16 +127,14 @@ CASE({
       { src: 'img/work/smartmove/sm_v_flow.mp4', poster: 'img/work/smartmove/sm_v_flow.jpg', label: 'From match to message', caption: 'Open a listing, read the AI insights and contact the landlord in one flow.' },
       { label: 'Signing the contract', caption: 'Review the lease with the AI, sign it inside the app and get ready to move in.' }
     ],
-    // photo mosaic, 4 columns (tall/short alternating), no captions; null = placeholder until she sends a better image
+    // photo mosaic, 3 columns (tall/short alternating), no captions; null = placeholder until she sends a better image
     mosaic: [
       null,
       { src: 'img/work/smartmove/sm_mock_icon.webp', alt: 'The Smartmove app icon on an iPhone home screen' },
       { src: 'img/work/smartmove/sm_sofa.webp', alt: 'Smartmove calendar screen on a phone resting on a sofa' },
       null,
       null,
-      { src: 'img/work/smartmove/sm_happy.webp', alt: 'A happy renter showing the Smartmove “You’ve got an apartment” screen', pos: '50% 30%' },
-      null,
-      null
+      { src: 'img/work/smartmove/sm_happy.webp', alt: 'A happy renter showing the Smartmove “You’ve got an apartment” screen', pos: '50% 30%' }
     ],
     prototype: [
       { url: 'https://www.figma.com/proto/2V9rICzMjFud35shDCf5qe/smartmove?node-id=307-4135&starting-point-node-id=307%3A4135&scaling=scale-down&content-scaling=fixed', label: 'Try the full app' }
