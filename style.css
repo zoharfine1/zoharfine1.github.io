@@ -234,7 +234,7 @@ body.cv-open{overflow:hidden}
    Smartmove image lands and becomes the first project card; the other cards stack on top. */
 .work-section{position:relative;height:460svh;background:var(--background)}
 .work-stage{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;padding-top:min(16vh,9vw)}
-.work-title{display:flex;align-items:center;gap:.35em;margin:0;font-size:clamp(28px,3vw,56px);color:var(--primary);text-transform:uppercase;position:relative;z-index:200}
+.work-title{display:flex;align-items:center;gap:.35em;margin:0;font-size:clamp(28px,3vw,56px);color:var(--primary);position:relative;z-index:200}
 .work-star{width:.9em;height:.9em}
 .work-star:last-child{transform:rotate(30deg)}
 .work-ribbon{position:absolute;inset:0;perspective:1600px;transform-style:preserve-3d;display:grid;place-items:center;padding-top:12vh;pointer-events:none}
@@ -415,7 +415,10 @@ body.cv-open{overflow:hidden}
 .work-card.curved.dim{filter:none}
 /* G1f: big full width 2 x 2, name and tags sit on the image */
 .work-stage{padding-top:clamp(84px,9vh,110px)}
-.work-title{font-size:clamp(22px,2vw,34px)}
+.work-title{font-size:min(36px,4.6svh);line-height:1.15}   /* same size as the About Me heading */
+@media (min-width:1600px){.work-title{font-size:min(48px,4.6svh)}}
+@media (max-width:1023px){.work-title{font-size:24px}}
+@media (max-width:767px){.work-title{font-size:20px}}
 .g-grid{width:94vw;flex:1;min-height:0;grid-template-rows:1fr 1fr;gap:16px;margin:18px 0 3vh}
 .g-col{position:relative;gap:0;min-height:0}
 .g-cell{aspect-ratio:auto;height:100%;border-radius:18px;box-shadow:0 22px 50px -24px rgb(20 20 20 / calc(.45 * var(--land,0)))}
@@ -511,7 +514,7 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
 .ft-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
 .ft-star{position:absolute;left:47.6%;top:-25%;width:76.2%;height:auto;z-index:1}
 .ft-copy{position:relative}
-.ft-headline{text-transform:uppercase;line-height:1.05;font-size:min(3.3vw,6.4vh);color:var(--foreground);margin:0 0 min(3.6vw,7svh)}
+.ft-headline{line-height:1.08;font-size:min(3.3vw,6.4vh);color:var(--foreground);margin:0 0 min(3.6vw,7svh)}
 .ft-text{font-size:min(2.25vw,4.4vh);line-height:1.3;font-weight:500;margin:0 0 min(3.1vw,6svh)}
 .ft-text em{font-style:normal;color:var(--primary)}
 .ft .contact-button{margin-top:0}
@@ -531,7 +534,7 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .ft-content{left:5%;right:4%;grid-template-columns:34vw minmax(0,1fr);column-gap:5vw}
   .ft-portrait{aspect-ratio:3/4;align-self:center}
   .ft-star{left:50%;top:-20%;width:60%}
-  .ft-headline{font-size:26px;margin-bottom:18px}
+  .ft-headline{font-size:28px;margin-bottom:18px}
   .ft-text{font-size:17px;margin-bottom:22px}
   .ft-links{margin-top:28px;padding:0;gap:12px}
 }
@@ -541,7 +544,7 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .ft-portrait{width:min(66vw,300px);aspect-ratio:3/4}
   .ft-star{left:52%;top:-18%;width:70%}
   .ft-copy{text-align:center;width:100%}
-  .ft-headline{font-size:28px;margin-bottom:16px}
+  .ft-headline{font-size:clamp(26px,7.4vw,34px);margin-bottom:16px}
   .ft-text{font-size:18px;margin-bottom:24px}
   .ft-links{justify-content:center;gap:28px;margin-top:32px;padding:0;font-size:15px}
   .ft-logo{position:relative;left:auto;bottom:auto;transform:none;width:120%;margin:12px -10% -6%}
@@ -558,7 +561,7 @@ body[data-hover="1"] .g-col.hot .g-logo{clip-path:inset(0 0 0 0);transform:none}
   .ft-card{border-radius:calc(.9 * var(--u))}
   .ft-copy{position:static}
   .ft-copy>*{position:absolute;left:calc(39 * var(--u));margin:0}
-  .ft-headline{top:calc(5.5 * var(--u));font-size:calc(3.05 * var(--u));line-height:1}
+  .ft-headline{top:calc(5.5 * var(--u));font-size:min(54px,calc(3.2 * var(--u)));line-height:1.08}
   .ft.in .ft-star{rotate:var(--star-r,0deg)}
   .ft{--star-r:24deg}
   .ft-text{top:calc(10.6 * var(--u));font-size:calc(3.4 * var(--u));line-height:1.12;white-space:nowrap}
