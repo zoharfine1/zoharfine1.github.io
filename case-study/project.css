@@ -457,3 +457,8 @@
 .cs-mosaic figure.ph{display:grid;place-items:center;background:transparent;border:1.5px dashed color-mix(in oklab,var(--bacc) 35%,#c9c2b4)}
 .cs-mosaic figure.ph span{font-size:13px;letter-spacing:.04em;color:#8a8478}
 @media (max-width:759px){.cs-mosaic{display:block;columns:2;column-gap:8px;aspect-ratio:auto}.cs-mosaic-col{display:contents}.cs-mosaic figure{break-inside:avoid;margin-bottom:8px}.cs-mosaic figure.tall{aspect-ratio:.82}.cs-mosaic figure.short{aspect-ratio:1.4}}
+
+/* logo pill: while page content passes under the fixed logo (hero, side index end, next card) the logo gets a sand pill like the nav */
+.logo-link{transition:background-color .25s,box-shadow .25s}
+@media (min-width:768px){.logo-link{height:clamp(40px,2.5vw,46px);padding:0 18px;margin-left:-18px;border-radius:999px}}
+html.hdr-on .logo-link{background:var(--secondary);box-shadow:0 12px 28px -10px color-mix(in oklab,var(--primary) 40%,transparent)}

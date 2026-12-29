@@ -538,3 +538,6 @@
   };
   addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; mx=e.clientX; my=e.clientY; if(!raf) raf=requestAnimationFrame(aim); },{passive:true});
 })();
+
+/* logo pill: on only while something sits under the fixed logo */
+(()=>{const r=document.documentElement,f=()=>{const l=document.querySelector(".logo-link");if(!l)return;const L=l.getBoundingClientRect();if(!L.width){r.classList.remove("hdr-on");return}const c=document.querySelector(".cs-hero-card");let on=scrollY>8&&!!c&&c.getBoundingClientRect().bottom>L.top-8;if(scrollY>8&&!on)for(const e of document.querySelectorAll(".cs-index,.cs-next")){const t=e.getBoundingClientRect();if(t.width&&t.top<L.bottom+8&&t.bottom>L.top-8&&t.left<L.right+8){on=true;break}}r.classList.toggle("hdr-on",on)};addEventListener("scroll",f,{passive:true});addEventListener("resize",f);addEventListener("load",f);setTimeout(f,600);f()})();
