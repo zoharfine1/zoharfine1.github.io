@@ -462,3 +462,22 @@
 .logo-link{transition:background-color .25s,box-shadow .25s}
 @media (min-width:768px){.logo-link{height:clamp(40px,2.5vw,46px);padding:0 18px;margin-left:-18px;border-radius:999px}}
 html.hdr-on .logo-link{background:var(--secondary);box-shadow:0 12px 28px -10px color-mix(in oklab,var(--primary) 40%,transparent)}
+/* more projects: every other project after the case study (replaces the single Next card) */
+.cs-others-wrap{width:var(--w);margin-inline:auto;padding:clamp(72px,11vh,120px) 0 0}
+.cs-others-k{margin:0 0 clamp(16px,2vw,24px);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+.cs-others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.cs-others-card{display:flex;flex-direction:column;gap:14px;color:var(--foreground);text-decoration:none}
+.cs-others-img{position:relative;display:block;aspect-ratio:4/3;border-radius:var(--r-m);overflow:hidden;background:var(--secondary)}
+.cs-others-img>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.22,1,.36,1)}
+.cs-others-fill{position:absolute;inset:0;background:var(--brand);clip-path:inset(100% 0 0 0);transition:clip-path .5s cubic-bezier(.65,0,.35,1)}
+.cs-others-logo{position:absolute;left:50%;top:50%;width:46%;max-height:30%;object-fit:contain;translate:-50% -50%;clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.65,0,.35,1) .12s}
+.cs-others-logo.tall{width:auto;height:44%;max-height:none}.cs-others-logo.wide{width:58%}
+.cs-others-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cs-others-row>span:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cs-others-name{font-size:clamp(18px,1.6vw,26px);line-height:1.1;text-transform:uppercase}
+.cs-others-tags{font-size:14px;opacity:.7}
+.cs-others-arrow{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-full);background:var(--secondary);color:var(--primary);transition:rotate .5s cubic-bezier(.34,1.56,.64,1),background-color .3s,color .3s}
+.cs-others-arrow svg{width:45%;height:45%}
+@media (hover:hover){.cs-others-card:hover .cs-others-fill,.cs-others-card:focus-visible .cs-others-fill{clip-path:inset(0 0 0 0)}.cs-others-card:hover .cs-others-logo,.cs-others-card:focus-visible .cs-others-logo{clip-path:inset(0 0 0 0)}.cs-others-card:hover .cs-others-img>img:first-child{scale:1.04}.cs-others-card:hover .cs-others-arrow,.cs-others-card:focus-visible .cs-others-arrow{rotate:45deg;background:var(--primary);color:#fff}}
+.cs-others-card:focus-visible{outline:2px solid var(--primary);outline-offset:6px;border-radius:var(--r-m)}
+@media (max-width:759px){.cs-others{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad) 6px;scroll-padding-inline:var(--pad);scrollbar-width:none}.cs-others::-webkit-scrollbar{display:none}.cs-others-card{flex:0 0 78%;scroll-snap-align:start}.cs-others-arrow{width:40px;height:40px}}

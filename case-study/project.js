@@ -168,15 +168,14 @@
       ${r.learnings ? `<div class="cs-learn rv${typeof r.learnings[0] === 'object' ? ' rich' : ''}" style="--o:2">${r.boxTitle === '' ? '' : `<h3>${esc(r.boxTitle || 'What I learned')}</h3>`}<ul>${r.learnings.map((l) => typeof l === 'object' ? `<li><b>${esc(l.title)}</b>${t(l.text)}</li>` : `<li>${t(l)}</li>`).join('')}</ul></div>` : ''}
     </section>`;
 
+  // more projects: every other project, in home-page order starting after this one; hover = brand fill + logo (like the home grid)
   const next = (k) => {
-    const p = list[(k + 1) % list.length]; if (!p || list.length < 2) return '';
-    return `<section class="cs-next-wrap"><a class="cs-next rv" href="project.html?p=${esc(p.slug)}" style="--na:${esc(p.brand[0])};--nb:${esc(p.brand[1])}">
-      <span class="cs-next-k">Next project</span>
-      <span class="cs-next-name font-wide">${esc(p.name)}</span>
-      <span class="cs-next-tags">${esc(p.tags)}</span>
-      <span class="cs-next-arrow">${arrow}</span>
-      ${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : ''}
-    </a></section>`;
+    if (list.length < 2) return '';
+    const more = list.slice(k + 1).concat(list.slice(0, k));
+    return `<section class="cs-others-wrap"><p class="cs-others-k rv">More projects</p><div class="cs-others">${more.map((p, i) => `<a class="cs-others-card rv" style="--o:${i + 1};--brand:${esc(p.hover || p.brand[0])}" href="project.html?p=${esc(p.slug)}">
+      <span class="cs-others-img">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : ''}<span class="cs-others-fill" aria-hidden="true"></span>${p.logo ? `<img class="cs-others-logo ${esc(p.logoClass || '')}" src="${esc(p.logo)}" alt="" aria-hidden="true">` : ''}</span>
+      <span class="cs-others-row"><span><span class="cs-others-name font-wide">${esc(p.name)}</span><span class="cs-others-tags">${esc(p.tags)}</span></span><span class="cs-others-arrow">${arrow}</span></span>
+    </a>`).join('')}</div></section>`;
   };
 
   /* ---------- render ---------- */
@@ -540,4 +539,4 @@
 })();
 
 /* logo pill: on only while something sits under the fixed logo */
-(()=>{const r=document.documentElement,f=()=>{const l=document.querySelector(".logo-link");if(!l)return;const L=l.getBoundingClientRect();if(!L.width){r.classList.remove("hdr-on");return}const c=document.querySelector(".cs-hero-card");let on=scrollY>8&&!!c&&c.getBoundingClientRect().bottom>L.top-8;if(scrollY>8&&!on)for(const e of document.querySelectorAll(".cs-index,.cs-next")){const t=e.getBoundingClientRect();if(t.width&&t.top<L.bottom+8&&t.bottom>L.top-8&&t.left<L.right+8){on=true;break}}r.classList.toggle("hdr-on",on)};addEventListener("scroll",f,{passive:true});addEventListener("resize",f);addEventListener("load",f);setTimeout(f,600);f()})();
+(()=>{const r=document.documentElement,f=()=>{const l=document.querySelector(".logo-link");if(!l)return;const L=l.getBoundingClientRect();if(!L.width){r.classList.remove("hdr-on");return}const c=document.querySelector(".cs-hero-card");let on=scrollY>8&&!!c&&c.getBoundingClientRect().bottom>L.top-8;if(scrollY>8&&!on)for(const e of document.querySelectorAll(".cs-index,.cs-next,.cs-others-wrap")){const t=e.getBoundingClientRect();if(t.width&&t.top<L.bottom+8&&t.bottom>L.top-8&&t.left<L.right+8){on=true;break}}r.classList.toggle("hdr-on",on)};addEventListener("scroll",f,{passive:true});addEventListener("resize",f);addEventListener("load",f);setTimeout(f,600);f()})();
