@@ -38,6 +38,10 @@
   };
   // showcase: one clip at a time in a phone (left), its text in a clickable list (right)
   const figmaEmbed = (u) => 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(u);
+  const film = (f) => `<div class="cs-show cs-film rv" data-rate="${f.film.rate || 1}">
+      <div class="cs-show-stage"><div class="cs-clip-frame"><div class="cs-show-item on">${vid(f.film.src, f.film.poster, f.film.label || 'App walkthrough')}</div></div></div>
+      <ol class="cs-show-list" role="tablist" aria-label="Chapters">${f.clips.map((c, i) => `<li><button type="button" role="tab" data-at="${c.at || 0}" aria-selected="${i ? 'false' : 'true'}"><small>${esc(c.label || '')}</small>${c.caption ? `<span>${esc(c.caption)}</span>` : ''}<i class="cs-show-bar" aria-hidden="true"></i></button></li>`).join('')}</ol>
+    </div>`;
   const showcase = (clips) => `<div class="cs-show rv">
       <div class="cs-show-stage"><div class="cs-clip-frame">${clips.map((c, i) => `<div class="cs-show-item${i ? '' : ' on'}${c.proto || !c.src ? ' is-proto' : ''}">${c.proto
         ? `<div class="cs-proto-embed" data-src="${esc(figmaEmbed(c.proto))}"><span>Loading the prototype…</span></div>`
@@ -148,7 +152,7 @@
       ${head('final', 'Final design', f.title)}
       <p class="cs-text rv" style="--o:2">${t(f.text)}</p>
       ${f.lead ? `<figure class="cs-lead rv" style="--o:2"><img src="${esc(f.lead)}" alt="${esc(f.leadAlt || '')}" loading="lazy"></figure>` : ''}
-      ${f.clips && f.showcase ? showcase(f.clips) : ''}
+      ${f.clips && f.film ? film(f) : f.clips && f.showcase ? showcase(f.clips) : ''}
       ${f.clips && !f.showcase ? `<div class="cs-clips">${f.clips.map((c, i) => `<figure class="cs-clip rv" style="--o:${i + 2}"><div class="cs-clip-frame">${vid(c.src, c.poster, c.label)}</div>${c.label || c.caption ? `<figcaption>${c.label ? `<small>${esc(c.label)}</small>` : ''}${c.caption ? t(c.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
       ${f.mosaic ? `<div class="cs-mosaic rv" style="--cols:${Math.ceil(f.mosaic.length / 2)}">${[...Array(Math.ceil(f.mosaic.length / 2)).keys()].map((c) => `<div class="cs-mosaic-col${c % 2 ? ' flip' : ''}">${f.mosaic.slice(c * 2, c * 2 + 2).map((g, k) => g && g.src
         ? `<figure class="${(c % 2 === 0) === (k === 0) ? 'tall' : 'short'}"${g.bg ? ` style="background:${esc(g.bg)}"` : ''}><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" style="object-position:${esc(g.pos || '50% 50%')}${g.fit ? `;object-fit:${esc(g.fit)}` : ''}"></figure>`
@@ -334,7 +338,30 @@
       }
     }
     // showcase player: plays the active clip while in view, moves to the next clip when it ends
-    document.querySelectorAll('.cs-show').forEach((box) => {
+    // film: one continuous video; the chapter that matches the playhead lights up, click jumps to it
+    document.querySelectorAll('.cs-film').forEach((box) => {
+      const v = box.querySelector('video'); const tabs = [...box.querySelectorAll('.cs-show-list button')];
+      const at = tabs.map((b) => +b.dataset.at); let cur = 0, inView = false, raf = 0;
+      v.loop = true; v.playbackRate = +box.dataset.rate || 1;
+      const set = (i) => { if (i === cur) return; tabs[cur].setAttribute('aria-selected', 'false'); tabs[cur].style.removeProperty('--p'); cur = i; tabs[cur].setAttribute('aria-selected', 'true'); };
+      const tick = () => {
+        const t = v.currentTime, end = v.duration || at[at.length - 1] + 1;
+        let i = 0; for (let k = 0; k < at.length; k++) if (t >= at[k] - .05) i = k;
+        set(i); const nx = i + 1 < at.length ? at[i + 1] : end;
+        tabs[i].style.setProperty('--p', Math.min(1, Math.max(0, (t - at[i]) / (nx - at[i]))).toFixed(4));
+        raf = requestAnimationFrame(tick);
+      };
+      const run = () => { cancelAnimationFrame(raf); if (reduced) { v.controls = true; v.preload = 'metadata'; return; }
+        if (inView) { v.preload = 'auto'; v.playbackRate = +box.dataset.rate || 1; const p = v.play(); if (p) p.catch(() => {}); raf = requestAnimationFrame(tick); } else v.pause(); };
+      tabs.forEach((b, i) => {
+        b.addEventListener('click', () => { v.currentTime = at[i] + .01; set(i); if (inView && v.paused) run(); });
+        b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return; e.preventDefault(); const j = (cur + d + tabs.length) % tabs.length; tabs[j].click(); tabs[j].focus(); });
+      });
+      if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[0].isIntersecting; run(); }, { threshold: .35 }).observe(box);
+      else { inView = true; run(); }
+    });
+    document.querySelectorAll('.cs-show:not(.cs-film)').forEach((box) => {
       const items = [...box.querySelectorAll('.cs-show-item')];
       const tabs = [...box.querySelectorAll('.cs-show-list button')];
       let cur = 0, inView = false, raf = 0;

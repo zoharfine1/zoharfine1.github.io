@@ -120,11 +120,12 @@ CASE({
     lead: 'img/work/smartmove/sm_mock_lead.webp',
     leadAlt: 'The Smartmove home screen on an iPhone in front of the large Smartmove wordmark',
     showcase: true,
+    film: { src: 'img/work/smartmove/sm_v_journey.mp4', poster: 'img/work/smartmove/sm_v_journey.jpg', label: 'The full Smartmove journey', rate: 1.25 },
     clips: [
-      { src: 'img/work/smartmove/sm_v_onboarding2.mp4', poster: 'img/work/smartmove/sm_v_onboarding2.jpg', label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
-      { src: 'img/work/smartmove/sm_v_search.mp4', poster: 'img/work/smartmove/sm_v_search.jpg', label: 'Search', caption: 'Describe the home you want in your own words, and the matches arrive.' },
-      { src: 'img/work/smartmove/sm_v_flow.mp4', poster: 'img/work/smartmove/sm_v_flow.jpg', label: 'From match to message', caption: 'Open a listing, read the AI insights and contact the landlord in one flow.' },
-      { label: 'Signing the contract', caption: 'Review the lease with the AI, sign it inside the app and get ready to move in.' }
+      { at: 0, label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
+      { at: 19.9, label: 'Search', caption: 'Describe the home you want in your own words, and the matches arrive.' },
+      { at: 32.9, label: 'From match to viewing', caption: 'Message the landlord, sign up and book a visit, all in one flow.' },
+      { at: 69.0, label: 'Signing the contract', caption: 'Review the lease with the AI, sign it inside the app and get ready to move in.' }
     ],
     // photo mosaic, 3 columns (tall/short alternating), no captions; null = placeholder until she sends a better image
     mosaic: [
