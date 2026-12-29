@@ -497,3 +497,8 @@ html.hdr-on .logo-link{background:var(--secondary);box-shadow:0 12px 28px -10px 
 .ic-viewport{touch-action:pan-y}
 .ic-arrow.prev{left:calc(50% - 59px - 12px - 36px)}
 .ic-arrow.next{right:calc(50% - 59px - 12px - 36px)}}
+/* persona on phones: face in a small circle beside the intro text (her call) */
+.cs-persona-face{display:none}
+@media (max-width:759px){.cs-persona-face{display:block;width:88px;height:88px;margin-top:4px;border-radius:var(--r-full);object-fit:cover}
+.cs-persona-intro{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:16px;align-items:start}
+.cs-persona>img{display:none}}

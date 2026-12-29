@@ -53,6 +53,7 @@ CASE({
         { title: 'User needs', items: ['A calm, uncluttered app with sharp, up-to-date photos', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
       ],
       persona: 'img/work/smartmove/sm_persona_photo2.webp',
+      personaFace: 'img/work/smartmove/sm_persona_face.webp',
       personaAlt: 'Maya Cohen, 23, the Smartmove persona'
     }
   },
