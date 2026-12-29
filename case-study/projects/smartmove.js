@@ -110,7 +110,7 @@ CASE({
     ],
     // the brand at work: boards shown after the type specimens
     applied: [
-      { src: 'img/work/smartmove/sm_components.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', wide: true }
+      { src: 'img/work/smartmove/sm_components2.webp', alt: 'Smartmove UI components: chat bubbles, buttons, filter chips, icons and the app home screen', wide: true }
     ]
   },
 
