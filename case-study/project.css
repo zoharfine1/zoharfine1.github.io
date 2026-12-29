@@ -523,3 +523,11 @@ html.flow-open{overflow:hidden}
 .cs-flow-x svg{width:20px;height:20px}
 @media (min-width:760px){.cs-flow{display:none!important}}
 @media (prefers-reduced-motion:reduce){.cs-flow[open]{animation:none}}
+/* phones: calmer text sizes (her call) */
+@media (max-width:759px){
+.cs-lead{font-size:17px;line-height:1.35}
+.cs-text{font-size:15.5px;line-height:1.55}
+.cs-card p{font-size:15px;line-height:1.5}
+.cs-persona-intro{font-size:15px;line-height:1.5}
+.cs-persona-cards ul,.cs-more-lists ul{font-size:14px}
+.cs-results li,.cs-reflect li,.cs-learn li{font-size:15px;line-height:1.5}}
