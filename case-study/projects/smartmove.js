@@ -120,12 +120,12 @@ CASE({
     lead: 'img/work/smartmove/sm_mock_lead.webp',
     leadAlt: 'The Smartmove home screen on an iPhone in front of the large Smartmove wordmark',
     showcase: true,
-    film: { src: 'img/work/smartmove/sm_v_journey.mp4', poster: 'img/work/smartmove/sm_v_journey.jpg', label: 'The full Smartmove journey', rate: 1.25 },
+    film: { src: 'img/work/smartmove/sm_v_journey2.mp4', poster: 'img/work/smartmove/sm_v_journey2.jpg', label: 'The full Smartmove journey', rate: 1.25 },
     clips: [
       { at: 0, label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
-      { at: 19.9, label: 'Search', caption: 'Describe the home you want in your own words, and the matches arrive.' },
-      { at: 32.9, label: 'From match to viewing', caption: 'Message the landlord, sign up and book a visit, all in one flow.' },
-      { at: 69.0, label: 'Signing the contract', caption: 'Review the lease with the AI, sign it inside the app and get ready to move in.' }
+      { at: 13.27, label: 'Search', caption: 'Describe the home you want in your own words, and the matches arrive.' },
+      { at: 26.27, label: 'From match to viewing', caption: 'Message the landlord, sign up and book a visit, all in one flow.' },
+      { at: 62.37, label: 'Signing the contract', caption: 'Review the lease with the AI, sign it inside the app and get ready to move in.' }
     ],
     // photo mosaic, 3 columns (tall/short alternating), no captions; null = placeholder until she sends a better image
     mosaic: [
