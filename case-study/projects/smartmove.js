@@ -116,7 +116,6 @@ CASE({
 
   final: {
     title: 'Just talk. Smartmove builds the perfect match',
-    text: 'Finding a home is finally effortless. The AI analyses every listing against your conversation and turns vague wants into a short list of verified places.',
     // one clip at a time in a phone frame, text list beside it (showcase); last item = live Figma prototype
     lead: 'img/work/smartmove/sm_mock_lead.webp',
     leadAlt: 'The Smartmove home screen on an iPhone in front of the large Smartmove wordmark',
