@@ -121,15 +121,15 @@
         ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>`
         : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
       ${p.screens && p.reveal ? `<div class="uxs-grid${p.screens.length > 3 ? ' four' : ''}">${p.screens.map((x, i) => `<figure class="uxs rv" style="--o:${i + 3}" tabindex="0" aria-label="${esc(x.name)}: wireframe, hover or tap to see the final UI"><div class="uxs-frame"><img class="uxs-ui" src="${esc(x.after.src)}" alt="${esc(x.name)} final UI" loading="lazy" draggable="false"><img class="uxs-ux" src="${esc(x.before.src)}" alt="${esc(x.name)} wireframe" loading="lazy" draggable="false"></div><figcaption><b>${esc(x.name)}</b><span class="uxs-state"><i>UX</i><i>UI</i></span></figcaption></figure>`).join('')}</div>` : ''}
-      ${p.screens && !p.reveal ? (p.before = p.screens[0].before, p.after = p.screens[0].after, `<div class="ba-tabs rv" role="tablist" aria-label="Choose a screen">${p.screens.map((x, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-b="${esc(x.before.src)}" data-a="${esc(x.after.src)}">${esc(x.name)}</button>`).join('')}</div>`) : ''}
+      ${p.screens ? (p.before = p.screens[0].before, p.after = p.screens[0].after, p.mOnly = p.reveal ? ' only-m' : '', `<div class="ba-tabs rv${p.mOnly}" role="tablist" aria-label="Choose a screen">${p.screens.map((x, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-b="${esc(x.before.src)}" data-a="${esc(x.after.src)}">${esc(x.name)}</button>`).join('')}</div>`) : ''}
       ${p.before && p.after ? `
-      <div class="ba rv${p.phone ? ' phone' : ''}" style="--o:3" id="ba">
+      <div class="ba rv${p.phone ? ' phone' : ''}${p.mOnly || ''}" style="--o:3" id="ba">
         <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
         <div class="ba-before${p.before.placeholder ? ' is-ph' : ''}"><img src="${esc(p.before.src)}" alt="${esc(p.before.label)}" loading="lazy" draggable="false"></div>
         <span class="ba-tag l">${esc(p.before.label)}</span><span class="ba-tag r">${esc(p.after.label)}</span>
         <div class="ba-handle" role="slider" tabindex="0" aria-label="Compare wireframe and final design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
       </div>
-      <p class="ba-hint rv" style="--o:4">Drag to compare</p>` : ''}
+      <p class="ba-hint rv${p.mOnly || ''}" style="--o:4">Drag to compare</p>` : ''}
       ${more(p.more, 'more-process')}
     </section>`;
 
