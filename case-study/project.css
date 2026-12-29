@@ -502,3 +502,8 @@ html.hdr-on .logo-link{background:var(--secondary);box-shadow:0 12px 28px -10px 
 @media (max-width:759px){.cs-persona-face{display:block;width:88px;height:88px;margin-top:4px;border-radius:var(--r-full);object-fit:cover}
 .cs-persona-intro{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:16px;align-items:start}
 .cs-persona>img{display:none}}
+/* process phases on tablet/phone: items as a stacked list (her call) */
+@media (max-width:1023px){.cs-phases ul{display:grid;gap:4px}
+.cs-phases ul li{position:relative;padding-left:14px}
+.cs-phases ul li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--bacc)}
+.cs-phases ul li:not(:last-child)::after{content:none}}
