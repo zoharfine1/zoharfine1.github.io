@@ -132,7 +132,7 @@ CASE({
       { src: 'img/work/smartmove/sm_mock_icon.webp', alt: 'The Smartmove app icon on an iPhone home screen' },
       { src: 'img/work/smartmove/sm_sofa.webp', alt: 'Smartmove calendar screen on a phone resting on a sofa' },
       { src: 'img/work/smartmove/sm_page_analysis.webp', fit: 'contain', bg: '#FFFCF7', alt: 'Listing card broken into its parts: search prompt, match score, AI button and the landlord’s message' },
-      null,
+      { src: 'img/work/smartmove/sm_phone_search.webp', alt: 'Smartmove search screen on an iPhone: the renter types what she wants in plain words' },
       { src: 'img/work/smartmove/sm_happy.webp', alt: 'A happy renter showing the Smartmove “You’ve got an apartment” screen', pos: '50% 30%' }
     ]
   },
