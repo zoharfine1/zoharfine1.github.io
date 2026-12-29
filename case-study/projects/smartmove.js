@@ -22,7 +22,7 @@ CASE({
   ],
 
   overview: {
-    title: 'An AI assistant that turns apartment hunting into one conversation',
+    title: 'Apartment hunting in one conversation',
     challenge: 'Young renters aged 20–35 juggle chaotic social media feeds and endless group chats to find a home. The result: search fatigue, wasted time and poor living matches.',
     solution:  'Smartmove, an AI-driven assistant that streamlines the search, removes visual noise and instantly matches you with verified listings and compatible roommates.',
     role:      'End-to-end UX/UI together with Lior Rom: research, wireframing, visual design and interactive prototyping.'
@@ -58,7 +58,7 @@ CASE({
   },
 
   process: {
-    title: 'From research to a conversation-first product',
+    title: 'From research to conversation',
     text: 'We worked in four phases, from mapping how renters search today to a clickable, high-fidelity prototype. The core decision: replace filters and endless scrolling with a conversation.',
     steps: [
       { title: 'Research', items: ['User survey (25 people)', 'Competitor analysis', 'Key insights'] },
@@ -85,7 +85,7 @@ CASE({
   },
 
   branding: {
-    title: 'A home, a spark of AI and a friendly wordmark',
+    title: 'A home, a spark and a wordmark',
     text: 'The logo joins three ideas: the roof of a home, the four-point spark that stands for AI, and a soft rounded wordmark. The palette moves from calm navy to light sky blue, set in Rubik.',
     image: 'img/work/smartmove/sm_logo_build.webp',
     imageAlt: 'House + AI spark + SmartMove wordmark = the Smartmove logo',
@@ -115,7 +115,7 @@ CASE({
   },
 
   final: {
-    title: 'Just talk. Smartmove builds the perfect match',
+    title: 'Just talk. Smartmove finds the match',
     // one clip at a time in a phone frame, text list beside it (showcase); last item = live Figma prototype
     lead: 'img/work/smartmove/sm_mock_lead.webp',
     leadAlt: 'The Smartmove home screen on an iPhone in front of the large Smartmove wordmark',
