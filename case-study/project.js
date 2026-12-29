@@ -34,7 +34,7 @@
     const list = Array.isArray(pr) ? pr : pr ? [pr] : [];
     if (!list.length) return '';
     const btn = (x, i) => `<a class="contact-button ${i ? 'ghost cs-ghost-btn' : 'cs-brand-btn'} rolling-control" href="${esc(x.url || '#')}" ${x.url ? 'target="_blank" rel="noopener"' : 'data-soon'}>${roll(esc(x.label || 'Try the prototype'))}${arrow}</a>`;
-    return `<div class="cs-proto rv">${list.map(btn).join('')}<span>Interactive Figma prototype${list.length > 1 ? 's' : ''}</span></div>`;
+    return `<div class="cs-proto rv">${list.map(btn).join('')}</div>`;
   };
   // showcase: one clip at a time in a phone (left), its text in a clickable list (right)
   const figmaEmbed = (u) => 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(u);
