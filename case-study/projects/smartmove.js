@@ -130,7 +130,7 @@ CASE({
     mosaic: [
       { src: 'img/work/smartmove/sm_tablet_listing3.webp', alt: 'Smartmove listing page on a tablet: photos, price, match score and a virtual tour button' },
       { src: 'img/work/smartmove/sm_mock_icon.webp', alt: 'The Smartmove app icon on an iPhone home screen' },
-      { src: 'img/work/smartmove/sm_sofa.webp', alt: 'Smartmove calendar screen on a phone resting on a sofa' },
+      { src: 'img/work/smartmove/sm_sofa2.webp', alt: 'Smartmove calendar screen on a phone resting on a sofa' },
       { src: 'img/work/smartmove/sm_page_analysis2.webp', fit: 'contain', bg: '#FFFCF7', alt: 'Listing card broken into its parts: search prompt, match score, AI button and the landlord’s message' },
       { src: 'img/work/smartmove/sm_phone_search3.webp', alt: 'Smartmove search screen on an iPhone: the renter types what she wants in plain words' },
       { src: 'img/work/smartmove/sm_happy3.webp', alt: 'A happy renter showing the Smartmove “You’ve got an apartment” screen', pos: '50% 30%' }
