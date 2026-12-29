@@ -10,7 +10,7 @@ CASE({
   // brand colours: a + b make the gradient, accent = readable on sand (numbers, progress), ink = text on the gradient
   brand: { a: '#4BC1ED', b: '#5B6FD4', accent: '#4E5FD0', ink: '#FFFFFF' },
 
-  hero: { image: 'img/work/smartmove_phone_side.webp', alt: 'Smartmove app on a phone', logo: 'img/work/smartmove_logo.svg' },
+  hero: { image: 'img/work/smartmove/sm_hero_phone.webp', alt: 'Smartmove app on a phone', logo: 'img/work/smartmove_logo.svg' },
 
   meta: [
     { label: 'Role',     value: 'Co-Lead UX/UI Designer' },
@@ -52,7 +52,7 @@ CASE({
         { title: 'Pain points', items: ['Cluttered listings with blurry, outdated photos', 'Unresponsive landlords and agents delay viewings', 'No quick way to get to know the neighbourhood'] },
         { title: 'User needs', items: ['A calm, uncluttered app with sharp, up-to-date photos', 'An AI assistant that searches, clarifies and books viewings', 'A lifestyle map showing nearby amenities at a glance'] }
       ],
-      persona: 'img/work/smartmove/sm_persona_photo.webp',
+      persona: 'img/work/smartmove/sm_persona_photo2.webp',
       personaAlt: 'Maya Cohen, 23, the Smartmove persona'
     }
   },
@@ -70,10 +70,10 @@ CASE({
     // each screen = one wireframe/final pair; tabs above the slider switch between them
     reveal: true,  // true = row of UX screens that turn into UI on hover; false = tabs + slider
     screens: [
-      { name: 'Home',  before: { src: 'img/work/smartmove/sm_wire_home2.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_home.webp', label: 'Final UI' } },
-      { name: 'Chat',  before: { src: 'img/work/smartmove/sm_wire_chat2.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_chat.webp', label: 'Final UI' } },
-      { name: 'Profile', before: { src: 'img/work/smartmove/sm_wire_profile2.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_profile.webp', label: 'Final UI' } },
-      { name: 'Calendar', before: { src: 'img/work/smartmove/sm_wire_calendar3.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_calendar.webp', label: 'Final UI' } }
+      { name: 'Home',  before: { src: 'img/work/smartmove/sm_wire_home4.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_home4.webp', label: 'Final UI' } },
+      { name: 'Chat',  before: { src: 'img/work/smartmove/sm_wire_chat4.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_chat4.webp', label: 'Final UI' } },
+      { name: 'Profile', before: { src: 'img/work/smartmove/sm_wire_prof4.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_prof4.webp', label: 'Final UI' } },
+      { name: 'Calendar', before: { src: 'img/work/smartmove/sm_wire_cal4.webp', label: 'UX wireframe' }, after: { src: 'img/work/smartmove/sm_ui_cal4.webp', label: 'Final UI' } }
     ],
     more: {
       label: 'See the user flow',
@@ -87,7 +87,7 @@ CASE({
   branding: {
     title: 'A home, a spark and a wordmark',
     text: 'The logo joins three ideas: the roof of a home, the four-point spark that stands for AI, and a soft rounded wordmark. The palette moves from calm navy to light sky blue, set in Rubik.',
-    image: 'img/work/smartmove/sm_logo_build.webp',
+    image: 'img/work/smartmove/sm_logo_build2.svg',
     imageAlt: 'House + AI spark + SmartMove wordmark = the Smartmove logo',
     videos: [
       { src: 'img/work/smartmove/sm_logo_anim_brand3.svg', alt: 'Smartmove logo animation on the brand gradient: home, spark of AI, S and the wordmark', bg: '#5B6FD4' },
@@ -117,7 +117,7 @@ CASE({
   final: {
     title: 'Just talk. Smartmove finds the match',
     // one clip at a time in a phone frame, text list beside it (showcase); last item = live Figma prototype
-    lead: 'img/work/smartmove/sm_mock_lead.webp',
+    lead: 'img/work/smartmove/sm_mock_lead2.webp',
     leadAlt: 'The Smartmove home screen on an iPhone in front of the large Smartmove wordmark',
     showcase: true,
     film: { src: 'img/work/smartmove/sm_v_journey2.mp4', poster: 'img/work/smartmove/sm_v_journey2.jpg', label: 'The full Smartmove journey', rate: 1.25 },
