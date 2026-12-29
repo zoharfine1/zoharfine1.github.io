@@ -29,7 +29,7 @@ CASE({
   },
 
   research: {
-    title: 'Searching for a home had become a second job',
+    title: 'Finding a home felt like a second job',
     text: [
       'From the start, we designed Smartmove for young renters aged 20–35. We surveyed 25 people about how they look for a home and focused on what this group told us.',
       'In short: most of them spent over a month searching for their current apartment, and the hunt ate into their evenings. Above all, they want **a home that fits the way they live**, and a smart assistant that finds it for them.'
