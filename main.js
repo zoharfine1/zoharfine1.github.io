@@ -530,7 +530,7 @@ window.__loader = new Promise((done) => {
         mesh.geometry.attributes.position.needsUpdate = true; mesh.geometry.attributes.uv.needsUpdate = true; mesh.geometry.attributes.alpha.needsUpdate = true;
         // corners round off and the shadow grows in the last part of the landing, all on the same image: no swap
         const land = ease(seg(k, [0.7, 1]));
-        mesh.material.uniforms.uRad.value = land * (mobile ? 12 : 18);
+        mesh.material.uniforms.uRad.value = land * 16;
         if (cr) mesh.material.uniforms.uSize.value.set(lerp(cw, cr.width, k), lerp(ch, cr.height, k));
         mesh.visible = vmax > 0.001;
         if (g0 >= 0) cols[g0].style.setProperty('--land', ease(seg(k, [0.93, 1])));
