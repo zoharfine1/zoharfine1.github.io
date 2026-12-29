@@ -511,3 +511,15 @@ html.hdr-on .logo-link{background:var(--secondary);box-shadow:0 12px 28px -10px 
 @media (max-width:1023px){.uxs-grid.four{--n:2}}
 @media (min-width:760px){.only-m{display:none!important}}
 @media (max-width:759px){.uxs-grid{display:none!important}}
+/* user-flow popup on phones only: the diagram alone, full screen (her call) */
+html.flow-open{overflow:hidden}
+.cs-flow{position:fixed;inset:0;width:calc(100vw - 28px);height:min(74dvh,640px);max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:var(--r-l);background:#fff;overflow:hidden;box-shadow:0 30px 70px -20px rgb(0 0 0 / .5)}
+.cs-flow[open]{display:block;animation:flowIn .35s cubic-bezier(.22,1,.36,1)}
+.cs-flow::backdrop{background:rgb(10 10 12 / .68)}
+@keyframes flowIn{from{opacity:0;scale:.96}}
+.cs-flow-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;outline:none}
+.cs-flow-stage img{position:absolute;left:0;top:0;max-width:none;width:auto;height:auto;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.cs-flow-x{position:absolute;z-index:2;top:12px;right:12px;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:var(--r-full);background:var(--secondary);color:var(--primary);box-shadow:0 8px 22px -10px rgb(0 0 0 / .4);cursor:pointer}
+.cs-flow-x svg{width:20px;height:20px}
+@media (min-width:760px){.cs-flow{display:none!important}}
+@media (prefers-reduced-motion:reduce){.cs-flow[open]{animation:none}}

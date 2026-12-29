@@ -81,6 +81,7 @@ CASE({
       text: 'The user describes what they want in the chat, the AI analyses it and returns matching listings, and an automated bot contacts landlords and books viewings.',
       pan: 'img/work/smartmove/sm_userflow_full.webp?v=1798040101',
       panZoom: true,
+      panPopup: true,   // phones: button opens the diagram in a popup viewer
       panAlt: 'Full Smartmove user flow: two personas from onboarding through search, viewing, contract and move-in'
     }
   },

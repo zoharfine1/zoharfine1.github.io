@@ -86,16 +86,23 @@
       </div>
     </section>`;
 
+  // phones: the diagram opens alone in a full-screen popup (pinch to zoom, drag to move)
+  const flowDlg = (m, id) => `
+        <dialog class="cs-flow" id="${id}-dlg" aria-label="${esc(m.panAlt || m.label || 'Diagram')}">
+          <div class="cs-flow-stage" tabindex="0"><img src="${esc(m.pan)}" alt="${esc(m.panAlt || '')}" loading="lazy" draggable="false"></div>
+          <button type="button" class="cs-flow-x" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </dialog>`;
+
   const more = (m, id) => m ? `
       <div class="cs-more rv">
-        <button class="cs-more-btn" type="button" aria-expanded="false" aria-controls="${id}"><span>${esc(m.label || 'Read more')}</span><i aria-hidden="true"></i></button>
+        <button class="cs-more-btn" type="button" aria-expanded="false" aria-controls="${id}"${m.panPopup && m.pan ? ` data-pop="${id}-dlg"` : ''}><span>${esc(m.label || 'Read more')}</span><i aria-hidden="true"></i></button>
         <div class="cs-more-body" id="${id}"><div>
           ${m.text ? `<p${m.personaFace ? ' class="cs-persona-intro"' : ''}>${m.personaFace ? `<img class="cs-persona-face" src="${esc(m.personaFace)}" alt="" loading="lazy">` : ''}${m.personaFace ? `<span>${t(m.text)}</span>` : t(m.text)}</p>` : ''}
           ${m.persona ? `<div class="cs-persona"><img src="${esc(m.persona)}" alt="${esc(m.personaAlt || '')}" loading="lazy"><div class="cs-persona-cards">${(m.lists || []).map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div></div>` : ''}
           ${m.lists && !m.persona ? `<div class="cs-more-lists">${m.lists.map((l) => `<div><h4>${esc(l.title)}</h4><ul>${l.items.map((x) => `<li>${t(x)}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
           ${m.pan ? `<div class="cs-pan-wrap"><div class="cs-pan${m.panHeight ? ' free' : ''}${m.panZoom ? ' zoomable' : ''}" tabindex="0" role="region" aria-label="${esc(m.panAlt || 'Scrollable diagram')}" style="--ratio:${m.panRatio || '1320/765'}${m.panHeight ? `;--ph:${+m.panHeight}px` : ''}"><img src="${esc(m.pan)}" alt="${esc(m.panAlt || '')}" loading="lazy" draggable="false"></div>${m.panZoom ? `<div class="cs-zoom" role="toolbar" aria-label="Zoom"><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><output aria-live="polite">100%</output><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="fs" class="cs-zoom-fs" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>` : ''}</div><p class="cs-pan-hint">${m.panZoom ? '<span class="h-hover">Drag to explore. Double-click or use + to zoom in</span><span class="h-touch">Drag sideways to explore. Tap + to zoom in</span>' : m.panHeight ? 'Drag to explore the full flow' : 'Drag sideways to follow the full flow'}</p>` : ''}
           ${m.images ? `<div class="cs-more-grid">${m.images.map((s) => /\.(webp|png|jpe?g|svg|gif)$/i.test(s) ? `<img src="${esc(s)}" alt="" loading="lazy">` : `<div class="cs-ph-box">${t(s)}</div>`).join('')}</div>` : ''}
-        </div></div>
+        </div></div>${m.panPopup && m.pan ? flowDlg(m, id) : ''}
       </div>` : '';
 
   const research = (r) => `
@@ -249,7 +256,9 @@
     new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { ft.classList.add('in'); o.disconnect(); } }), { threshold: .25 }).observe(ft);
 
     // read more
+    const phoneQ = matchMedia('(max-width: 759px)');
     root.querySelectorAll('.cs-more-btn').forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.pop && phoneQ.matches) return;
       const open = b.getAttribute('aria-expanded') !== 'true';
       b.setAttribute('aria-expanded', open); b.parentElement.classList.toggle('open', open);
     }));
@@ -299,6 +308,49 @@
       addEventListener('resize', () => go(i, false));
       if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { onScreen = e.isIntersecting; vp.classList.toggle('live', onScreen); run(); }), { threshold: .3 }).observe(vp);
     });
+    // popup diagram viewer: drag to move, pinch / wheel / buttons to zoom
+    root.querySelectorAll('.cs-more-btn[data-pop]').forEach((btn) => {
+      const dlg = document.getElementById(btn.dataset.pop); if (!dlg) return;
+      const st = dlg.querySelector('.cs-flow-stage'), img = st.querySelector('img');
+      let s = 1, x = 0, y = 0, base = 1, ready = false;
+      const pts = new Map(); let last = null;
+      const W = () => st.clientWidth, H = () => st.clientHeight, iw = () => img.naturalWidth, ih = () => img.naturalHeight;
+      const lo = () => Math.min(W() / iw(), H() / ih()), hi = () => Math.max(base * 4, 1.2);
+      const clamp = () => {
+        const w = iw() * s, h = ih() * s;
+        x = w <= W() ? (W() - w) / 2 : Math.min(0, Math.max(W() - w, x));
+        y = h <= H() ? (H() - h) / 2 : Math.min(0, Math.max(H() - h, y));
+      };
+      const draw = () => { clamp(); img.style.transform = `translate(${x}px,${y}px) scale(${s})`; };
+      const zoomAt = (k, cx = W() / 2, cy = H() / 2) => { const n = Math.min(hi(), Math.max(lo(), s * k)); x = cx - (cx - x) * n / s; y = cy - (cy - y) * n / s; s = n; draw(); };
+      const fit = () => { if (!iw()) return; base = Math.max(lo(), H() / ih()); s = base; x = 0; y = 0; draw(); };
+      const open = () => {
+        dlg.showModal(); document.documentElement.classList.add('flow-open');
+        if (img.complete && iw()) fit(); else img.addEventListener('load', fit, { once: true });
+        st.focus({ preventScroll: true });
+      };
+      btn.addEventListener('click', () => { if (phoneQ.matches) open(); });
+      const close = () => dlg.close();
+      dlg.addEventListener('close', () => document.documentElement.classList.remove('flow-open'));
+      dlg.querySelector('.cs-flow-x').addEventListener('click', close);
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+      addEventListener('resize', () => { if (dlg.open) { if (phoneQ.matches) fit(); else close(); } });
+      const rel = (e) => { const r = st.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      const pinch = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]), m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] }; };
+      st.addEventListener('pointerdown', (e) => { try { st.setPointerCapture(e.pointerId); } catch (_) {} pts.set(e.pointerId, rel(e)); last = pts.size === 2 ? pinch() : null; st.classList.add('grabbing'); });
+      st.addEventListener('pointermove', (e) => {
+        if (!pts.has(e.pointerId)) return;
+        const prev = pts.get(e.pointerId), now = rel(e); pts.set(e.pointerId, now);
+        if (pts.size === 1) { x += now[0] - prev[0]; y += now[1] - prev[1]; draw(); }
+        else if (pts.size === 2) { const p = pinch(); if (last) { x += p.m[0] - last.m[0]; y += p.m[1] - last.m[1]; zoomAt(p.d / last.d, p.m[0], p.m[1]); } last = p; }
+      });
+      const up = (e) => { pts.delete(e.pointerId); last = pts.size === 2 ? pinch() : null; if (!pts.size) st.classList.remove('grabbing'); };
+      st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+      st.addEventListener('wheel', (e) => { e.preventDefault(); const [cx, cy] = rel(e); if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) > Math.abs(e.deltaX) && !e.shiftKey) zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), cx, cy); else { x -= e.deltaX || e.deltaY; draw(); } }, { passive: false });
+      st.addEventListener('dblclick', (e) => { const [cx, cy] = rel(e); if (s >= hi() * .99) fit(); else zoomAt(2, cx, cy); });
+      st.addEventListener('keydown', (e) => { const k = e.key; if (k === '+' || k === '=') zoomAt(1.5); else if (k === '-') zoomAt(1 / 1.5); else if (k.startsWith('Arrow')) { e.preventDefault(); x += k === 'ArrowLeft' ? 60 : k === 'ArrowRight' ? -60 : 0; y += k === 'ArrowUp' ? 60 : k === 'ArrowDown' ? -60 : 0; draw(); } });
+    });
+
     // drag-to-pan diagrams (mouse drag; touch scrolls natively)
     document.querySelectorAll('.cs-pan').forEach((el) => {
       let x0 = 0, s0 = 0, y0 = 0, t0 = 0, down = false;
