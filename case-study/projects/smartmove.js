@@ -135,9 +135,6 @@ CASE({
       { src: 'img/work/smartmove/sm_page_analysis.webp', fit: 'contain', bg: '#FFFCF7', alt: 'Listing card broken into its parts: search prompt, match score, AI button and the landlord’s message' },
       null,
       { src: 'img/work/smartmove/sm_happy.webp', alt: 'A happy renter showing the Smartmove “You’ve got an apartment” screen', pos: '50% 30%' }
-    ],
-    prototype: [
-      { url: 'https://www.figma.com/proto/2V9rICzMjFud35shDCf5qe/smartmove?node-id=307-4135&starting-point-node-id=307%3A4135&scaling=scale-down&content-scaling=fixed', label: 'Try the full app' }
     ]
   },
 
