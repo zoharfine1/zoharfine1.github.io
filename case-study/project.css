@@ -481,3 +481,13 @@ html.hdr-on .logo-link{background:var(--secondary);box-shadow:0 12px 28px -10px 
 @media (hover:hover){.cs-others-card:hover .cs-others-fill,.cs-others-card:focus-visible .cs-others-fill{clip-path:inset(0 0 0 0)}.cs-others-card:hover .cs-others-logo,.cs-others-card:focus-visible .cs-others-logo{clip-path:inset(0 0 0 0)}.cs-others-card:hover .cs-others-img>img:first-child{scale:1.04}.cs-others-card:hover .cs-others-arrow,.cs-others-card:focus-visible .cs-others-arrow{rotate:45deg;background:var(--primary);color:#fff}}
 .cs-others-card:focus-visible{outline:2px solid var(--primary);outline-offset:6px;border-radius:var(--r-m)}
 @media (max-width:759px){.cs-others{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad) * -1);padding:0 var(--pad) 6px;scroll-padding-inline:var(--pad);scrollbar-width:none}.cs-others::-webkit-scrollbar{display:none}.cs-others-card{flex:0 0 78%;scroll-snap-align:start}.cs-others-arrow{width:40px;height:40px}}
+/* insight carousel arrows */
+.ic-stage{position:relative}
+.ic-arrow{position:absolute;top:calc(50% - 42px);z-index:2;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:var(--r-full);background:var(--secondary);color:var(--primary);cursor:pointer;box-shadow:0 12px 28px -10px color-mix(in oklab,var(--primary) 40%,transparent);transition:background-color .25s,color .25s,scale .25s}
+.ic-arrow svg{width:20px;height:20px}
+.ic-arrow.prev{left:-21px}.ic-arrow.next{right:-21px}
+.ic-arrow:hover{background:var(--primary);color:#fff;scale:1.06}
+.ic-arrow:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+@media (max-width:759px){.ic-arrow{width:38px;height:38px;top:calc(50% - 40px)}.ic-arrow.prev{left:-10px}.ic-arrow.next{right:-10px}}
+@media (prefers-reduced-motion:reduce){.ic-arrow{display:none}}
+.cs-others-h{margin:0 auto clamp(28px,4vw,52px);max-width:none;text-align:center}

@@ -25,7 +25,7 @@
       ${c.label ? `<span class="cs-ins-label">${esc(c.label)}</span>` : ''}
       ${c.statement ? `<p class="cs-ins-statement">${rt(c.statement)}</p>` : ''}
       ${c.text ? `<p class="cs-ins-text">${rt(c.text)}</p>` : ''}
-      <div class="ic-viewport" aria-roledescription="carousel" aria-label="Research insights"><ol class="ic-track">${c.cards.map(icard).join('')}${c.cards.map(icard).join('').replace(/<li class="ic/g, '<li aria-hidden="true" class="clone ic')}</ol></div>
+      <div class="ic-stage"><div class="ic-viewport" aria-roledescription="carousel" aria-label="Research insights"><ol class="ic-track">${c.cards.map(icard).join('')}${c.cards.map(icard).join('').replace(/<li class="ic/g, '<li aria-hidden="true" class="clone ic')}</ol></div><button type="button" class="ic-arrow prev" aria-label="Previous insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="ic-arrow next" aria-label="Next insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
       <div class="ic-dots" role="tablist" aria-label="Choose an insight">${c.cards.map((_, i) => `<button type="button" role="tab" aria-label="Insight ${i + 1}"${i ? '' : ' class="on" aria-selected="true"'}></button>`).join('')}</div>
       ${c.source ? `<p class="cs-ins-source">${rt(c.source)}</p>` : ''}
     </div>`;
@@ -172,7 +172,7 @@
   const next = (k) => {
     if (list.length < 2) return '';
     const more = list.slice(k + 1).concat(list.slice(0, k));
-    return `<section class="cs-others-wrap"><p class="cs-others-k rv">More projects</p><div class="cs-others">${more.map((p, i) => `<a class="cs-others-card rv" style="--o:${i + 1};--brand:${esc(p.hover || p.brand[0])}" href="project.html?p=${esc(p.slug)}">
+    return `<section class="cs-others-wrap"><h2 class="cs-h2 cs-others-h rv">More projects</h2><div class="cs-others">${more.map((p, i) => `<a class="cs-others-card rv" style="--o:${i + 1};--brand:${esc(p.hover || p.brand[0])}" href="project.html?p=${esc(p.slug)}">
       <span class="cs-others-img">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : ''}<span class="cs-others-fill" aria-hidden="true"></span>${p.logo ? `<img class="cs-others-logo ${esc(p.logoClass || '')}" src="${esc(p.logo)}" alt="" aria-hidden="true">` : ''}</span>
       <span class="cs-others-row"><span><span class="cs-others-name font-wide">${esc(p.name)}</span><span class="cs-others-tags">${esc(p.tags)}</span></span><span class="cs-others-arrow">${arrow}</span></span>
     </a>`).join('')}</div></section>`;
@@ -278,9 +278,13 @@
       const track = vp.querySelector('.ic-track'), n = track.children.length / 2;
       let i = 0, timer = null, onScreen = false, hover = false;
       const step = () => { const c = track.children[0]; return c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0); };
-      const dots = vp.parentElement.querySelectorAll('.ic-dots button');
+      const dots = vp.closest('.cs-ins').querySelectorAll('.ic-dots button');
       const go = (k, anim = true) => { i = k; track.style.transition = anim ? '' : 'none'; track.style.transform = `translateX(${-i * step()}px)`; dots.forEach((d, j) => { const on = j === i % n; d.classList.toggle('on', on); d.setAttribute('aria-selected', on); }); };
       dots.forEach((d, j) => d.addEventListener('click', () => { if (i >= n) go(i - n, false), track.offsetWidth; go(j); run(); }));
+      const prev = () => { if (i <= 0) { go(n, false); track.offsetWidth; } go(i - 1); };
+      const stage = vp.parentElement;
+      stage.querySelector('.ic-arrow.prev')?.addEventListener('click', () => { prev(); run(); });
+      stage.querySelector('.ic-arrow.next')?.addEventListener('click', () => { next(); run(); });
       track.addEventListener('transitionend', () => { if (i >= n) { go(i - n, false); track.offsetWidth; track.style.transition = ''; } });
       const next = () => { if (i >= n) { go(i - n, false); track.offsetWidth; } go(i + 1); };
       const run = () => { clearInterval(timer); timer = null; if (onScreen && !hover && !reduced && !document.hidden) timer = setInterval(next, 3200); };
