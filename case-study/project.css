@@ -491,3 +491,9 @@ html.hdr-on .logo-link{background:var(--secondary);box-shadow:0 12px 28px -10px 
 @media (max-width:759px){.ic-arrow{width:38px;height:38px;top:calc(50% - 40px)}.ic-arrow.prev{left:-10px}.ic-arrow.next{right:-10px}}
 @media (prefers-reduced-motion:reduce){.ic-arrow{display:none}}
 .cs-others-h{margin:0 auto clamp(28px,4vw,52px);max-width:none;text-align:center}
+/* mobile carousel: one centred card, arrows beside the dots */
+@media (max-width:759px){.ic-viewport{--per:1;--gap:20px;margin-inline:0;padding-inline:0}
+.ic-arrow{top:auto;bottom:-9px;width:36px;height:36px}
+.ic-viewport{touch-action:pan-y}
+.ic-arrow.prev{left:calc(50% - 59px - 12px - 36px)}
+.ic-arrow.next{right:calc(50% - 59px - 12px - 36px)}}

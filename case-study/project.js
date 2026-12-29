@@ -285,6 +285,11 @@
       const stage = vp.parentElement;
       stage.querySelector('.ic-arrow.prev')?.addEventListener('click', () => { prev(); run(); });
       stage.querySelector('.ic-arrow.next')?.addEventListener('click', () => { next(); run(); });
+      // swipe sideways (touch / pen)
+      let sx = null, sy = 0;
+      vp.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; sx = e.clientX; sy = e.clientY; }, { passive: true });
+      vp.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx, dy = e.clientY - sy; sx = null; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); run(); } }, { passive: true });
+      vp.addEventListener('pointercancel', () => { sx = null; });
       track.addEventListener('transitionend', () => { if (i >= n) { go(i - n, false); track.offsetWidth; track.style.transition = ''; } });
       const next = () => { if (i >= n) { go(i - n, false); track.offsetWidth; } go(i + 1); };
       const run = () => { clearInterval(timer); timer = null; if (onScreen && !hover && !reduced && !document.hidden) timer = setInterval(next, 3200); };
