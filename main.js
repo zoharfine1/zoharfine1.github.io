@@ -284,7 +284,16 @@ window.__loader = new Promise((done) => {
     if (window.__W !== undefined) return window.__W; // test hook for screenshots
     const r = work.getBoundingClientRect();
     const lead = innerWidth < 768 ? 0.6 * innerHeight : 0; // I: on phones the film starts rolling while the floor is still scrolling in
-    return clamp((lead - r.top) / Math.max(1, work.offsetHeight - innerHeight + lead));
+    const total = Math.max(1, work.offsetHeight - innerHeight + lead);
+    // the film rolls in while the title appears, so the screen is never empty under it; it starts early and slow,
+    // then meets the regular pace. All in window heights scrolled past the top of the floor: [from, film position there, pace], [meet]
+    const y = -r.top / innerHeight, [y0, f0, m0, y1] = innerWidth < 768 ? [-0.9, -0.6, 0.9, 1.2] : [-0.7, 0.3, 0.64, 1.6];
+    if (y < y1) {
+      const d = y1 - y0, t = clamp((y - y0) / d), t2 = t * t, t3 = t2 * t;
+      const f = (2 * t3 - 3 * t2 + 1) * f0 + (t3 - 2 * t2 + t) * d * m0 + (3 * t2 - 2 * t3) * y1 + (t3 - t2) * d;
+      return clamp((lead + f * innerHeight) / total);
+    }
+    return clamp((lead - r.top) / total);
   };
   const wprog = { x: workProgress(), v: 0 };
   const goToGrid = () => {
