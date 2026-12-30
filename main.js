@@ -376,13 +376,13 @@ window.__loader = new Promise((done) => {
   const GLSEG = 64;
   const heroSrc = ribbon.map((c) => c.querySelector('img').currentSrc || c.querySelector('img').getAttribute('src'));
   // the four project tiles use the full, uncropped photos. `film` = the part shown while the frame rides the film,
-  // `focus` = the part that must stay whole in the tile (phone, laptop, posters),
+  // `focus` = the part that must stay whole in the tile (phone, laptop screen, posters; a keyboard may be cut),
   // `at` = where its middle sits across a wide tile, so the name label does not cover it; areas are left, top, right, bottom shares
   const wide = [
     { src: 'img/work/smartmove_wide.webp', ar: 2.697, at: 0.62, film: [0.4163, 0.0634, 0.8349, 0.9123], focus: [0.4625, 0.0455, 0.7004, 0.9414] },
-    { src: 'img/work/arkia_wide.webp', ar: 2.3398, at: 0.56, film: [0.3265, 0.0192, 0.8775, 0.9882], focus: [0.39, 0.0583, 0.7033, 0.8583] },
+    { src: 'img/work/arkia_wide.webp', ar: 2.3398, at: 0.56, film: [0.3265, 0.0192, 0.8775, 0.9882], focus: [0.39, 0.0544, 0.5954, 0.6602] },
     { src: 'img/work/hatzrif_wide.webp', ar: 1.3333, at: 0.5, film: [0.03, 0.0289, 0.97, 0.9711], focus: [0.145, 0.2567, 0.86, 0.71] },
-    { src: 'img/work/pulp_fiction_wide.webp', ar: 2.5616, at: 0.69, film: [0.424, 0.0806, 0.7793, 0.7621], focus: [0.4652, 0.0822, 0.7888, 0.9075] },
+    { src: 'img/work/pulp_fiction_wide2.webp', ar: 2.5616, at: 0.68, film: [0.4614, 0.0806, 0.8166, 0.7621], focus: [0.5615, 0.0904, 0.7701, 0.6849] },
   ];
   // the tightest crop with the tile's proportions that still holds the whole focus area
   const tileCrop = (im, A) => {
