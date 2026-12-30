@@ -76,8 +76,8 @@ CASE({
       [{ src: 'img/work/hatzrif/hz_flyer.webp', r: 2.04, alt: 'A flyer with a cut-out window, held up on the street so the view completes the photo' }],
       [{ src: 'img/work/hatzrif/hz_barista.webp', r: .94, alt: 'A barista in a green shirt and a dark apron with the logo' },
        { src: 'img/work/hatzrif/hz_shirt.webp', r: .94, alt: 'The logo embroidered on a green T-shirt' }],
-      [{ src: 'img/work/hatzrif/hz_post_coffee.webp', r: .8, alt: 'Instagram post with a cup of coffee and white hand-drawn lines' },
-       { src: 'img/work/hatzrif/hz_post_salad.webp', r: 1, alt: 'Instagram post with a salad bowl and white hand-drawn lines' }]
+      [{ src: 'img/work/hatzrif/hz_post_coffee.webp', r: .8, post: 'Hatzrif.cafe', avatar: 'img/work/hatzrif_logo_real.svg', alt: 'Instagram post with a cup of coffee and white hand-drawn lines' },
+       { src: 'img/work/hatzrif/hz_post_salad.webp', r: 1, post: 'Hatzrif.cafe', avatar: 'img/work/hatzrif_logo_real.svg', alt: 'Instagram post with a salad bowl and white hand-drawn lines' }]
     ]
   },
 
