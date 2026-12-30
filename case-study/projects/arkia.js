@@ -45,7 +45,7 @@ CASE({
     ],
     carousel: {
       cards: [
-        { stat: '2.6', unit: '/5', statLabel: 'For Arkia’s dates and prices', text: 'The current display scored low, so the calendar became the heart of the redesign.' },
+        { stat: '2.6', unit: '/5', statLabel: 'For Arkia’s dates and prices', text: 'Every date was a separate box with its own photo. We replaced them all with one price calendar.' },
         { stat: '79', statLabel: 'Look for a flight abroad', text: '33 of 42 marked it as relevant to them, so it became the default search.' },
         { top: 'Luggage is the filter people **can’t do without**.', ring: 83, text: '35 of 42 called it a must. Every flight now shows which bags are included.' },
         { mid: 'Booking is rarely a solo task: 38 of 42 travel with **a partner, family or friends**.', glow: 'bottom' },
