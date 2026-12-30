@@ -425,15 +425,83 @@
     });
     // autoplay: phones refuse it in battery saver, so a play button appears and any tap on the page starts the clip
     const blocked = new Set();
+    const playButton = (v) => { if (!v.parentElement.querySelector('.cs-play')) v.insertAdjacentHTML('afterend', '<button type="button" class="cs-play" aria-label="Play the video"></button>'); };
     const start = (v) => {
       v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
       const p = v.play();
-      if (p) p.then(() => { blocked.delete(v); v.parentElement.querySelector('.cs-play')?.remove(); })
-        .catch((e) => { if (e.name === 'NotAllowedError') { blocked.add(v); if (!v.parentElement.querySelector('.cs-play')) v.insertAdjacentHTML('afterend', '<button type="button" class="cs-play" aria-label="Play the video"></button>'); } });
+      if (p) p.then(() => { blocked.delete(v); v.parentElement.querySelector('.cs-play')?.remove(); if (v.onAllowed) v.onAllowed(); })
+        .catch((e) => { if (e.name === 'NotAllowedError') { blocked.add(v); if (!(v.onBlocked && v.onBlocked())) playButton(v); } });
     };
     ['touchend', 'click'].forEach((ev) => document.addEventListener(ev, () => blocked.forEach((v) => {
       const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) start(v);
     }), { passive: true }));
+    // Low Power Mode on iPhone refuses to autoplay <video>. The same mp4 is then decoded frame by frame onto a canvas,
+    // which needs no permission. Browsers without VideoDecoder get the play button instead.
+    const mp4Samples = (buf) => {
+      const d = new DataView(buf), u = (o) => d.getUint32(o), box = (from, to, path) => {
+        for (let o = from; o + 8 <= to;) { let n = u(o), h = 8; if (n === 1) { n = Number(d.getBigUint64(o + 8)); h = 16; } if (!n) n = to - o;
+          if (String.fromCharCode(d.getUint8(o + 4), d.getUint8(o + 5), d.getUint8(o + 6), d.getUint8(o + 7)) === path[0]) return path[1] ? box(o + h, o + n, path.slice(1)) : [o + h, o + n];
+          o += n; } return null; };
+      const all = [0, buf.byteLength], mdia = box(...all, ['moov', 'trak', 'mdia']), stbl = box(...mdia, ['minf', 'stbl']), get = (k) => box(...stbl, [k])?.[0];
+      const mdhd = box(...mdia, ['mdhd'])[0], scale = u(mdhd + (d.getUint8(mdhd) ? 20 : 12));
+      const entry = get('stsd') + 8, avcC = box(entry + 86, entry + u(entry), ['avcC']); // the video entry has 86 bytes before its own boxes
+      const hex = (o) => d.getUint8(o).toString(16).padStart(2, '0');
+      const config = { codec: `avc1.${hex(avcC[0] + 1)}${hex(avcC[0] + 2)}${hex(avcC[0] + 3)}`, description: new Uint8Array(buf, avcC[0], avcC[1] - avcC[0]), codedWidth: d.getUint16(entry + 32), codedHeight: d.getUint16(entry + 34) };
+      const sz = get('stsz'), n = u(sz + 8), out = [], stco = get('stco'), stsc = get('stsc'), stts = get('stts'), ctts = get('ctts'), stss = get('stss');
+      let s = 0, t = 0;
+      for (let c = 0, e = 0; c < u(stco + 4); c++) { // chunks to samples
+        while (e + 1 < u(stsc + 4) && u(stsc + 8 + (e + 1) * 12) <= c + 1) e++;
+        let at = u(stco + 8 + c * 4);
+        for (let k = u(stsc + 8 + e * 12 + 4); k-- && s < n; s++) { const size = u(sz + 4) || u(sz + 12 + s * 4); out.push({ at, size, key: !stss }); at += size; }
+      }
+      s = 0; for (let e = 0; e < u(stts + 4); e++) for (let k = u(stts + 8 + e * 8); k--; s++) { out[s].t = t; t += u(stts + 12 + e * 8); }
+      if (ctts) { s = 0; for (let e = 0; e < u(ctts + 4); e++) for (let k = u(ctts + 8 + e * 8); k--; s++) out[s].t += d.getInt32(ctts + 12 + e * 8); }
+      if (stss) for (let e = 0; e < u(stss + 4); e++) out[u(stss + 8 + e * 4) - 1].key = true;
+      const first = Math.min(...out.map((x) => x.t)); out.forEach((x) => { x.t = (x.t - first) / scale; });
+      return { config, samples: out, length: t / scale };
+    };
+    const canvasFilm = (v, rate, onFail) => {
+      const cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.className = 'cs-film-canvas'; cv.setAttribute('aria-hidden', 'true');
+      let film = null, buf = null, dec = null, next = 0, frames = [], from = 0, t0 = 0, dead = false, last = 0;
+      const drop = () => { frames.forEach((f) => f.close()); frames = []; };
+      const fail = (e) => { if (dead) return; api.stop(); onFail(e); };
+      const feed = () => { // stay a few frames ahead, no more: phones only lend out a handful at a time
+        while (!dead && dec && next < film.samples.length && frames.length + dec.decodeQueueSize < 8) {
+          const s = film.samples[next++]; dec.decode(new EncodedVideoChunk({ type: s.key ? 'key' : 'delta', timestamp: Math.round(s.t * 1e6), data: new Uint8Array(buf, s.at, s.size) }));
+          if (next === film.samples.length) dec.flush().catch(() => {});
+        }
+      };
+      const seek = (t) => {
+        from = last = t; t0 = 0; drop(); if (!film) return;
+        try {
+          if (dec && dec.state !== 'closed') dec.close();
+          const mine = dec = new VideoDecoder({ error: fail, output: (f) => { if (dead || dec !== mine || f.timestamp / 1e6 < from - .02) f.close(); else { frames.push(f); frames.sort((a, b) => a.timestamp - b.timestamp); } if (!dead && dec === mine) feed(); } });
+          dec.configure(film.config);
+          next = 0; for (let i = 0; i < film.samples.length && film.samples[i].t <= t; i++) if (film.samples[i].key) next = i;
+          feed();
+        } catch (e) { fail(e); }
+      };
+      const api = {
+        seek, drawn: 0,
+        // called once per screen refresh: draws the frame that is due, returns the time in the film
+        time() {
+          if (!film) return last; if (!t0 && !frames.length) { feed(); return last; }
+          const now = performance.now(); if (!t0) t0 = now - (frames[0].timestamp / 1e6 - from) * 1000 / rate;
+          let t = from + (now - t0) / 1000 * rate, due = null;
+          if (frames.length && t - frames[frames.length - 1].timestamp / 1e6 > .25) { from = frames[0].timestamp / 1e6; t0 = now; t = from; } // fell behind: go on from here, do not skip
+          while (frames.length && frames[0].timestamp / 1e6 <= t + .004) { if (due) due.close(); due = frames.shift(); }
+          if (due) { if (!cv.isConnected) v.after(cv); g.drawImage(due, 0, 0, cv.width, cv.height); due.close(); api.drawn++; }
+          if (t >= film.length) { seek(0); return 0; }
+          feed(); return last = t;
+        },
+        stop() { dead = true; drop(); if (dec && dec.state !== 'closed') dec.close(); cv.remove(); }
+      };
+      fetch(v.currentSrc || v.src).then((r) => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); }).then(async (b) => {
+        if (dead) return; const f = mp4Samples(b); if (!(await VideoDecoder.isConfigSupported(f.config)).supported) throw Error('codec');
+        if (dead) return; buf = b; film = f; cv.width = f.config.codedWidth; cv.height = f.config.codedHeight; seek(last);
+      }).catch(fail);
+      return api;
+    };
     // looping clips play only while on screen (saves battery); reduced motion = tap to play
     const vids = document.querySelectorAll('.cs-clip video, .cs-brand-video video, .cs-wide-video video');
     if (vids.length && 'IntersectionObserver' in window) {
@@ -453,17 +521,21 @@
       const at = tabs.map((b) => +b.dataset.at); let cur = 0, inView = false, raf = 0;
       v.loop = true; v.playbackRate = +box.dataset.rate || 1;
       const set = (i) => { if (i === cur) return; tabs[cur].setAttribute('aria-selected', 'false'); tabs[cur].style.removeProperty('--p'); cur = i; tabs[cur].setAttribute('aria-selected', 'true'); };
+      const rate = +box.dataset.rate || 1; let cf = null, failed = !('VideoDecoder' in window);
+      const stopCanvas = () => { if (cf) cf.stop(); cf = null; };
+      v.onBlocked = () => { if (failed) return false; if (!cf && inView) { cf = canvasFilm(v, rate, () => { failed = true; cf = null; playButton(v); }); cf.seek(at[cur]); } return true; };
+      v.onAllowed = () => { if (!cf) return; v.addEventListener('seeked', stopCanvas, { once: true }); v.currentTime = cf.time(); };
       const tick = () => {
-        const t = v.currentTime, end = v.duration || at[at.length - 1] + 1;
+        const t = cf ? cf.time() : v.currentTime, end = v.duration || at[at.length - 1] + 1;
         let i = 0; for (let k = 0; k < at.length; k++) if (t >= at[k] - .05) i = k;
         set(i); const nx = i + 1 < at.length ? at[i + 1] : end;
         tabs[i].style.setProperty('--p', Math.min(1, Math.max(0, (t - at[i]) / (nx - at[i]))).toFixed(4));
         raf = requestAnimationFrame(tick);
       };
       const run = () => { cancelAnimationFrame(raf); if (reduced) { v.controls = true; v.preload = 'metadata'; return; }
-        if (inView) { v.preload = 'auto'; v.playbackRate = +box.dataset.rate || 1; start(v); raf = requestAnimationFrame(tick); } else v.pause(); };
+        if (inView) { v.preload = 'auto'; v.playbackRate = +box.dataset.rate || 1; start(v); raf = requestAnimationFrame(tick); } else { v.pause(); stopCanvas(); } };
       tabs.forEach((b, i) => {
-        b.addEventListener('click', () => { v.currentTime = at[i] + .01; set(i); if (inView && v.paused) run(); });
+        b.addEventListener('click', () => { if (cf) cf.seek(at[i]); v.currentTime = at[i] + .01; set(i); if (inView && v.paused) run(); });
         b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
           if (!d) return; e.preventDefault(); const j = (cur + d + tabs.length) % tabs.length; tabs[j].click(); tabs[j].focus(); });
       });
