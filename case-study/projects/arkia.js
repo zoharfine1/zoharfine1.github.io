@@ -95,6 +95,7 @@ CASE({
 
   branding: {
     label: 'Visual language',
+    foldAll: true, // phones: the logo and the plane fold with the rest (her call)
     title: 'Arkia’s colours, used with restraint',
     text: 'The logo and the bright stripes already belong to Arkia. We kept them for small moments, and let two colours lead: magenta for actions, blue for navigation and prices.',
     videos: [
@@ -121,8 +122,8 @@ CASE({
     lead: 'img/work/arkia/ark_lead.webp',
     leadAlt: 'The Arkia home page on a laptop, on a desk by a window',
     mosaic: [
-      { src: 'img/work/arkia/ark_young.webp', alt: 'The Arkia website open on a laptop and a phone at the same time', pos: '100% 50%' },
-      { src: 'img/work/arkia/ark_couple.webp', alt: 'Two people planning a trip to Tokyo on the Arkia website', pos: '32% 50%' }
+      { src: 'img/work/arkia/ark_couple.webp', alt: 'Two people planning a trip to Tokyo on the Arkia website', pos: '32% 50%' },
+      { src: 'img/work/arkia/ark_young.webp', alt: 'The Arkia website open on a laptop and a phone at the same time', pos: '100% 50%' }
     ],
     gallery: [
       { src: 'img/work/arkia/ark_mobile.webp', alt: 'Three Arkia mobile screens: the home page, the Tokyo page with the price calendar, and the hotel details with the total price', wide: true, label: 'Mobile', caption: 'The same path on a phone: search, pick the dates, check the full price.' }

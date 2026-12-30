@@ -229,7 +229,7 @@
       const head = s.querySelector('.cs-head'), h2 = s.querySelector('.cs-h2');
       const top = document.createElement('div'), body = document.createElement('div'), inner = document.createElement('div');
       top.className = 'fold-top'; body.className = 'fold-body'; body.id = 'fold-' + s.id;
-      const k = KEEP[s.id], kept = k && s.querySelector(k.sel);
+      const k = !window.__case[s.id]?.foldAll && KEEP[s.id], kept = k && s.querySelector(k.sel);
       const rest = [...s.children].filter((x) => x !== head && x !== h2 && x !== kept);
       top.append(head, h2);
       const btn = document.createElement('button');
