@@ -40,24 +40,11 @@ CASE({
     ]
   },
 
-  process: {
-    title: 'Letters that became a cup',
-    text: 'At first the letters sat inside a cup. In the final logo, they are the cup.',
-    stages: [
-      { src: 'img/work/hatzrif/hz_logo_1.webp', alt: 'First sketch: the name inside an orange cup on a saucer', title: 'Letters inside a cup', text: 'The first idea: the name fills a drawn cup.' },
-      { src: 'img/work/hatzrif/hz_logo_2.webp', alt: 'Second version: the letters form the cup, with leaves and a saucer', title: 'Letters are the cup', text: 'The last letter turns into the handle. Leaves and a saucer finish it.' },
-      { src: 'img/work/hatzrif/hz_logo_3.webp', alt: 'Final logo: only the letters and the rim of the cup', title: 'Only what’s needed', text: 'Without the leaves and the saucer it is still a cup, and it reads better when small.' }
-    ],
-    page: true,
-    compareTitle: 'The menu went through the same clean-up',
-    compareText: 'Every category had its own frame, shape and colour. In the new version one background and thin lines do the work, so the eye goes to the text.',
-    before: { src: 'img/work/hatzrif/hz_menu_v1.webp', label: 'First version' },
-    after:  { src: 'img/work/hatzrif/hz_menu_v2.webp', label: 'Final menu' }
-  },
-
   branding: {
-    title: 'Warm like the desert, fresh like a leaf',
-    text: 'Orange brings energy and appetite, green stands for fresh plant-based food, and a soft cream lets both of them breathe.',
+    title: 'A name you can drink from',
+    text: 'The letters of the name form a coffee cup, and the last one turns into its handle. Around it, orange brings energy and appetite, green stands for fresh plant-based food, and a soft cream lets both of them breathe.',
+    image: 'img/work/hatzrif/hz_cafe.webp',
+    imageAlt: 'A hand holding a steaming Hatzrif cup in a busy café',
     videos: [
       { src: 'img/work/hatzrif/hz_words.mp4', poster: 'img/work/hatzrif/hz_words.jpg', wide: true, alt: 'The Hatzrif logo next to changing brand words: welcoming, vibe, plant-based, community, cozy', bg: '#4B6742' },
       { src: 'img/work/hatzrif/hz_colors.mp4', poster: 'img/work/hatzrif/hz_colors.jpg', wide: true, ratio: '1840/880', alt: 'The three brand colours with the photos that inspired them: desert sunset, forest green and soy milk', bg: '#F9F4E8' }
