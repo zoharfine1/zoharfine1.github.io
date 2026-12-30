@@ -25,7 +25,15 @@ CASE({
     title: 'Apartment hunting in one conversation',
     challenge: 'Young renters aged 20–35 juggle chaotic social media feeds and endless group chats to find a home. The result: search fatigue, wasted time and poor living matches.',
     solution:  'Smartmove, an AI-driven assistant that streamlines the search, removes visual noise and instantly matches you with verified listings and compatible roommates.',
-    role:      'End-to-end UX/UI together with Lior Rom: research, wireframing, visual design and interactive prototyping.'
+    role:      'End-to-end UX/UI together with Lior Rom: research, wireframing, visual design and interactive prototyping.',
+    // the product film with its chapters, under the three cards
+    film: { src: 'img/work/smartmove/sm_v_journey2.mp4', poster: 'img/work/smartmove/sm_v_journey2.jpg', label: 'The full Smartmove journey', rate: 1.25 },
+    clips: [
+      { at: 0, label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
+      { at: 13.27, label: 'Search', caption: 'Describe the home you want in your own words, and the matches arrive.' },
+      { at: 26.27, label: 'From match to viewing', caption: 'Message the landlord, sign up and book a visit, all in one flow.' },
+      { at: 62.37, label: 'Signing the contract', caption: 'Review the lease with the AI, sign it inside the app and get ready to move in.' }
+    ]
   },
 
   research: {
@@ -118,17 +126,8 @@ CASE({
 
   final: {
     title: 'Just talk. Smartmove finds the match',
-    // one clip at a time in a phone frame, text list beside it (showcase); last item = live Figma prototype
     lead: 'img/work/smartmove/sm_mock_lead2.webp',
     leadAlt: 'The Smartmove home screen on an iPhone in front of the large Smartmove wordmark',
-    showcase: true,
-    film: { src: 'img/work/smartmove/sm_v_journey2.mp4', poster: 'img/work/smartmove/sm_v_journey2.jpg', label: 'The full Smartmove journey', rate: 1.25 },
-    clips: [
-      { at: 0, label: 'Onboarding', caption: 'Three calm screens that explain the idea before the first search.' },
-      { at: 13.27, label: 'Search', caption: 'Describe the home you want in your own words, and the matches arrive.' },
-      { at: 26.27, label: 'From match to viewing', caption: 'Message the landlord, sign up and book a visit, all in one flow.' },
-      { at: 62.37, label: 'Signing the contract', caption: 'Review the lease with the AI, sign it inside the app and get ready to move in.' }
-    ],
     // photo mosaic, 3 columns (tall/short alternating), no captions; null = placeholder until she sends a better image
     mosaic: [
       { src: 'img/work/smartmove/sm_tablet_listing3.webp', alt: 'Smartmove listing page on a tablet: photos, price, match score and a virtual tour button' },

@@ -84,6 +84,7 @@
         ${[['The challenge', o.challenge], ['The solution', o.solution], ['My role', o.role]].map(([h, v], i) => `
           <article class="cs-card rv" style="--o:${i + 2}"><h3>${h}</h3><p>${t(v)}</p></article>`).join('')}
       </div>
+      ${o.film && o.clips ? film(o) : ''}
     </section>`;
 
   // phones: the diagram opens alone in a full-screen popup (pinch to zoom, drag to move)
@@ -209,12 +210,48 @@
       + (body ? `<div class="cs-body" id="cs-body"><aside class="cs-aside">${nav}</aside><div class="cs-main">${body}</div></div>` : '')
       + next(k);
     wire();
+    foldSections();
   };
 
   const script = document.createElement('script');
   script.src = `projects/${slug}.js?v=${document.querySelector('script[src^="project.js"]')?.src.split('v=')[1] || ''}`;
   script.onerror = () => { root.innerHTML = `<section class="cs-hero"><a class="cs-back" href="index.html#work">← All projects</a><h1 class="cs-title font-wide">Not found</h1><p class="cs-lead">This project page does not exist yet.</p></section>`; };
   document.body.appendChild(script);
+
+  /* ---------- phones: sections fold under their titles ----------
+     Overview never folds. KEEP: that part of a section stays visible, and a pill under it opens the rest. */
+  const KEEP = { branding: { sel: '.cs-brand-videos', label: 'More about the brand', less: 'Close branding' } };
+  function foldSections() {
+    if (!matchMedia('(max-width:759px)').matches) return;
+    root.querySelectorAll('.cs-body .cs-sec:not(#overview)').forEach((s) => {
+      const head = s.querySelector('.cs-head'), h2 = s.querySelector('.cs-h2');
+      const top = document.createElement('div'), body = document.createElement('div'), inner = document.createElement('div');
+      top.className = 'fold-top'; body.className = 'fold-body'; body.id = 'fold-' + s.id;
+      const k = KEEP[s.id], kept = k && s.querySelector(k.sel);
+      const rest = [...s.children].filter((x) => x !== head && x !== h2 && x !== kept);
+      top.append(head, h2);
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.setAttribute('aria-controls', body.id);
+      if (kept) { btn.className = 'cs-more-btn fold-pill'; btn.innerHTML = `<span>${k.label}</span><i aria-hidden="true"></i>`; }
+      else { btn.className = 'fold-btn'; btn.setAttribute('aria-label', head.textContent.trim()); top.append(btn); }
+      const close = document.createElement('button');
+      close.type = 'button'; close.className = 'fold-close'; close.textContent = k ? k.less : 'Close ' + head.textContent.trim().toLowerCase();
+      inner.append(...rest, close); body.append(inner);
+      s.classList.add('fold'); s.append(top);
+      if (kept) { s.classList.add('has-kept'); s.append(kept, btn); }
+      let timer;
+      const set = (on) => {
+        clearTimeout(timer); s.classList.remove('done');
+        s.classList.toggle('open', on); btn.setAttribute('aria-expanded', on);
+        if (on) timer = setTimeout(() => s.classList.add('done'), 600);
+        dispatchEvent(new Event('scroll'));
+      };
+      s.append(body);
+      (kept ? btn : top).addEventListener('click', () => set(!s.classList.contains('open')));
+      close.addEventListener('click', () => { set(false); const y = (kept ? btn.getBoundingClientRect().top - innerHeight / 2 : top.getBoundingClientRect().top - 70) + scrollY; scrollTo({ top: y, behavior: 'instant' }); btn.focus({ preventScroll: true }); });
+      set(false);
+    });
+  }
 
   /* ---------- behaviour ---------- */
   function wire() {
