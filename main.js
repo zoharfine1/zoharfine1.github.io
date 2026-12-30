@@ -375,9 +375,32 @@ window.__loader = new Promise((done) => {
   // ---- WebGL film: one smooth strip, each image a finely divided mesh that bends with the curve ----
   const GLSEG = 64;
   const heroSrc = ribbon.map((c) => c.querySelector('img').currentSrc || c.querySelector('img').getAttribute('src'));
-  cells.forEach((cell) => {
-    const i = hero.indexOf(cells.indexOf(cell));
-    if (i >= 0) cell.style.backgroundImage = `url("${heroSrc[i]}")`;
+  // the four project tiles use the full, uncropped photos. `film` = the part shown while the frame rides the film,
+  // `focus` = the part that must stay whole in the tile (phone, laptop, posters),
+  // `at` = where its middle sits across a wide tile, so the name label does not cover it; areas are left, top, right, bottom shares
+  const wide = [
+    { src: 'img/work/smartmove_wide.webp', ar: 2.697, at: 0.62, film: [0.4163, 0.0634, 0.8349, 0.9123], focus: [0.4625, 0.0455, 0.7004, 0.9414] },
+    { src: 'img/work/arkia_wide.webp', ar: 2.3398, at: 0.56, film: [0.3265, 0.0192, 0.8775, 0.9882], focus: [0.39, 0.0583, 0.7033, 0.8583] },
+    { src: 'img/work/hatzrif_wide.webp', ar: 1.3333, at: 0.5, film: [0.03, 0.0289, 0.97, 0.9711], focus: [0.145, 0.2567, 0.86, 0.71] },
+    { src: 'img/work/pulp_fiction_wide.webp', ar: 2.5616, at: 0.69, film: [0.424, 0.0806, 0.7793, 0.7621], focus: [0.4652, 0.0822, 0.7888, 0.9075] },
+  ];
+  // the tightest crop with the tile's proportions that still holds the whole focus area
+  const tileCrop = (im, A) => {
+    const [x0, y0, x1, y1] = im.focus, r = A / im.ar; // r: crop width / crop height, in shares of the photo
+    let ch = Math.max(y1 - y0, (x1 - x0) / r), cw = ch * r;
+    if (cw > 1) { cw = 1; ch = cw / r; }
+    if (ch > 1) { ch = 1; cw = ch * r; }
+    const at = A > 1.5 ? im.at : 0.5;
+    const l = clamp((x0 + x1) / 2 - at * cw, 0, 1 - cw), t = clamp((y0 + y1 - ch) / 2, 0, 1 - ch);
+    return [l, t, l + cw, t + ch];
+  };
+  const fitTiles = () => cells.forEach((cell, g) => {
+    const im = wide[g], w = cell.clientWidth, h = cell.clientHeight;
+    if (!im || !w || !h) return;
+    const [l, t, r, b] = tileCrop(im, w / h), pos = (a, z) => (z - a > 0.999 ? 0 : a / (1 - (z - a)) * 100);
+    cell.style.backgroundImage = `url("${im.src}")`;
+    cell.style.backgroundSize = `${100 / (r - l)}% ${100 / (b - t)}%`;
+    cell.style.backgroundPosition = `${pos(l, r)}% ${pos(t, b)}%`;
   });
   const gl = (() => {
     if (MODE !== 'gl' || reduced || !window.THREE) return null;
@@ -392,7 +415,7 @@ window.__loader = new Promise((done) => {
       const D = 1500, camera = new T3.PerspectiveCamera(40, 1, 1, 6000); camera.position.z = D;
       const vert = 'attribute float alpha; attribute vec2 quad; varying vec2 vUv; varying vec2 vQ; varying float vA; void main(){ vUv = uv; vQ = quad; vA = alpha; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
       const frag = 'uniform sampler2D map; uniform vec2 uSize; uniform float uRad; uniform float uFlip; varying vec2 vUv; varying vec2 vQ; varying float vA; void main(){ vec2 t = vUv; if (uFlip > 0.0) t.x = uFlip - t.x; vec4 c = texture2D(map, t); float m = 1.0; if (uRad > 0.01) { vec2 p = vQ * uSize; vec2 q = abs(p - uSize * 0.5) - (uSize * 0.5 - uRad); float d = length(max(q, 0.0)) - uRad; m = 1.0 - smoothstep(-0.7, 0.7, d); } float a = c.a * vA * m; if (a < 0.003) discard; gl_FragColor = vec4(c.rgb * a, a); }';
-      const meshes = heroSrc.map((src) => {
+      const meshes = heroSrc.map((src, i) => {
         const geo = new T3.PlaneGeometry(1, 1, GLSEG, 1);
         geo.setAttribute('alpha', new T3.BufferAttribute(new Float32Array((GLSEG + 1) * 2).fill(1), 1));
         const qd = new Float32Array((GLSEG + 1) * 4);
@@ -400,7 +423,7 @@ window.__loader = new Promise((done) => {
         geo.setAttribute('quad', new T3.BufferAttribute(qd, 2));
         const tex = new T3.Texture(); const im = new Image();
         im.onload = () => { tex.image = im; tex.needsUpdate = true; };
-        im.src = src;
+        im.src = hero[i] >= 0 ? wide[hero[i]].src : src;
         tex.minFilter = T3.LinearMipmapLinearFilter; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
         const mat = new T3.ShaderMaterial({ uniforms: { map: { value: tex }, uSize: { value: new T3.Vector2(1, 1) }, uRad: { value: 0 }, uFlip: { value: -1 } }, vertexShader: vert, fragmentShader: frag, transparent: true, premultipliedAlpha: true, side: T3.FrontSide });
         const m = new T3.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); return m;
@@ -427,7 +450,7 @@ window.__loader = new Promise((done) => {
       };
     } catch (e) { return null; }
   })();
-  if (!gl) cells.forEach((c) => c.style.setProperty('--show', 1));
+  if (!gl) { cells.forEach((c) => c.style.setProperty('--show', 1)); fitTiles(); addEventListener('resize', fitTiles); }
   // coming back from a project page ("My work", "About"): land on the finished grid or the open card, not at the start of the scroll scene
   const landing = { '#work': () => reduced ? null : work.getBoundingClientRect().top + scrollY + (work.offsetHeight - innerHeight) * W.end,
     '#about': () => reduced ? null : sceneTop() + (scene.offsetHeight - innerHeight) * ((T.about[1] + 1) / 2) }[location.hash];
@@ -521,11 +544,12 @@ window.__loader = new Promise((done) => {
           k = easeIO(raw);
           if (raw > 0) cr = cells[g0].getBoundingClientRect();
         }
-        // crop toward the cell's shape (like background-size: cover) as the frame lands
+        // the film shows the close-up; on the way to its tile the frame opens up to the whole phone, laptop or posters
         let u0 = 0, u1 = 1, v0 = 0, v1 = 1;
-        if (cr) {
-          const A = cr.width / cr.height;
-          if (A > 4 / 3) { const f = (4 / 3) / A; v0 = lerp(0, 0.5 - f / 2, k); v1 = lerp(1, 0.5 + f / 2, k); } else { const f = A / (4 / 3); u0 = lerp(0, 0.5 - f / 2, k); u1 = lerp(1, 0.5 + f / 2, k); }
+        if (g0 >= 0) {
+          const im = wide[g0], f = im.film, t = cr ? tileCrop(im, cr.width / cr.height) : f;
+          u0 = lerp(f[0], t[0], k); u1 = lerp(f[2], t[2], k);
+          v1 = 1 - lerp(f[1], t[1], k); v0 = 1 - lerp(f[3], t[3], k);
         }
         const pos = mesh.geometry.attributes.position.array, uv = mesh.geometry.attributes.uv.array, al = mesh.geometry.attributes.alpha.array;
         let vmax = 0;
