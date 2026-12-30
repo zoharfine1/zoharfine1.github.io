@@ -37,16 +37,19 @@ CASE({
   },
 
   research: {
-    title: 'Too many options, too little confidence',
+    title: 'No surprises before you pay',
+    // numbers: Google Forms survey, June 2026, 42 answers (raw file stays private, not in the repo)
     text: [
-      'We surveyed travellers about how they plan and book a trip. They want one place to discover, compare and book flights and packages that fit **their budget**.',
-      'Three answers shaped the design: who they travel with, what they expect from AI, and where the search begins.'
+      'We surveyed 42 people, from age 18 to over 65, about how they book trips. Almost half had already bought from Arkia.',
+      'Several had put off or given up a booking because the price jumped at the end, or because it wasn’t clear what the ticket includes. They need to see **the full picture before they pay**.'
     ],
     carousel: {
       cards: [
-        { mid: 'Travellers need a flexible search, based on **who they travel with**: a partner, friends or family.', glow: 'bottom' },
-        { top: 'Users expect AI to act as a **smart deal finder**, not a basic chatbot.', ring: 60 },
-        { stat: '79', statLabel: 'Start with a flight abroad', text: 'International flights are the main reason to open the site, so they became the default search.' }
+        { stat: '79', statLabel: 'Look for a flight abroad', text: '33 of 42 marked it as relevant to them, so it became the default search.' },
+        { top: 'Luggage is the filter people **can’t do without**.', ring: 83, text: '35 of 42 called it a must. Every flight now shows which bags are included.' },
+        { mid: 'Booking is rarely a solo task: 38 of 42 travel with **a partner, family or friends**.', glow: 'bottom' },
+        { top: 'Users expect AI to act as a **smart deal finder**.', ring: 60, text: '25 of 42 would ask it for cheaper flights. 10 don’t trust virtual agents, so it stays optional.' },
+        { stat: '50', statLabel: 'Book on their phone', text: 'The other half use a computer, so the site has to work equally well on both.' }
       ]
     },
     more: {
