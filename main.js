@@ -405,6 +405,8 @@ window.__loader = new Promise((done) => {
         const mat = new T3.ShaderMaterial({ uniforms: { map: { value: tex }, uSize: { value: new T3.Vector2(1, 1) }, uRad: { value: 0 }, uFlip: { value: -1 } }, vertexShader: vert, fragmentShader: frag, transparent: true, premultipliedAlpha: true, side: T3.FrontSide });
         const m = new T3.Mesh(geo, mat); m.frustumCulled = false; scene.add(m); return m;
       });
+      const ray = new T3.Raycaster();
+      meshes.forEach((m) => { m.geometry.boundingSphere = new T3.Sphere(new T3.Vector3(), Infinity); }); // the frames bend and move all the time
       let W0 = 0, H0 = 0;
       return {
         meshes,
@@ -415,6 +417,13 @@ window.__loader = new Promise((done) => {
         },
         render() { renderer.render(scene, camera); },
         box() { return cv.getBoundingClientRect(); },
+        // which film frame is under this point of the window (-1 = none)
+        pick(x, y) {
+          const b = cv.getBoundingClientRect();
+          ray.setFromCamera(new T3.Vector2((x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2), camera);
+          const hit = ray.intersectObjects(meshes.filter((m) => m.visible)).find((o) => o.object.geometry.attributes.alpha.array[o.face.a] > 0.5);
+          return hit ? meshes.indexOf(hit.object) : -1;
+        },
       };
     } catch (e) { return null; }
   })();
@@ -431,6 +440,13 @@ window.__loader = new Promise((done) => {
     col.addEventListener('mouseleave', () => hot(-1));
     col.querySelector('.g-cell').addEventListener('click', () => soon(k));
   });
+  // the film itself: frames of a finished project open its page while they roll by
+  if (gl) {
+    const stage = work.querySelector('.work-stage');
+    const frameLink = (e) => { if (built || e.target.closest('a, button, .g-cell')) return null; const i = gl.pick(e.clientX, e.clientY); return i < 0 ? null : pages[ribbon[i].dataset.goto] || null; };
+    stage.addEventListener('click', (e) => { const to = frameLink(e); if (to) location.href = to; });
+    stage.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') stage.style.cursor = frameLink(e) ? 'pointer' : ''; });
+  }
   const applyWork = (p) => {
     const w = innerWidth, h = innerHeight, mobile = w < 768;
     const r = work.getBoundingClientRect();
@@ -553,6 +569,7 @@ window.__loader = new Promise((done) => {
         cap.style.opacity = v;
         cap.style.transform = `translateY(${(1 - v) * 12}px)`;
         cap.style.pointerEvents = v > 0.5 ? 'auto' : 'none';
+        cols[k].style.pointerEvents = cap.style.pointerEvents; // an empty tile must not catch clicks meant for the film
       });
       if (!built) hot(-1);
       return;
