@@ -294,10 +294,12 @@ window.__loader = new Promise((done) => {
   };
   document.querySelectorAll('a[href="#work"]').forEach((l) => l.addEventListener('click', (e) => { e.preventDefault(); closeMenu(); goToGrid(); }));
 
-  // "Full Project" pages are not written yet: say so instead of doing nothing
+  // finished project pages open; the others are not written yet, so say so instead of doing nothing
+  const pages = { 0: 'case-study/project.html?p=smartmove' };
   const toast = $('soon-toast'); let toastTimer = 0;
   const names = ['Smartmove', 'Arkia', 'Hatzrif', 'Pulp Fiction'];
   const soon = (k) => {
+    if (pages[k]) { location.href = pages[k]; return; }
     toast.textContent = (k >= 0 ? names[k] + ': f' : 'F') + 'ull case study coming soon ✦';
     toast.classList.add('on'); clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toast.classList.remove('on'), 2200);
@@ -417,6 +419,13 @@ window.__loader = new Promise((done) => {
     } catch (e) { return null; }
   })();
   if (!gl) cells.forEach((c) => c.style.setProperty('--show', 1));
+  // coming back from a project page ("My work", "About"): land on the finished grid or the open card, not at the start of the scroll scene
+  const landing = { '#work': () => reduced ? null : work.getBoundingClientRect().top + scrollY + (work.offsetHeight - innerHeight) * W.end,
+    '#about': () => reduced ? null : sceneTop() + (scene.offsetHeight - innerHeight) * ((T.about[1] + 1) / 2) }[location.hash];
+  if (landing && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
+    const land = () => { const y = landing(); if (y !== null) scrollTo({ top: y, behavior: 'instant' }); };
+    if (document.readyState === 'complete') setTimeout(land); else addEventListener('load', () => setTimeout(land));
+  }
   cols.forEach((col, k) => {
     col.addEventListener('mouseenter', () => hot(k));
     col.addEventListener('mouseleave', () => hot(-1));
