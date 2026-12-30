@@ -205,7 +205,7 @@
       + (d.final ? final(d.final) : '')
       + (d.results ? results(d.results) : '');
     // from Overview on the page splits: a sticky index on the left quarter, the story on the right
-    const nav = `<nav class="cs-index" id="cs-index" aria-label="On this page"><p class="cs-index-k">${esc(d.name)}</p><ol>${index.map((i) => `<li><a href="#${i.id}" data-id="${i.id}"><span class="l">${i.label}</span></a></li>`).join('')}</ol></nav>`;
+    const nav = `<nav class="cs-index" id="cs-index" aria-label="On this page"><p class="cs-index-k"><a href="#top" title="Back to top">${esc(d.name)}</a></p><ol>${index.map((i) => `<li><a href="#${i.id}" data-id="${i.id}"><span class="l">${i.label}</span></a></li>`).join('')}</ol></nav>`;
     root.innerHTML = hero(d, k)
       + (body ? `<div class="cs-body" id="cs-body"><aside class="cs-aside">${nav}</aside><div class="cs-main">${body}</div></div>` : '')
       + next(k);
@@ -262,6 +262,7 @@
     $('menu-close').addEventListener('click', close); overlay.addEventListener('click', close);
     addEventListener('keydown', (e) => e.key === 'Escape' && close());
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+    root.querySelector('.cs-index-k a')?.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
     document.querySelectorAll('a[href="#contact"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); close(); $('contact').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }));
     document.querySelectorAll('[data-soon]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast('Prototype link coming soon ✦'); }));
     // CV links: the modal lives on the home page, here they just open the PDF
@@ -556,7 +557,7 @@
     }
 
     // side index + progress bar + parallax
-    const links = [...document.querySelectorAll('#cs-index a')];
+    const links = [...document.querySelectorAll('#cs-index a[data-id]')];
     const secs = links.map((a) => $(a.dataset.id));
     const bar = $('cs-progress');
     const par = [...root.querySelectorAll('[data-par]')].filter((el) => +el.dataset.par);

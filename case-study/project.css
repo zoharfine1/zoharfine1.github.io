@@ -608,3 +608,12 @@ html.flow-open{overflow:hidden}
   .cs-film .cs-show-list button[aria-selected="true"] small{margin-bottom:2px}
   .cs-film .cs-show-list span{font-size:14px;line-height:1.4}
 }
+
+/* side index: the project name goes back to the top */
+.cs-index-k a{display:inline-block;margin:-10px 0;padding:10px 0;font:inherit;color:inherit}
+.cs-index-k a:hover{color:var(--primary);translate:none}
+
+/* final design: the lead image is the first tile of the gallery (same width, gap and corners) */
+#final .cs-lead{max-width:none}
+#final .cs-lead img{border-radius:var(--r-m);box-shadow:none}
+#final .cs-lead + .cs-mosaic{margin-top:clamp(8px,.9vw,14px)}
