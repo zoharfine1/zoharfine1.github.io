@@ -6,6 +6,9 @@ CASE({
   tags: 'Branding · Social Media',
   oneLiner: 'A neighbourhood café in Be’er Sheva, a second home for students and locals. The new identity pours its name, atmosphere and coffee into one hand-drawn cup.',
 
+  // small note under the opening text
+  disclaimer: 'A solo project for a real café, shown with the owner’s approval. The café did not put the designs into use, so the images are mockups.',
+
   brand: { a: '#F7AA41', b: '#E58E1F', accent: '#4B6742', ink: '#141414' },
 
   hero: { image: 'img/work/hatzrif/hz_hero.webp', hand: true, alt: 'A hand holding a green Hatzrif takeaway cup with the orange logo', logo: 'img/work/hatzrif_logo_real_cream.svg' },
@@ -14,14 +17,16 @@ CASE({
     { label: 'Role',   value: 'Brand Designer' },
     { label: 'Client', value: 'Café in Be’er Sheva' },
     { label: 'Tools',  value: 'Illustrator, Photoshop' },
-    { label: 'Year',   value: '2026' }
+    { label: 'Team',   value: 'Solo project' },
+    { label: 'Year',   value: '2026' },
+    { label: 'Duration', value: '~2 months' }
   ],
 
   overview: {
     title: 'Coffee, food and a place to stay',
     challenge: 'Hatzrif wanted a fresh logo and a look that would also reach new people, such as young families, not only students.',
     solution:  'One cup-shaped logo, three warm colours and a set of hand-drawn icons that work on everything, from the menu to the street.',
-    role:      'Logo, colours, typography, icons, menu, posters and social posts.'
+    role:      'Everything, from the brief to the final files: logo, colours, typography, icons, menu, posters and social posts.'
   },
 
   research: {
@@ -54,8 +59,8 @@ CASE({
     title: 'Warm like the desert, fresh like a leaf',
     text: 'Orange brings energy and appetite, green stands for fresh plant-based food, and a soft cream lets both of them breathe.',
     videos: [
-      { src: 'img/work/hatzrif/hz_words.mp4', poster: 'img/work/hatzrif/hz_words.jpg', alt: 'The Hatzrif logo next to changing brand words: welcoming, vibe, plant-based, community, cozy', bg: '#4B6742' },
-      { src: 'img/work/hatzrif/hz_colors.mp4', poster: 'img/work/hatzrif/hz_colors.jpg', alt: 'The three brand colours with the photos that inspired them: desert sunset, forest green and soy milk', bg: '#F9F4E8' }
+      { src: 'img/work/hatzrif/hz_words.mp4', poster: 'img/work/hatzrif/hz_words.jpg', wide: true, alt: 'The Hatzrif logo next to changing brand words: welcoming, vibe, plant-based, community, cozy', bg: '#4B6742' },
+      { src: 'img/work/hatzrif/hz_colors.mp4', poster: 'img/work/hatzrif/hz_colors.jpg', wide: true, ratio: '1840/880', alt: 'The three brand colours with the photos that inspired them: desert sunset, forest green and soy milk', bg: '#F9F4E8' }
     ],
     colors: [
       { hex: '#F7AA41', name: 'Desert Sunset' },
@@ -79,7 +84,7 @@ CASE({
     leadCaption: 'Each headline is a Hebrew play on words for tired students. “Salad in the head”, for example, means a complete mess.',
     mosaic: [
       { src: 'img/work/hatzrif/hz_window.webp', alt: 'The logo on both windows of a café front', pos: '50% 40%' },
-      { src: 'img/work/hatzrif/hz_shirt.webp', alt: 'The logo embroidered on a green T-shirt', pos: '62% 50%' },
+      { src: 'img/work/hatzrif/hz_shirt.webp', alt: 'The logo embroidered on a green T-shirt', pos: '50% 42%' },
       { src: 'img/work/hatzrif/hz_team.webp', alt: 'Two baristas in green shirts and dark aprons with the logo', pos: '40% 50%' },
       { src: 'img/work/hatzrif/hz_bucket.webp', alt: 'A green cutlery bucket with the logo and table number 22' },
       { src: 'img/work/hatzrif/hz_sign.webp', alt: 'A round green sign with the orange logo', pos: '75% 50%' },

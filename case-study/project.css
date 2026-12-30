@@ -775,3 +775,5 @@ html.flow-open{overflow:hidden}
 /* three short findings with nothing beside them: one row */
 @media (min-width:760px){.cs-page #research .cs-split:not(:has(.cs-ins)) .cs-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-tile);grid-column:1 / -1;margin-top:var(--s-block)}}
 .cs-page .cs-gallery:has(.has-cap + .has-cap){row-gap:var(--s-block)}
+.cs-brand-video.wide{grid-column:1 / -1}
+@media (min-width:760px){.cs-hero-card:has(.hand) .cs-hero-logo{width:clamp(140px,min(17vw,26vh),280px)}.cs-hero-card:has(.hand) .cs-meta{margin-top:clamp(20px,3.6vh,44px)}}
