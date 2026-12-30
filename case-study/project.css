@@ -653,3 +653,21 @@ html.flow-open{overflow:hidden}
   .cs-page .cs-mosaic{column-gap:var(--s-tile)}
   .cs-page .cs-mosaic figure{margin-bottom:var(--s-tile)}
 }
+
+/* play button, only when the phone refuses to autoplay (battery saver) */
+.needs-tap{cursor:pointer}
+.needs-tap::after{content:"";position:absolute;z-index:3;left:50%;top:50%;width:64px;height:64px;translate:-50% -50%;border-radius:var(--r-full);background:var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8.5 5.5v13l10.5-6.5z'/%3E%3C/svg%3E") center/30px no-repeat;pointer-events:none}
+/* UX/UI screens always fit the window together with the row that explains them */
+@media (min-width:760px){.cs-page .uxs-grid{grid-template-columns:repeat(var(--n),minmax(0,max(120px,calc((100svh - 150px) * 402 / 874))))}}
+@media (max-width:759px){
+  .cs-page .ba-tabs{flex-wrap:nowrap;gap:6px;scroll-margin-top:72px}
+  .cs-page .ba-tabs button{padding-inline:clamp(9px,3.4vw,16px);font-size:clamp(13px,3.6vw,14px)}
+  .cs-page .ba-tabs + .ba.phone{margin-top:12px;width:min(100%,360px,max(150px,calc((100svh - 168px) * 402 / 874)))}
+  .cs-page .ba.phone .ba-tag{top:12px;padding:5px 9px;font-size:11px}
+  .cs-page .ba.phone .ba-tag.l{left:10px}.cs-page .ba.phone .ba-tag.r{right:10px}
+  .cs-page .ba-hint{margin-top:10px;text-align:center}
+  /* final design: one image per row, whole image, natural proportions */
+  .cs-page .cs-mosaic{columns:auto}
+  .cs-page .cs-mosaic figure:is(.tall,.short){aspect-ratio:auto}
+  .cs-page .cs-mosaic img{height:auto}
+}

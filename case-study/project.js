@@ -423,6 +423,17 @@
       el.addEventListener('wheel', (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = el.getBoundingClientRect(); setZ(zi + (e.deltaY < 0 ? 1 : -1), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
       el.addEventListener('keydown', (e) => { if (e.key === '+' || e.key === '=') setZ(zi + 1); else if (e.key === '-') setZ(zi - 1); });
     });
+    // autoplay: phones refuse it in battery saver, so a play button appears and any tap on the page starts the clip
+    const blocked = new Set();
+    const start = (v) => {
+      v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
+      const p = v.play();
+      if (p) p.then(() => { blocked.delete(v); v.parentElement.classList.remove('needs-tap'); })
+        .catch((e) => { if (e.name === 'NotAllowedError') { blocked.add(v); v.parentElement.classList.add('needs-tap'); } });
+    };
+    ['touchend', 'click'].forEach((ev) => document.addEventListener(ev, () => blocked.forEach((v) => {
+      const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) start(v);
+    }), { passive: true }));
     // looping clips play only while on screen (saves battery); reduced motion = tap to play
     const vids = document.querySelectorAll('.cs-clip video, .cs-brand-video video, .cs-wide-video video');
     if (vids.length && 'IntersectionObserver' in window) {
@@ -430,7 +441,7 @@
       else {
         const vo = new IntersectionObserver((es) => es.forEach((e) => {
           const v = e.target;
-          if (e.isIntersecting) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+          if (e.isIntersecting) { v.preload = 'auto'; start(v); } else v.pause();
         }), { threshold: .35 });
         vids.forEach((v) => vo.observe(v));
       }
@@ -450,13 +461,13 @@
         raf = requestAnimationFrame(tick);
       };
       const run = () => { cancelAnimationFrame(raf); if (reduced) { v.controls = true; v.preload = 'metadata'; return; }
-        if (inView) { v.preload = 'auto'; v.playbackRate = +box.dataset.rate || 1; const p = v.play(); if (p) p.catch(() => {}); raf = requestAnimationFrame(tick); } else v.pause(); };
+        if (inView) { v.preload = 'auto'; v.playbackRate = +box.dataset.rate || 1; start(v); raf = requestAnimationFrame(tick); } else v.pause(); };
       tabs.forEach((b, i) => {
         b.addEventListener('click', () => { v.currentTime = at[i] + .01; set(i); if (inView && v.paused) run(); });
         b.addEventListener('keydown', (e) => { const d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
           if (!d) return; e.preventDefault(); const j = (cur + d + tabs.length) % tabs.length; tabs[j].click(); tabs[j].focus(); });
       });
-      if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[0].isIntersecting; run(); }, { threshold: .35 }).observe(box);
+      if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[es.length - 1].isIntersecting; run(); }, { threshold: .35 }).observe(box);
       else { inView = true; run(); }
     });
     document.querySelectorAll('.cs-show:not(.cs-film)').forEach((box) => {
@@ -474,7 +485,7 @@
         const v = video(cur);
         if (!v) return;
         if (reduced) { v.controls = true; v.preload = 'metadata'; return; }
-        if (inView) { v.preload = 'auto'; const p = v.play(); if (p) p.catch(() => {}); raf = requestAnimationFrame(tick); } else v.pause();
+        if (inView) { v.preload = 'auto'; start(v); raf = requestAnimationFrame(tick); } else v.pause();
       };
       const go = (i) => {
         if (i === cur) return;
@@ -496,7 +507,7 @@
           if (!d) return; e.preventDefault(); const j = (cur + d + tabs.length) % tabs.length; go(j); tabs[j].focus();
         });
       });
-      if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[0].isIntersecting; run(); }, { threshold: .35 }).observe(box);
+      if ('IntersectionObserver' in window) new IntersectionObserver((es) => { inView = es[es.length - 1].isIntersecting; run(); }, { threshold: .35 }).observe(box);
       else { inView = true; run(); }
     });
     // UX -> UI reveal cards: hover on desktop; on touch they flip once in view, tap toggles
