@@ -79,7 +79,8 @@ CASE({
     web: true,     // desktop pages, no phone frame
     reveal: true,
     screens: [
-      { name: 'Destination page',  before: { src: 'img/work/arkia/ark_wire_dest.webp', label: 'UX wireframe' }, after: { src: 'img/work/arkia/ark_ui_dest.webp', label: 'Final UI' } },
+      { name: 'Home', before: { src: 'img/work/arkia/ark_wire_home.webp', label: 'UX wireframe' }, after: { src: 'img/work/arkia/ark_ui_home.webp', label: 'Final UI' } },
+      { name: 'Destination', before: { src: 'img/work/arkia/ark_wire_dest.webp', label: 'UX wireframe' }, after: { src: 'img/work/arkia/ark_ui_dest.webp', label: 'Final UI' } },
       { name: 'Trip summary', before: { src: 'img/work/arkia/ark_wire_sum.webp', label: 'UX wireframe' }, after: { src: 'img/work/arkia/ark_ui_sum.webp', label: 'Final UI' } }
     ],
     more: {
