@@ -742,4 +742,6 @@ html.flow-open{overflow:hidden}
   .cs-mosaic:has(.cs-mosaic-col > figure:only-child){aspect-ratio:1.5}
   .cs-mosaic:has(.cs-mosaic-col > figure:only-child) .cs-mosaic-col{grid-template-rows:1.4fr 1fr}
   .cs-page .cs-mosaic:has(figure:only-child) .cs-mosaic-col:has(> figure:only-child){grid-template-rows:1fr}
+  /* only two pictures: side by side, same height */
+  #final .cs-mosaic:not(:has(figure + figure)){aspect-ratio:2.8}
 }

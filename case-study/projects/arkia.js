@@ -122,7 +122,6 @@ CASE({
     leadAlt: 'The Arkia home page on a laptop, on a desk by a window',
     mosaic: [
       { src: 'img/work/arkia/ark_young.webp', alt: 'The Arkia website open on a laptop and a phone at the same time', pos: '100% 50%' },
-      { src: 'img/work/arkia/ark_imac.webp', alt: 'The Arkia home page on a desktop computer in an office', pos: '20% 60%' },
       { src: 'img/work/arkia/ark_couple.webp', alt: 'Two people planning a trip to Tokyo on the Arkia website', pos: '32% 50%' }
     ],
     gallery: [
