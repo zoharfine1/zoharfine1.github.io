@@ -28,11 +28,11 @@ CASE({
     role:      'End-to-end UX/UI together with Lior Rom: research, wireframing, visual design and interactive prototyping.',
     film: { src: 'img/work/arkia/ark_film.mp4', poster: 'img/work/arkia/ark_film.jpg', label: 'The redesigned Arkia website, from the home page to the trip summary', wide: true },
     clips: [
-      { at: 0,    label: 'Where to?',            caption: 'One search box, right at the top.' },
-      { at: 4.1,  label: 'Pick the dates',       caption: 'Prices sit inside the calendar, and the cheapest days are green.' },
-      { at: 8.4,  label: 'Choose a package',     caption: 'Flight, hotel and transfers on one card, with one price.' },
-      { at: 12.2, label: 'Get to know the city', caption: 'Food, transport and local tips, without leaving the site.' },
-      { at: 18.6, label: 'Check the trip',       caption: 'Everything in one summary before paying.' }
+      { at: 0,    label: 'Where to?',            caption: 'One search box right at the top, then the season’s best deals.' },
+      { at: 8.1,  label: 'Pick the dates',       caption: 'Prices sit inside the calendar, and the cheapest days are green.' },
+      { at: 12.5, label: 'Choose a package',     caption: 'Flight, hotel and transfers on one card, with one price.' },
+      { at: 16.2, label: 'Get to know the city', caption: 'Food, transport and local tips, without leaving the site.' },
+      { at: 22.3, label: 'Check the trip',       caption: 'Everything in one summary before paying.' }
     ]
   },
 
@@ -55,6 +55,9 @@ CASE({
     },
     more: {
       label: 'Meet the persona',
+      persona: 'img/work/arkia/ark_persona.webp',
+      personaFace: 'img/work/arkia/ark_persona_face.webp',
+      personaAlt: 'Rachel Levi, 63, the Arkia persona, at her laptop with the family passports',
       text: 'Rachel Levi, 63, is a semi-retired teacher from Ra’anana. She is booking a trip to Rome for her whole extended family, and worries that one small mistake in her grandchildren’s details could ruin everything.',
       lists: [
         { title: 'Goals', items: ['Book one trip for 9 passengers', 'Seat the whole family together', 'Get the luggage right: large and small bags'] },
@@ -121,6 +124,9 @@ CASE({
       { src: 'img/work/arkia/ark_imac.webp', alt: 'The Arkia home page on a desktop computer in an office', pos: '20% 60%' },
       { src: 'img/work/arkia/ark_evening.webp', alt: 'The Tokyo page on a laptop, next to an Arkia mug', pos: '80% 40%' },
       { src: 'img/work/arkia/ark_couple.webp', alt: 'Two people planning a trip to Tokyo on the Arkia website', pos: '45% 50%' }
+    ],
+    gallery: [
+      { src: 'img/work/arkia/ark_mobile.webp', alt: 'Three Arkia mobile screens: the home page, the Tokyo page with the price calendar, and the hotel details with the total price', wide: true, label: 'Mobile', caption: 'The same path on a phone: search, pick the dates, check the full price.' }
     ]
   },
 
