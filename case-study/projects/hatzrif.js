@@ -24,7 +24,7 @@ CASE({
 
   overview: {
     title: 'Coffee, food and a place to stay',
-    challenge: 'Hatzrif wanted a fresh logo and a look that would reach beyond students: young families, and the tech workers who have started moving to the city.',
+    challenge: 'Hatzrif wanted a fresh logo and a look that would reach beyond students: young families, and the tech workers who have started coming to the city.',
     solution:  'One cup-shaped logo, three warm colours and a set of hand-drawn icons that work on everything, from the menu to the street.',
     role:      'Everything, from the brief to the final files: logo, colours, typography, icons, menu, posters and social posts.'
   },
