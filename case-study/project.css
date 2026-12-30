@@ -745,3 +745,33 @@ html.flow-open{overflow:hidden}
   /* only two pictures: side by side, same height */
   #final .cs-mosaic:not(:has(figure + figure)){aspect-ratio:2.8}
 }
+
+/* ---------- branding projects (Hatzrif) ---------- */
+/* hero: a photo that grows out of the bottom edge of the card */
+.cs-hero-img.hand{left:71%;top:auto;bottom:-7%;height:min(101%,52vw)}
+.cs-hero-card:has(.hand)::after{display:none}
+/* logo versions, side by side */
+.cs-stages{list-style:none;margin:var(--s-block) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-tile)}
+.cs-stages img{display:block;width:100%;height:auto;border-radius:var(--r-m)}
+.cs-stages h3{margin:16px 0 0;font-size:clamp(16px,1.2vw,20px);font-weight:600;line-height:1.35}
+.cs-stages p{margin:6px 0 0;font-size:15px;line-height:1.5;opacity:.8;text-wrap:pretty}
+/* text next to a portrait before/after slider */
+.cs-compare{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,5vw,96px);align-items:center;margin-top:calc(var(--s-block) * 1.5)}
+.cs-compare h3{margin:0;font-size:clamp(20px,1.8vw,28px);font-weight:600;line-height:1.25;text-wrap:balance}
+.cs-compare p:not(.ba-hint){margin:var(--s-tile) 0 0;font-size:clamp(16px,1.2vw,20px);line-height:1.5;text-wrap:pretty}
+.ba.page{aspect-ratio:1307/2071;margin-top:0;border-radius:var(--r-m)}
+.ba-tag{color:#141414}
+#final .cs-lead figcaption{margin-top:14px;max-width:52ch;font-size:clamp(16px,1.2vw,20px);line-height:1.4;font-weight:500}
+#final .cs-lead figcaption small{display:block;margin-bottom:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--primary)}
+#final#final .cs-lead:has(figcaption) + .cs-mosaic{margin-top:var(--s-block)}
+@media (max-width:759px){
+  .cs-hero-card .cs-hero-img.hand{left:50%;top:var(--pt);bottom:auto;height:var(--ph);transform:translateX(-50%)}
+  .cs-page .cs-hero-card:has(.hand) .cs-meta{margin-top:calc(var(--ph) - 2px);z-index:3;background:color-mix(in oklab,var(--ba) 55%,var(--bb));margin-inline:-22px;margin-bottom:-22px;padding:20px 22px 24px}
+  .cs-stages{grid-template-columns:1fr;gap:var(--s-text)}
+  .cs-swatches:has(.sw:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+  .cs-stages h3{margin-top:12px}
+  .cs-compare{grid-template-columns:1fr;gap:var(--s-text)}
+}
+/* three short findings with nothing beside them: one row */
+@media (min-width:760px){.cs-page #research .cs-split:not(:has(.cs-ins)) .cs-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-tile);grid-column:1 / -1;margin-top:var(--s-block)}}
+.cs-page .cs-gallery:has(.has-cap + .has-cap){row-gap:var(--s-block)}

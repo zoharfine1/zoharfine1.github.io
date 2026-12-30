@@ -74,7 +74,7 @@
           ${d.meta ? `<dl class="cs-meta">${d.meta.map((m, i) => `<div class="enter" style="--d:${6 + i}"><dt>${esc(m.label)}</dt><dd>${t(m.value)}</dd></div>`).join('')}</dl>` : ''}
         </div>
         <img class="cs-hero-star" src="img/star.svg" alt="" aria-hidden="true">
-        ${d.hero?.image ? `<img class="cs-hero-img${d.hero.wide ? ' wide' : ''}" data-par="${d.hero.wide ? '-0.05' : '-0.12'}" src="${esc(d.hero.image)}" alt="${esc(d.hero.alt || d.name)}">` : ''}
+        ${d.hero?.image ? `<img class="cs-hero-img${d.hero.wide ? ' wide' : ''}${d.hero.hand ? ' hand' : ''}" data-par="${d.hero.wide ? '-0.05' : '-0.12'}" src="${esc(d.hero.image)}" alt="${esc(d.hero.alt || d.name)}">` : ''}
       </div>
     </section>`;
 
@@ -109,7 +109,7 @@
 
   const research = (r) => `
     <section class="cs-sec" id="research">
-      ${head('research', 'Research', r.title)}
+      ${head('research', r.label || 'Research', r.title)}
       <div class="cs-split">
         ${r.text ? `<div class="cs-texts">${[].concat(r.text).map((x, i) => `<p class="cs-text rv${i ? ' cs-text-sum' : ''}" style="--o:${i + 2}">${rt(x)}</p>`).join('')}</div>` : ''}
         ${r.carousel ? carousel(r.carousel) : ''}
@@ -124,21 +124,24 @@
 
   const process = (p) => `
     <section class="cs-sec" id="process">
-      ${head('process', 'Process', p.title)}
+      ${head('process', p.label || 'Process', p.title)}
       <p class="cs-text rv" style="--o:2">${t(p.text)}</p>
       ${p.steps ? (typeof p.steps[0] === 'string'
         ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>`
         : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
+      ${p.stages ? `<ol class="cs-stages">${p.stages.map((s, i) => `<li class="rv" style="--o:${i + 2}"><img src="${esc(s.src)}" alt="${esc(s.alt || '')}" loading="lazy"><h3>${esc(s.title)}</h3><p>${t(s.text)}</p></li>`).join('')}</ol>` : ''}
+      ${p.compareTitle ? `<div class="cs-compare"><div class="cs-compare-text rv"><h3>${t(p.compareTitle)}</h3><p>${t(p.compareText)}</p></div><div>` : ''}
       ${p.screens && p.reveal ? `<div class="uxs-grid${p.screens.length > 3 ? ' four' : ''}${p.web ? ' web' : ''}"${p.web ? ` style="--n:${p.screens.length}"` : ''}>${p.screens.map((x, i) => `<figure class="uxs rv" style="--o:${i + 3}" tabindex="0" aria-label="${esc(x.name)}: wireframe, hover or tap to see the final UI"><div class="uxs-frame"><img class="uxs-ui" src="${esc(x.after.src)}" alt="${esc(x.name)} final UI" loading="lazy" draggable="false"><img class="uxs-ux" src="${esc(x.before.src)}" alt="${esc(x.name)} wireframe" loading="lazy" draggable="false"></div><figcaption><b>${esc(x.name)}</b><span class="uxs-state"><i>UX</i><i>UI</i></span></figcaption></figure>`).join('')}</div>` : ''}
       ${p.screens ? (p.before = p.screens[0].before, p.after = p.screens[0].after, p.mOnly = p.reveal ? ' only-m' : '', `<div class="ba-tabs rv${p.mOnly}" role="tablist" aria-label="Choose a screen">${p.screens.map((x, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-b="${esc(x.before.src)}" data-a="${esc(x.after.src)}">${esc(x.name)}</button>`).join('')}</div>`) : ''}
       ${p.before && p.after ? `
-      <div class="ba rv${p.phone ? ' phone' : ''}${p.web ? ' web' : ''}${p.mOnly || ''}" style="--o:3" id="ba">
+      <div class="ba rv${p.phone ? ' phone' : ''}${p.web ? ' web' : ''}${p.page ? ' page' : ''}${p.mOnly || ''}" style="--o:3" id="ba">
         <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
         <div class="ba-before${p.before.placeholder ? ' is-ph' : ''}"><img src="${esc(p.before.src)}" alt="${esc(p.before.label)}" loading="lazy" draggable="false"></div>
         <span class="ba-tag l">${esc(p.before.label)}</span><span class="ba-tag r">${esc(p.after.label)}</span>
         <div class="ba-handle" role="slider" tabindex="0" aria-label="Compare wireframe and final design" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
       </div>
       <p class="ba-hint rv${p.mOnly || ''}" style="--o:4">Drag to compare</p>` : ''}
+      ${p.compareTitle ? '</div></div>' : ''}
       ${more(p.more, 'more-process')}
     </section>`;
 
@@ -160,7 +163,7 @@
     <section class="cs-sec" id="final">
       ${head('final', 'Final design', f.title)}
       <p class="cs-text rv" style="--o:2">${t(f.text)}</p>
-      ${f.lead ? `<figure class="cs-lead rv" style="--o:2"><img src="${esc(f.lead)}" alt="${esc(f.leadAlt || '')}" loading="lazy"></figure>` : ''}
+      ${f.lead ? `<figure class="cs-lead rv" style="--o:2"><img src="${esc(f.lead)}" alt="${esc(f.leadAlt || '')}" loading="lazy">${f.leadCaption ? `<figcaption>${f.leadLabel ? `<small>${esc(f.leadLabel)}</small>` : ''}${t(f.leadCaption)}</figcaption>` : ''}</figure>` : ''}
       ${f.clips && f.film ? film(f) : f.clips && f.showcase ? showcase(f.clips) : ''}
       ${f.clips && !f.showcase ? `<div class="cs-clips">${f.clips.map((c, i) => `<figure class="cs-clip rv" style="--o:${i + 2}"><div class="cs-clip-frame">${vid(c.src, c.poster, c.label)}</div>${c.label || c.caption ? `<figcaption>${c.label ? `<small>${esc(c.label)}</small>` : ''}${c.caption ? t(c.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
       ${f.mosaic ? `<div class="cs-mosaic rv" style="--cols:${Math.max(2, Math.ceil(f.mosaic.length / 2))}">${[...Array(Math.max(2, Math.ceil(f.mosaic.length / 2))).keys()].map((c) => `<div class="cs-mosaic-col${c % 2 ? ' flip' : ''}">${(f.mosaic.length < 3 ? f.mosaic.slice(c, c + 1) : f.mosaic.slice(c * 2, c * 2 + 2)).map((g, k) => g && g.src
