@@ -95,5 +95,16 @@ CASE({
       { src: 'img/work/hatzrif/hz_flyer.webp', alt: 'A flyer with a cut-out window, held up on the street so the view completes the photo', wide: true, label: 'Street flyer', caption: '“Photograph what’s missing”: people hold up the cut-out window, complete the picture and may win a prize.' },
       { src: 'img/work/hatzrif/hz_posts.webp', alt: 'Two Instagram posts, coffee and salad, with white hand-drawn lines over the photos', wide: true, label: 'Social posts', caption: 'White hand-drawn lines continue the icons over the photos.' }
     ]
+  },
+
+  results: {
+    label: 'Reflection',
+    title: 'What I’m taking into the next project',
+    boxTitle: '',
+    learnings: [
+      { title: 'The hardest part', text: 'The logo. Turning a good idea into a mark that suits the café and is still easy to read.' },
+      { title: 'What changed along the way', text: 'Mostly the logo. It went through many versions before the letters and the cup became one shape.' },
+      { title: 'What I’d do next time', text: 'Collect more material before I start, especially good photos of the café and the place itself.' }
+    ]
   }
 });
