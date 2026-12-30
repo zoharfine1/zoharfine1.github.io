@@ -65,22 +65,19 @@ CASE({
 
   final: {
     title: 'From the cup to the street',
-    lead: 'img/work/hatzrif/hz_posters.webp',
-    leadAlt: 'Three Hatzrif posters on a concrete wall, for coffee, salad and a sandwich',
-    leadLabel: 'Posters',
-    leadCaption: 'Each headline is a Hebrew play on words for tired students. “Salad in the head”, for example, means a complete mess.',
-    mosaic: [
-      { src: 'img/work/hatzrif/hz_window.webp', alt: 'The logo on both windows of a café front', pos: '50% 40%' },
-      { src: 'img/work/hatzrif/hz_shirt.webp', alt: 'The logo embroidered on a green T-shirt', pos: '50% 42%' },
-      { src: 'img/work/hatzrif/hz_team.webp', alt: 'Two baristas in green shirts and dark aprons with the logo', pos: '40% 50%' },
-      { src: 'img/work/hatzrif/hz_bucket.webp', alt: 'A green cutlery bucket with the logo and table number 22' },
-      { src: 'img/work/hatzrif/hz_sign.webp', alt: 'A round green sign with the orange logo', pos: '75% 50%' },
-      { src: 'img/work/hatzrif/hz_rollup.webp', alt: 'A roll-up banner for a sandwich offer outside the café', pos: '50% 40%' }
-    ],
-    gallery: [
-      { src: 'img/work/hatzrif/hz_menu.webp', alt: 'The folded menu open on a wooden table, orange cover and green inside', wide: true, label: 'Menu', caption: 'An orange cover and a green inside, with the icons enlarged into a quiet pattern.' },
-      { src: 'img/work/hatzrif/hz_flyer.webp', alt: 'A flyer with a cut-out window, held up on the street so the view completes the photo', wide: true, label: 'Street flyer', caption: '“Photograph what’s missing”: people hold up the cut-out window, complete the picture and may win a prize.' },
-      { src: 'img/work/hatzrif/hz_posts.webp', alt: 'Two Instagram posts, coffee and salad, with white hand-drawn lines over the photos', wide: true, label: 'Social posts', caption: 'White hand-drawn lines continue the icons over the photos.' }
+    /* one block of pictures, in the order of the presentation. r = width / height of the tile */
+    board: [
+      [{ src: 'img/work/hatzrif/hz_posters.webp', r: 1.38, alt: 'Three Hatzrif posters on a concrete wall, for coffee, salad and a sandwich' }],
+      [{ src: 'img/work/hatzrif/hz_window.webp', r: .94, pos: '50% 60%', alt: 'The logo on both windows of a café front' },
+       { src: 'img/work/hatzrif/hz_sign.webp', r: .94, pos: '50% 60%', alt: 'A round green sign with the orange logo' }],
+      [{ src: 'img/work/hatzrif/hz_menu.webp', r: 1.38, alt: 'The folded menu open on a wooden table, orange cover and green inside' }],
+      [{ src: 'img/work/hatzrif/hz_bucket.webp', r: .665, alt: 'A green cutlery bucket with the logo and table number 22' },
+       { src: 'img/work/hatzrif/hz_rollup.webp', r: 1.13, pos: '52% 50%', alt: 'A roll-up banner for a sandwich offer outside the café' }],
+      [{ src: 'img/work/hatzrif/hz_flyer.webp', r: 2.04, alt: 'A flyer with a cut-out window, held up on the street so the view completes the photo' }],
+      [{ src: 'img/work/hatzrif/hz_barista.webp', r: .94, alt: 'A barista in a green shirt and a dark apron with the logo' },
+       { src: 'img/work/hatzrif/hz_shirt.webp', r: .94, alt: 'The logo embroidered on a green T-shirt' }],
+      [{ src: 'img/work/hatzrif/hz_post_coffee.webp', r: .8, alt: 'Instagram post with a cup of coffee and white hand-drawn lines' },
+       { src: 'img/work/hatzrif/hz_post_salad.webp', r: 1, alt: 'Instagram post with a salad bowl and white hand-drawn lines' }]
     ]
   },
 
