@@ -735,3 +735,5 @@ html.flow-open{overflow:hidden}
   .cs-hero-card:has(.cs-hero-img.wide) .cs-meta{grid-template-columns:repeat(2,auto)}
   .cs-brand.no-logo{grid-template-columns:none}
 }
+/* small note under the opening text: student project, no link to the brand */
+.cs-note{margin:clamp(14px,1.3vw,20px) 0 0;max-width:62ch;font-size:clamp(14px,1.05vw,17px);line-height:1.5;color:color-mix(in oklab,var(--foreground) 74%,transparent);text-wrap:pretty}

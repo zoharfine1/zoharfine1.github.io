@@ -4,6 +4,8 @@ CASE({
   slug: 'arkia',
   name: 'Arkia',
   tags: 'Web Design · Redesign',
+  // small note under the opening text
+  disclaimer: 'Student project. I have no connection to Arkia, and this work was not made for or approved by the airline. The Arkia name and logo belong to their owner.',
   oneLiner: 'Booking a trip shouldn’t need a second opinion. This redesign of the Arkia website brings flights, packages and prices into one clear path, on desktop and mobile.',
 
   brand: { a: '#A1298E', b: '#802173', accent: '#802173', ink: '#FFFFFF', cards: { strong: '#802173', glow: '#D79BCB', font: "'Plus Jakarta Sans',sans-serif" } },
@@ -16,14 +18,14 @@ CASE({
     { label: 'Platform', value: 'Responsive website' },
     { label: 'Tools',    value: 'Figma, Photoshop' },
     { label: 'Year',     value: '2026' },
-    { label: 'Duration', value: '[Duration]' }
+    { label: 'Duration', value: '~1 month' }
   ],
 
   overview: {
     title: 'From endless options to one clear trip',
     challenge: 'Travellers move between chaotic booking sites and scattered deals. The result: decision fatigue, wasted time and missed trips.',
     solution:  'A simple, step-by-step booking path with the best deals up front, clear prices and an AI assistant that is always one tap away.',
-    role:      'End-to-end UX/UI together with Lior Rom: research, wireframing, visual design and interactive prototyping. A concept project, made in our design course.',
+    role:      'End-to-end UX/UI together with Lior Rom: research, wireframing, visual design and interactive prototyping.',
     film: { src: 'img/work/arkia/ark_film.mp4', poster: 'img/work/arkia/ark_film.jpg', label: 'The redesigned Arkia website, from the home page to the trip summary', wide: true },
     clips: [
       { at: 0,    label: 'Where to?',            caption: 'One search box, right at the top.' },
@@ -123,9 +125,9 @@ CASE({
     title: 'What I’m taking into the next project',
     boxTitle: '',
     learnings: [
-      { title: 'The hardest part', text: '[Your answer, one or two sentences]' },
-      { title: 'What changed along the way', text: '[Your answer, one or two sentences]' },
-      { title: 'What I’d do next', text: '[Your answer, one or two sentences]' }
+      { title: 'The hardest part', text: 'Letting go of the original design while we were thinking, and still keeping all of the page’s content.' },
+      { title: 'What changed along the way', text: 'The package cards were crowded and heavy. We replaced extra text with icons, so the eye goes straight to what matters.' },
+      { title: 'What I’d do next', text: 'Replace and improve the photos. On the real site, many of them repeat again and again.' }
     ]
   }
 });
