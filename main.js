@@ -304,7 +304,7 @@ window.__loader = new Promise((done) => {
   document.querySelectorAll('a[href="#work"]').forEach((l) => l.addEventListener('click', (e) => { e.preventDefault(); closeMenu(); goToGrid(); }));
 
   // finished project pages open; the others are not written yet, so say so instead of doing nothing
-  const pages = { 0: 'case-study/project.html?p=smartmove', 1: 'case-study/project.html?p=arkia' };
+  const pages = { 0: 'case-study/project.html?p=smartmove', 1: 'case-study/project.html?p=arkia', 2: 'case-study/project.html?p=hatzrif' };
   const toast = $('soon-toast'); let toastTimer = 0;
   const names = ['Smartmove', 'Arkia', 'Hatzrif', 'Pulp Fiction'];
   const soon = (k) => {
