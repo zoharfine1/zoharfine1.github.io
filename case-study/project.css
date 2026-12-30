@@ -675,13 +675,13 @@ html.flow-open{overflow:hidden}
 }
 /* phones: hero card holds the whole phone, centred, with the details under it (her pick) */
 @media (max-width:759px){
-  .cs-page{--ph:min(88vw,380px)}
+  .cs-page{--ph:min(88vw,380px);--pt:calc(54px + clamp(170px,52vw,230px) * .27)}
   .cs-page .cs-hero-card:has(.cs-hero-img){height:auto}
   .cs-hero-card:has(.cs-hero-img) .cs-hero-info{position:static;display:block;padding:28px 22px 22px}
-  .cs-hero-card:has(.cs-hero-img) .cs-hero-logo{margin:0 auto;width:140px}
+  .cs-hero-card:has(.cs-hero-img) .cs-hero-logo{margin:0;width:clamp(170px,52vw,230px);max-height:64px;object-fit:contain;object-position:0 0}
   .cs-hero-card:has(.cs-hero-img) .cs-hero-star{display:none}
-  .cs-hero-card .cs-hero-img{left:50%;top:86px;height:var(--ph)}
-  .cs-hero-card:has(.cs-hero-img) .cs-meta{position:relative;margin-top:calc(var(--ph) + 52px);padding:16px 0 0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid rgb(255 255 255 / .35);gap:14px 20px}
+  .cs-hero-card .cs-hero-img{left:50%;top:var(--pt);height:var(--ph)}
+  .cs-hero-card:has(.cs-hero-img) .cs-meta{position:relative;margin-top:calc(var(--ph) + 60px);padding:16px 0 0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-top:1px solid rgb(255 255 255 / .35);gap:14px 20px}
   .cs-hero-card .cs-meta dt{opacity:1}
   /* deeper brand blue behind the small white text, so it reads at 4.5:1 */
   .cs-hero-card:has(.cs-hero-img)::after{content:"";position:absolute;z-index:-1;inset:calc(var(--ph) * .55) 0 0;background:linear-gradient(transparent,color-mix(in oklab,var(--bb) 72%,#141a5a) calc(var(--ph) * .45 + 100px))}

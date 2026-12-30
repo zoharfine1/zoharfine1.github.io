@@ -64,7 +64,7 @@
 
   const hero = (d, k) => `
     <section class="cs-hero" id="top">
-      <a class="cs-back rolling-control enter" style="--d:0" href="index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${roll('All projects')}</a>
+      <a class="cs-back rolling-control enter" style="--d:0" href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${roll('All projects')}</a>
       <h1 class="cs-title font-wide text-glow enter" style="--d:2">${esc(d.name)}<img src="img/star.svg" alt="" class="cs-title-star"></h1>
       <p class="cs-lead enter" style="--d:3">${t(d.oneLiner)}</p>
       <div class="cs-hero-card enter" style="--d:4">
@@ -180,7 +180,7 @@
   const next = (k) => {
     if (list.length < 2) return '';
     const more = list.slice(k + 1).concat(list.slice(0, k));
-    return `<section class="cs-others-wrap"><h2 class="cs-h2 cs-others-h rv">More projects</h2><div class="cs-others">${more.map((p, i) => `<a class="cs-others-card rv" style="--o:${i + 1};--brand:${esc(p.hover || p.brand[0])}" href="project.html?p=${esc(p.slug)}">
+    return `<section class="cs-others-wrap"><h2 class="cs-h2 cs-others-h rv">More projects</h2><div class="cs-others">${more.map((p, i) => `<a class="cs-others-card rv" style="--o:${i + 1};--brand:${esc(p.hover || p.brand[0])}" href="${p.ready ? `project.html?p=${esc(p.slug)}` : '#'}"${p.ready ? '' : ` data-coming="${esc(p.name)}"`}>
       <span class="cs-others-img">${p.cover ? `<img src="${esc(p.cover)}" alt="" loading="lazy">` : ''}<span class="cs-others-fill" aria-hidden="true"></span>${p.logo ? `<img class="cs-others-logo ${esc(p.logoClass || '')}" src="${esc(p.logo)}" alt="" aria-hidden="true">` : ''}</span>
       <span class="cs-others-row"><span><span class="cs-others-name font-wide">${esc(p.name)}</span><span class="cs-others-tags">${esc(p.tags)}</span></span><span class="cs-others-arrow">${arrow}</span></span>
     </a>`).join('')}</div></section>`;
@@ -215,7 +215,7 @@
 
   const script = document.createElement('script');
   script.src = `projects/${slug}.js?v=${document.querySelector('script[src^="project.js"]')?.src.split('v=')[1] || ''}`;
-  script.onerror = () => { root.innerHTML = `<section class="cs-hero"><a class="cs-back" href="index.html#work">← All projects</a><h1 class="cs-title font-wide">Not found</h1><p class="cs-lead">This project page does not exist yet.</p></section>`; };
+  script.onerror = () => { root.innerHTML = `<section class="cs-hero"><a class="cs-back" href="../index.html#work">← All projects</a><h1 class="cs-title font-wide">Not found</h1><p class="cs-lead">This project page does not exist yet.</p></section>`; };
   document.body.appendChild(script);
 
   /* ---------- phones: sections fold under their titles ----------
@@ -264,6 +264,7 @@
     menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
     root.querySelector('.cs-index-k a')?.addEventListener('click', (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
     document.querySelectorAll('a[href="#contact"]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); close(); $('contact').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }); }));
+    document.querySelectorAll('[data-coming]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast(a.dataset.coming + ': full case study coming soon ✦'); }));
     document.querySelectorAll('[data-soon]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); toast('Prototype link coming soon ✦'); }));
     // CV links: the modal lives on the home page, here they just open the PDF
 
