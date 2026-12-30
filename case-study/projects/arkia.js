@@ -123,8 +123,7 @@ CASE({
     mosaic: [
       { src: 'img/work/arkia/ark_young.webp', alt: 'The Arkia website open on a laptop and a phone at the same time', pos: '100% 50%' },
       { src: 'img/work/arkia/ark_imac.webp', alt: 'The Arkia home page on a desktop computer in an office', pos: '20% 60%' },
-      { src: 'img/work/arkia/ark_evening.webp', alt: 'The Tokyo page on a laptop, next to an Arkia mug', pos: '80% 40%' },
-      { src: 'img/work/arkia/ark_couple.webp', alt: 'Two people planning a trip to Tokyo on the Arkia website', pos: '45% 50%' }
+      { src: 'img/work/arkia/ark_couple.webp', alt: 'Two people planning a trip to Tokyo on the Arkia website', pos: '32% 50%' }
     ],
     gallery: [
       { src: 'img/work/arkia/ark_mobile.webp', alt: 'Three Arkia mobile screens: the home page, the Tokyo page with the price calendar, and the hotel details with the total price', wide: true, label: 'Mobile', caption: 'The same path on a phone: search, pick the dates, check the full price.' }

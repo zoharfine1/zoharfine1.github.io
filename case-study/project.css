@@ -737,3 +737,9 @@ html.flow-open{overflow:hidden}
 }
 /* small note under the opening text: student project, no link to the brand */
 .cs-note{margin:clamp(14px,1.3vw,20px) 0 0;max-width:62ch;font-size:clamp(14px,1.05vw,17px);line-height:1.5;color:color-mix(in oklab,var(--foreground) 74%,transparent);text-wrap:pretty}
+/* gallery of three: two stacked pictures beside one full-height picture */
+@media (min-width:760px){
+  .cs-mosaic:has(.cs-mosaic-col > figure:only-child){aspect-ratio:1.5}
+  .cs-mosaic:has(.cs-mosaic-col > figure:only-child) .cs-mosaic-col{grid-template-rows:1.4fr 1fr}
+  .cs-page .cs-mosaic:has(figure:only-child) .cs-mosaic-col:has(> figure:only-child){grid-template-rows:1fr}
+}
