@@ -16,8 +16,8 @@
   const rt = (v) => esc(v).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   const icard = (c, i) => `<li class="ic${c.glow ? ' glow-' + esc(c.glow) : ''} ic-${c.stat && !c.top ? 'statfirst' : c.mid ? 'mid' : c.stat || c.ring ? 'spread' : 'top'}" aria-roledescription="slide"><div class="ic-in"><small>Insight ${i + 1}</small>
       ${c.top ? `<h3>${rt(c.top)}</h3>` : ''}
-      ${c.stat ? `<b class="ic-stat">${esc(c.stat)}<i>%</i></b>${c.statLabel ? `<span class="ic-statlabel">${esc(c.statLabel)}</span>` : ''}` : ''}
-      ${c.ring ? `<span class="ic-ring" style="--p:${+c.ring}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="icg${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4BC1ED"/><stop offset="1" stop-color="#5B6FD4"/></linearGradient></defs><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc" stroke="url(#icg${i})" pathLength="100"/></svg><em>${+c.ring}%</em></span>` : ''}
+      ${c.stat ? `<b class="ic-stat">${esc(c.stat)}<i>${esc(c.unit || '%')}</i></b>${c.statLabel ? `<span class="ic-statlabel">${esc(c.statLabel)}</span>` : ''}` : ''}
+      ${c.ring ? `<span class="ic-ring" style="--p:${+c.ring}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="icg${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--ba)"/><stop offset="1" style="stop-color:var(--bb)"/></linearGradient></defs><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc" stroke="url(#icg${i})" pathLength="100"/></svg><em>${+c.ring}%</em></span>` : ''}
       ${c.mid ? `<h3 class="ic-mid">${rt(c.mid)}</h3>` : ''}
       ${c.text ? `<p>${rt(c.text)}</p>` : ''}
       </div>${c.glow ? '<span class="ic-glow" aria-hidden="true"></span>' : ''}</li>`;
@@ -38,7 +38,7 @@
   };
   // showcase: one clip at a time in a phone (left), its text in a clickable list (right)
   const figmaEmbed = (u) => 'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(u);
-  const film = (f) => `<div class="cs-show cs-film rv" data-rate="${f.film.rate || 1}">
+  const film = (f) => `<div class="cs-show cs-film${f.film.wide ? ' wide' : ''} rv" data-rate="${f.film.rate || 1}">
       <div class="cs-show-stage"><div class="cs-clip-frame"><div class="cs-show-item on">${vid(f.film.src, f.film.poster, f.film.label || 'App walkthrough')}</div></div></div>
       <ol class="cs-show-list" role="tablist" aria-label="Chapters">${f.clips.map((c, i) => `<li><button type="button" role="tab" data-at="${c.at || 0}" aria-selected="${i ? 'false' : 'true'}"><small>${esc(c.label || '')}</small>${c.caption ? `<span>${esc(c.caption)}</span>` : ''}<i class="cs-show-bar" aria-hidden="true"></i></button></li>`).join('')}</ol>
     </div>`;
@@ -67,13 +67,14 @@
       <a class="cs-back rolling-control enter" style="--d:0" href="../index.html#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>${roll('All projects')}</a>
       <h1 class="cs-title font-wide text-glow enter" style="--d:2">${esc(d.name)}<img src="img/star.svg" alt="" class="cs-title-star"></h1>
       <p class="cs-lead enter" style="--d:3">${t(d.oneLiner)}</p>
+      ${d.disclaimer ? `<p class="cs-note enter" style="--d:3">${rt(d.disclaimer)}</p>` : ''}
       <div class="cs-hero-card enter" style="--d:4">
         <div class="cs-hero-info">
           ${d.hero?.logo ? `<img class="cs-hero-logo" src="${esc(d.hero.logo)}" alt="${esc(d.name)} logo">` : ''}
           ${d.meta ? `<dl class="cs-meta">${d.meta.map((m, i) => `<div class="enter" style="--d:${6 + i}"><dt>${esc(m.label)}</dt><dd>${t(m.value)}</dd></div>`).join('')}</dl>` : ''}
         </div>
         <img class="cs-hero-star" src="img/star.svg" alt="" aria-hidden="true">
-        ${d.hero?.image ? `<img class="cs-hero-img" data-par="-0.12" src="${esc(d.hero.image)}" alt="${esc(d.hero.alt || d.name)}">` : ''}
+        ${d.hero?.image ? `<img class="cs-hero-img${d.hero.wide ? ' wide' : ''}" data-par="${d.hero.wide ? '-0.05' : '-0.12'}" src="${esc(d.hero.image)}" alt="${esc(d.hero.alt || d.name)}">` : ''}
       </div>
     </section>`;
 
@@ -128,10 +129,10 @@
       ${p.steps ? (typeof p.steps[0] === 'string'
         ? `<ol class="cs-steps">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><span>${String(i + 1).padStart(2, '0')}</span>${esc(s)}</li>`).join('')}</ol>`
         : `<ol class="cs-phases">${p.steps.map((s, i) => `<li class="rv" style="--o:${i + 2}"><h3>${esc(s.title)}</h3><ul>${(s.items || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></li>`).join('')}</ol>`) : ''}
-      ${p.screens && p.reveal ? `<div class="uxs-grid${p.screens.length > 3 ? ' four' : ''}">${p.screens.map((x, i) => `<figure class="uxs rv" style="--o:${i + 3}" tabindex="0" aria-label="${esc(x.name)}: wireframe, hover or tap to see the final UI"><div class="uxs-frame"><img class="uxs-ui" src="${esc(x.after.src)}" alt="${esc(x.name)} final UI" loading="lazy" draggable="false"><img class="uxs-ux" src="${esc(x.before.src)}" alt="${esc(x.name)} wireframe" loading="lazy" draggable="false"></div><figcaption><b>${esc(x.name)}</b><span class="uxs-state"><i>UX</i><i>UI</i></span></figcaption></figure>`).join('')}</div>` : ''}
+      ${p.screens && p.reveal ? `<div class="uxs-grid${p.screens.length > 3 ? ' four' : ''}${p.web ? ' web' : ''}"${p.web ? ` style="--n:${p.screens.length}"` : ''}>${p.screens.map((x, i) => `<figure class="uxs rv" style="--o:${i + 3}" tabindex="0" aria-label="${esc(x.name)}: wireframe, hover or tap to see the final UI"><div class="uxs-frame"><img class="uxs-ui" src="${esc(x.after.src)}" alt="${esc(x.name)} final UI" loading="lazy" draggable="false"><img class="uxs-ux" src="${esc(x.before.src)}" alt="${esc(x.name)} wireframe" loading="lazy" draggable="false"></div><figcaption><b>${esc(x.name)}</b><span class="uxs-state"><i>UX</i><i>UI</i></span></figcaption></figure>`).join('')}</div>` : ''}
       ${p.screens ? (p.before = p.screens[0].before, p.after = p.screens[0].after, p.mOnly = p.reveal ? ' only-m' : '', `<div class="ba-tabs rv${p.mOnly}" role="tablist" aria-label="Choose a screen">${p.screens.map((x, i) => `<button type="button" role="tab" aria-selected="${!i}" class="${i ? '' : 'on'}" data-b="${esc(x.before.src)}" data-a="${esc(x.after.src)}">${esc(x.name)}</button>`).join('')}</div>`) : ''}
       ${p.before && p.after ? `
-      <div class="ba rv${p.phone ? ' phone' : ''}${p.mOnly || ''}" style="--o:3" id="ba">
+      <div class="ba rv${p.phone ? ' phone' : ''}${p.web ? ' web' : ''}${p.mOnly || ''}" style="--o:3" id="ba">
         <img class="ba-after" src="${esc(p.after.src)}" alt="${esc(p.after.label)}" loading="lazy" draggable="false">
         <div class="ba-before${p.before.placeholder ? ' is-ph' : ''}"><img src="${esc(p.before.src)}" alt="${esc(p.before.label)}" loading="lazy" draggable="false"></div>
         <span class="ba-tag l">${esc(p.before.label)}</span><span class="ba-tag r">${esc(p.after.label)}</span>
@@ -143,14 +144,14 @@
 
   const branding = (b) => `
     <section class="cs-sec" id="branding">
-      ${head('branding', 'Branding', b.title)}
+      ${head('branding', b.label || 'Branding', b.title)}
       <p class="cs-text rv" style="--o:2">${t(b.text)}</p>
       ${b.image ? `<figure class="cs-brand-story rv" style="--o:3"><img src="${esc(b.image)}" alt="${esc(b.imageAlt || '')}" loading="lazy"></figure>` : ''}
       ${b.videos ? `<div class="cs-brand-videos">${b.videos.map((x, i) => `<figure class="cs-brand-video rv" style="--o:${i + 3};background:${esc(x.bg || 'transparent')}">${vid(x.src, x.poster, x.alt)}</figure>`).join('')}</div>` : ''}
-      <div class="cs-brand">
+      <div class="cs-brand${b.logo ? '' : ' no-logo'}">
         ${b.logo ? `<div class="cs-logo-card rv${b.logoOn === 'light' ? ' light' : ''}${b.logoFull ? ' full' : ''}" style="--o:2"><img src="${esc(b.logo)}" alt="${esc(window.__case.name)} logo" loading="lazy"><span>Logo</span></div>` : ''}
         ${b.colors ? `<div class="cs-swatches rv" style="--o:3">${b.colors.map((c, i) => `<div class="sw${c.gradient ? ' grad' : ''}" style="--c:${c.gradient ? `linear-gradient(135deg,${c.gradient.map(esc).join(',')})` : esc(c.hex)};--i:${i}"><i></i><b>${esc(c.gradient ? c.gradient.join(' → ') : c.hex)}</b><small>${t(c.name)}</small></div>`).join('')}</div>` : ''}
-        ${b.fonts ? `<div class="cs-type rv" style="--o:4">${b.fonts.map((f) => `<div><span class="aa"${f.family ? ` style="font-family:'${esc(f.family)}',sans-serif;font-stretch:100%;font-weight:${+f.weight || 500}"` : ''}>Aa</span><b>${t(f.name)}</b><small>${esc(f.role)}</small></div>`).join('')}</div>` : ''}
+        ${b.fonts ? `<div class="cs-type rv" style="--o:4">${b.fonts.map((f) => `<div><span class="aa"${f.family ? ` style="font-family:${f.stack ? esc(f.stack) + ',' : ''}'${esc(f.family)}',sans-serif;font-stretch:100%;font-weight:${+f.weight || 500}"` : ''}>Aa</span><b>${t(f.name)}</b><small>${esc(f.role)}</small></div>`).join('')}</div>` : ''}
       </div>
       ${b.applied ? `<div class="cs-applied">${b.applied.map((x, i) => `<figure class="rv${x.wide ? ' wide' : ''}" style="--o:${i + 2}"><img src="${esc(x.src)}" alt="${esc(x.alt || '')}" loading="lazy">${x.caption ? `<figcaption>${t(x.caption)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
     </section>`;
@@ -162,7 +163,7 @@
       ${f.lead ? `<figure class="cs-lead rv" style="--o:2"><img src="${esc(f.lead)}" alt="${esc(f.leadAlt || '')}" loading="lazy"></figure>` : ''}
       ${f.clips && f.film ? film(f) : f.clips && f.showcase ? showcase(f.clips) : ''}
       ${f.clips && !f.showcase ? `<div class="cs-clips">${f.clips.map((c, i) => `<figure class="cs-clip rv" style="--o:${i + 2}"><div class="cs-clip-frame">${vid(c.src, c.poster, c.label)}</div>${c.label || c.caption ? `<figcaption>${c.label ? `<small>${esc(c.label)}</small>` : ''}${c.caption ? t(c.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
-      ${f.mosaic ? `<div class="cs-mosaic rv" style="--cols:${Math.ceil(f.mosaic.length / 2)}">${[...Array(Math.ceil(f.mosaic.length / 2)).keys()].map((c) => `<div class="cs-mosaic-col${c % 2 ? ' flip' : ''}">${f.mosaic.slice(c * 2, c * 2 + 2).map((g, k) => g && g.src
+      ${f.mosaic ? `<div class="cs-mosaic rv" style="--cols:${Math.max(2, Math.ceil(f.mosaic.length / 2))}">${[...Array(Math.max(2, Math.ceil(f.mosaic.length / 2))).keys()].map((c) => `<div class="cs-mosaic-col${c % 2 ? ' flip' : ''}">${(f.mosaic.length < 3 ? f.mosaic.slice(c, c + 1) : f.mosaic.slice(c * 2, c * 2 + 2)).map((g, k) => g && g.src
         ? `<figure class="${(c % 2 === 0) === (k === 0) ? 'tall' : 'short'}"${g.bg ? ` style="background:${esc(g.bg)}"` : ''}><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy" style="object-position:${esc(g.pos || '50% 50%')}${g.fit ? `;object-fit:${esc(g.fit)}` : ''}"></figure>`
         : `<figure class="ph ${(c % 2 === 0) === (k === 0) ? 'tall' : 'short'}"><span>Image coming soon</span></figure>`).join('')}</div>`).join('')}</div>` : ''}
       <div class="cs-gallery">${(f.gallery || []).map((g, i) => `<figure class="rv${g.wide ? ' wide' : ''}${g.caption ? ' has-cap' : ''}" style="--o:${(i % 2) + 2}"><div class="ph-img"><img src="${esc(g.src)}" alt="${esc(g.alt || '')}" loading="lazy"></div>${g.caption || g.label ? `<figcaption>${g.label ? `<small>${esc(g.label)}</small>` : ''}${g.caption ? t(g.caption) : ''}</figcaption>` : ''}</figure>`).join('')}</div>
@@ -193,6 +194,7 @@
     const b = d.brand || {};
     const s = document.documentElement.style;
     s.setProperty('--ba', b.a || '#2E33CF'); s.setProperty('--bb', b.b || b.a || '#2E33CF');
+    if (b.cards) { s.setProperty('--ic-strong', b.cards.strong); s.setProperty('--ic-glow', b.cards.glow); s.setProperty('--ic-font', b.cards.font); } // insight cards in this project's colours
     s.setProperty('--bacc', b.accent || b.b || '#2E33CF'); s.setProperty('--bink', b.ink || '#fff');
     document.title = `${d.name} · Case study · Zohar Fine`;
     const fams = (d.branding?.fonts || []).map((f) => f.family).filter(Boolean);
@@ -220,14 +222,14 @@
 
   /* ---------- phones: sections fold under their titles ----------
      Overview never folds. KEEP: that part of a section stays visible, and a pill under it opens the rest. */
-  const KEEP = { branding: { sel: '.cs-brand-videos', label: 'More about the brand', less: 'Close branding' } };
+  const KEEP = { branding: { sel: '.cs-brand-videos', label: 'More about the brand' } };
   function foldSections() {
     if (!matchMedia('(max-width:759px)').matches) return;
     root.querySelectorAll('.cs-body .cs-sec:not(#overview)').forEach((s) => {
       const head = s.querySelector('.cs-head'), h2 = s.querySelector('.cs-h2');
       const top = document.createElement('div'), body = document.createElement('div'), inner = document.createElement('div');
       top.className = 'fold-top'; body.className = 'fold-body'; body.id = 'fold-' + s.id;
-      const k = KEEP[s.id], kept = k && s.querySelector(k.sel);
+      const k = !window.__case[s.id]?.foldAll && KEEP[s.id], kept = k && s.querySelector(k.sel);
       const rest = [...s.children].filter((x) => x !== head && x !== h2 && x !== kept);
       top.append(head, h2);
       const btn = document.createElement('button');
@@ -235,7 +237,7 @@
       if (kept) { btn.className = 'cs-more-btn fold-pill'; btn.innerHTML = `<span>${k.label}</span><i aria-hidden="true"></i>`; }
       else { btn.className = 'fold-btn'; btn.setAttribute('aria-label', head.textContent.trim()); top.append(btn); }
       const close = document.createElement('button');
-      close.type = 'button'; close.className = 'fold-close'; close.textContent = k ? k.less : 'Close ' + head.textContent.trim().toLowerCase();
+      close.type = 'button'; close.className = 'fold-close'; close.textContent = 'Close ' + head.textContent.trim().toLowerCase();
       inner.append(...rest, close); body.append(inner);
       s.classList.add('fold'); s.append(top);
       if (kept) { s.classList.add('has-kept'); s.append(kept, btn); }
@@ -340,11 +342,12 @@
       vp.addEventListener('pointercancel', () => { sx = null; });
       track.addEventListener('transitionend', () => { if (i >= n) { go(i - n, false); track.offsetWidth; track.style.transition = ''; } });
       const next = () => { if (i >= n) { go(i - n, false); track.offsetWidth; } go(i + 1); };
-      const run = () => { clearInterval(timer); timer = null; if (onScreen && !hover && !reduced && !document.hidden) timer = setInterval(next, 3200); };
+      const still = () => { const all = n <= Math.floor((vp.clientWidth + 20) / step()); vp.closest('.cs-ins').classList.toggle('all-in', all); if (all && i) go(0, false); return all; }; // every card already visible: nothing to slide
+      const run = () => { clearInterval(timer); timer = null; if (still()) return; if (onScreen && !hover && !reduced && !document.hidden) timer = setInterval(next, 3200); };
       document.addEventListener('visibilitychange', run);
       vp.addEventListener('mouseenter', () => { hover = true; run(); });
       vp.addEventListener('mouseleave', () => { hover = false; run(); });
-      addEventListener('resize', () => go(i, false));
+      addEventListener('resize', () => { go(i, false); run(); });
       if ('IntersectionObserver' in window) new IntersectionObserver((es) => es.forEach((e) => { onScreen = e.isIntersecting; vp.classList.toggle('live', onScreen); run(); }), { threshold: .3 }).observe(vp);
     });
     // popup diagram viewer: drag to move, pinch / wheel / buttons to zoom

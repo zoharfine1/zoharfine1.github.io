@@ -331,13 +331,13 @@
 .cs-ins-text{margin:12px 0 0;font-size:clamp(15px,1.05vw,17px);line-height:1.5;opacity:.75;max-width:56ch}
 .ic-viewport{--gap:16px;--per:3;margin-top:clamp(24px,4vh,36px);overflow:hidden;padding:6px 0 48px;margin-bottom:-20px}
 .ic-track{list-style:none;margin:0;padding:0;display:flex;column-gap:var(--gap);transition:transform .9s cubic-bezier(.65,0,.35,1);will-change:transform}
-.ic{position:relative;flex:0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));aspect-ratio:300/290;container-type:inline-size;border-radius:var(--r-l);background:#FDFAF6;color:#1E1E22;font-family:'Rubik',sans-serif;text-align:center;overflow:hidden;box-shadow:0 12px 26px -18px rgb(30 30 60 / .3),0 0 0 1px rgb(0 0 0 / .04)}
+.ic{position:relative;flex:0 0 calc((100% - (var(--per) - 1) * var(--gap)) / var(--per));aspect-ratio:300/290;container-type:inline-size;border-radius:var(--r-l);background:#FDFAF6;color:#1E1E22;font-family:var(--ic-font,'Rubik',sans-serif);text-align:center;overflow:hidden;box-shadow:0 12px 26px -18px rgb(30 30 60 / .3),0 0 0 1px rgb(0 0 0 / .04)}
 .ic-in{position:relative;z-index:1;height:100%;box-sizing:border-box;padding:14cqw 8cqw 10cqw;display:flex;flex-direction:column;align-items:center}
 .ic small{position:absolute;top:3.6cqw;left:0;right:0;font-size:2.7cqw;letter-spacing:.04em;text-transform:uppercase;color:#a9a9ad}
 .ic h3{margin:0;max-width:80cqw;font-size:5.4cqw;font-weight:400;line-height:1.24}
-.ic strong{font-weight:700;color:#37437F}
+.ic strong{font-weight:700;color:var(--ic-strong,#37437F)}
 .ic p{margin:0;max-width:70cqw;font-size:4.1cqw;line-height:1.3}
-.ic-stat{display:block;font-weight:400;font-size:25cqw;line-height:1;color:#5B6FD4;letter-spacing:-.01em}
+.ic-stat{display:block;font-weight:400;font-size:25cqw;line-height:1;color:var(--bb);letter-spacing:-.01em}
 .ic-stat i{font-style:normal;font-size:.36em;margin-left:.04em}
 .ic-statlabel{font-size:5.2cqw;margin-top:1cqw}
 /* layouts per card type */
@@ -351,10 +351,10 @@
 .ic-ring .trk{stroke:#E4E2DE}
 .ic-ring .arc{stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.8s cubic-bezier(.22,1,.36,1) .3s}
 .ic-viewport.live .ic-ring .arc{stroke-dashoffset:calc(100 - var(--p))}
-.ic-ring em{font-style:normal;font-size:6.6cqw;color:#5B6FD4}
+.ic-ring em{font-style:normal;font-size:6.6cqw;color:var(--bb)}
 .ic-spread p{font-size:4.1cqw}
 .ic-ring~p{max-width:76cqw;font-size:3.3cqw;line-height:1.25}
-.ic-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(9cqw);background:radial-gradient(closest-side,#7F8EE6,rgb(127 142 230 / 0))}
+.ic-glow{position:absolute;pointer-events:none;border-radius:50%;filter:blur(9cqw);background:radial-gradient(closest-side,var(--ic-glow,#7F8EE6),transparent)}
 .glow-corner .ic-glow{left:-22%;bottom:-26%;width:80%;height:75%;opacity:.9;animation:icDrift 6s ease-in-out infinite alternate}
 .glow-bottom .ic-glow{left:5%;right:5%;bottom:-28%;height:72%;opacity:.75;animation:icBreath 5s ease-in-out infinite alternate}
 @keyframes icBreath{from{transform:scale(.92) translateY(5%)}to{transform:scale(1.06) translateY(-4%)}}
@@ -691,3 +691,57 @@ html.flow-open{overflow:hidden}
 
 /* the film drawn on a canvas, when the phone blocks video */
 .cs-show-item .cs-film-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* ---------- website projects (desktop screens instead of a phone) ---------- */
+/* hero: laptop + phone picture */
+.cs-hero-img.wide{left:69%;top:50%;height:auto;width:min(56%,calc(clamp(340px,58vh,620px) * 1.18));transform:translate(-50%,-50%)}
+/* film: a wide screen in a laptop bezel, chapters beside it, inside the blue panel */
+.cs-film.wide .cs-clip-frame{aspect-ratio:1280/800;box-sizing:content-box;border:clamp(5px,.6vw,10px) solid #1d1d1f;border-radius:clamp(10px,1vw,16px);background:#1d1d1f;filter:none;box-shadow:0 0 0 1.5px #55565a,0 24px 50px -22px rgb(0 0 0 / .55)}
+.cs-film.wide .cs-clip-frame :is(video,.cs-film-canvas){clip-path:none;border-radius:4px}
+/* wireframe / final pairs: tall web pages, no phone bezel */
+.uxs-grid.web .uxs-frame{margin:0;aspect-ratio:1100/1318;border-radius:var(--r-m);box-shadow:0 0 0 1px rgb(0 0 0 / .1),0 22px 44px -26px rgb(0 0 0 / .4)}
+.uxs-grid.web .uxs-frame::after{display:none}
+.uxs-grid.web .uxs:hover .uxs-frame,.uxs-grid.web .uxs:focus-visible .uxs-frame{box-shadow:0 0 0 1px rgb(0 0 0 / .1),0 30px 54px -24px color-mix(in oklab,var(--bb) 60%,transparent)}
+.ba.web{aspect-ratio:1100/1318;border-radius:var(--r-m);box-shadow:0 0 0 1px rgb(0 0 0 / .1)}
+.cs-brand.no-logo{grid-template-columns:1.25fr 1fr;grid-template-rows:auto}
+@media (min-width:760px){
+  .cs-film.wide{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(18px,2.2vw,44px);padding:clamp(18px,2.2vw,44px);margin-block:0}
+  .cs-page .cs-film.wide{margin-top:var(--s-block);margin-bottom:0}
+  .cs-film.wide .cs-show-stage{width:auto;min-width:0;margin-block:0}
+  .cs-film.wide .cs-show-list{padding-block:0;gap:2px}
+  .cs-film.wide .cs-show-list button{padding:clamp(8px,.8vw,13px) clamp(14px,1.2vw,20px)}
+  .cs-film.wide .cs-show-list button[aria-selected="true"]{padding-block:14px 20px}
+  .cs-page .uxs-grid.web{grid-template-columns:repeat(var(--n),minmax(0,max(220px,calc((100svh - 150px) * 1100 / 1318))))}
+}
+@media (max-width:759px){
+  .cs-page{--phw:min(67vw,310px)}
+  .cs-page .cs-hero-card:has(.cs-hero-img.wide){--ph:var(--phw)}
+  .cs-hero-card .cs-hero-img.wide{left:50%;top:var(--pt);width:94%;height:auto;transform:translateX(-50%)}
+  .cs-hero-card:has(.cs-hero-img.wide) .cs-meta{margin-top:calc(var(--ph) + 34px)}
+  .cs-film.wide{grid-template-columns:none;gap:14px}
+  .cs-film.wide .cs-show-stage{width:calc(100% - 12px);margin:1px auto 0}
+  .cs-film.wide .cs-show-list button:not([aria-selected="true"]) span{display:none}
+  .cs-film.wide .cs-show-list span{font-size:14px}
+  .cs-page .ba-tabs + .ba.web{margin-top:12px;width:min(100%,calc((100svh - 168px) * 1100 / 1318));margin-inline:auto}
+  .cs-brand.no-logo{grid-template-columns:none}
+}
+/* three insight cards or fewer: all of them are visible, so no arrows and dots */
+.cs-ins.all-in :is(.ic-arrow,.ic-dots){display:none}
+.cs-ins.all-in .ic-viewport{padding-bottom:28px;margin-bottom:-28px}
+.cs-hero-card:has(.cs-hero-img.wide) .cs-hero-logo{width:clamp(150px,min(20vw,34vh),300px)}
+.cs-page .cs-text + .cs-brand-videos{margin-top:var(--s-block)}
+@media (min-width:760px) and (max-width:1023px){
+  .cs-hero-img.wide{left:73%;width:50%}
+  .cs-hero-card:has(.cs-hero-img.wide) .cs-meta{grid-template-columns:repeat(2,auto)}
+  .cs-brand.no-logo{grid-template-columns:none}
+}
+/* small note under the opening text: student project, no link to the brand */
+.cs-note{margin:clamp(14px,1.3vw,20px) 0 0;max-width:62ch;font-size:clamp(14px,1.05vw,17px);line-height:1.5;color:color-mix(in oklab,var(--foreground) 74%,transparent);text-wrap:pretty}
+/* gallery of three: two stacked pictures beside one full-height picture */
+@media (min-width:760px){
+  .cs-mosaic:has(.cs-mosaic-col > figure:only-child){aspect-ratio:1.5}
+  .cs-mosaic:has(.cs-mosaic-col > figure:only-child) .cs-mosaic-col{grid-template-rows:1.4fr 1fr}
+  .cs-page .cs-mosaic:has(figure:only-child) .cs-mosaic-col:has(> figure:only-child){grid-template-rows:1fr}
+  /* only two pictures: side by side, same height */
+  #final .cs-mosaic:not(:has(figure + figure)){aspect-ratio:2.8}
+}
