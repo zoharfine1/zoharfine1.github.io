@@ -32,7 +32,7 @@ CASE({
       { at: 8.1,  label: 'Pick the dates',       caption: 'Prices sit inside the calendar, and the cheapest days are green.' },
       { at: 12.5, label: 'Choose a package',     caption: 'Flight, hotel and transfers on one card, with one price.' },
       { at: 16.2, label: 'Get to know the city', caption: 'Food, transport and local tips, without leaving the site.' },
-      { at: 22.3, label: 'Check the trip',       caption: 'Everything in one summary before paying.' }
+      { at: 22.3, label: 'Check the trip',       caption: 'The trip summary stays in view all the way down.' }
     ]
   },
 
