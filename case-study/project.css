@@ -578,3 +578,33 @@ html.flow-open{overflow:hidden}
   .cs-film .cs-show-list button{padding:8px 14px 12px}
   .cs-film .cs-show-list button:not([aria-selected="true"]) span{display:none}
 }
+
+/* desktop + tablet: the film sits on a site-blue panel that runs almost to the right screen edge.
+   The phone is taller than the panel. Only the playing chapter is explained, the others are titles. */
+@media (min-width:760px){
+  .cs-film{--edge:clamp(18px,1.8vw,36px);--out:clamp(28px,3.4vw,56px);
+    margin:calc(clamp(40px,6vh,64px) + var(--out)) calc(-1 * ((100vw - var(--w)) / 2 - var(--edge))) calc(clamp(32px,6vh,64px) + var(--out)) 0;
+    padding:0 clamp(20px,3.4vw,72px);gap:clamp(20px,4vw,88px);border-radius:var(--r-l);background:var(--primary)}
+  .cs-film .cs-show-stage{margin-block:calc(-1 * var(--out))}
+  .cs-film .cs-show-list{max-width:760px;padding-block:24px}
+  .cs-film .cs-show-list button{opacity:1;padding-block:14px;color:#fff}
+  .cs-film .cs-show-list button:hover:not([aria-selected="true"]){background:rgb(255 255 255 / .1)}
+  .cs-film .cs-show-list button:focus-visible{outline-color:#fff}
+  .cs-film .cs-show-list button:not([aria-selected="true"]) span{display:none}
+  .cs-film .cs-show-list button[aria-selected="true"]{padding-block:18px 24px;background:#fff;color:var(--foreground)}
+  .cs-film .cs-show-list small{margin:0;font-size:clamp(17px,1.45vw,24px);line-height:1.35;letter-spacing:0;text-transform:none;color:inherit}
+  .cs-film .cs-show-list button[aria-selected="true"] small{margin-bottom:6px;color:var(--primary)}
+  .cs-film .cs-show-list span{font-size:clamp(15px,1.15vw,20px);line-height:1.5}
+}
+@media (min-width:760px) and (max-width:1023px){
+  .cs-film .cs-show-stage{width:min(230px,calc((100svh - 140px) * 422 / 872))}
+  .cs-film .cs-show-list button{padding-inline:14px}
+}
+@media (min-width:760px) and (max-width:1023px) and (max-height:500px) and (orientation:landscape){
+  .cs-film .cs-show-stage{width:calc((100svh - 90px) * 422 / 872)}
+  .cs-film .cs-show-list button,.cs-film .cs-show-list button[aria-selected="true"]{padding-block:6px 10px}
+  .cs-film .cs-show-list{gap:0;padding-block:12px}
+  .cs-film .cs-show-list small{font-size:15px}
+  .cs-film .cs-show-list button[aria-selected="true"] small{margin-bottom:2px}
+  .cs-film .cs-show-list span{font-size:14px;line-height:1.4}
+}
