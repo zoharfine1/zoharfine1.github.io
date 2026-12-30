@@ -428,8 +428,8 @@
     const start = (v) => {
       v.muted = true; v.defaultMuted = true; v.setAttribute('playsinline', '');
       const p = v.play();
-      if (p) p.then(() => { blocked.delete(v); v.parentElement.classList.remove('needs-tap'); })
-        .catch((e) => { if (e.name === 'NotAllowedError') { blocked.add(v); v.parentElement.classList.add('needs-tap'); } });
+      if (p) p.then(() => { blocked.delete(v); v.parentElement.querySelector('.cs-play')?.remove(); })
+        .catch((e) => { if (e.name === 'NotAllowedError') { blocked.add(v); if (!v.parentElement.querySelector('.cs-play')) v.insertAdjacentHTML('afterend', '<button type="button" class="cs-play" aria-label="Play the video"></button>'); } });
     };
     ['touchend', 'click'].forEach((ev) => document.addEventListener(ev, () => blocked.forEach((v) => {
       const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) start(v);
