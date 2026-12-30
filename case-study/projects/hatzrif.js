@@ -47,7 +47,7 @@ CASE({
     imageAlt: 'A hand holding a steaming Hatzrif cup in a busy café',
     videos: [
       { src: 'img/work/hatzrif/hz_words.mp4', poster: 'img/work/hatzrif/hz_words.jpg', wide: true, alt: 'The Hatzrif logo next to changing brand words: welcoming, vibe, plant-based, community, cozy', bg: '#4B6742' },
-      { src: 'img/work/hatzrif/hz_colors.mp4', poster: 'img/work/hatzrif/hz_colors.jpg', wide: true, ratio: '1840/880', alt: 'The three brand colours with the photos that inspired them: desert sunset, forest green and soy milk', bg: '#F9F4E8' }
+      { src: 'img/work/hatzrif/hz_palette.mp4', poster: 'img/work/hatzrif/hz_palette.jpg', wide: true, ratio: '1840/880', alt: 'The three brand colours with the photos that inspired them: desert sunset, forest green and soy milk', bg: '#F9F4E8' }
     ],
     colors: [
       { hex: '#F7AA41', name: 'Desert Sunset' },
