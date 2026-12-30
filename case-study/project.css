@@ -579,12 +579,12 @@ html.flow-open{overflow:hidden}
   .cs-film .cs-show-list button:not([aria-selected="true"]) span{display:none}
 }
 
-/* desktop + tablet: the film sits on a site-blue panel that runs almost to the right screen edge.
+/* desktop + tablet: the film sits on a site-blue panel, inside the same margins as the rest.
    The phone is taller than the panel. Only the playing chapter is explained, the others are titles. */
 @media (min-width:760px){
-  .cs-film{--edge:clamp(18px,1.8vw,36px);--out:clamp(28px,3.4vw,56px);
-    margin:calc(clamp(40px,6vh,64px) + var(--out)) calc(-1 * ((100vw - var(--w)) / 2 - var(--edge))) calc(clamp(32px,6vh,64px) + var(--out)) 0;
-    padding:0 clamp(20px,3.4vw,72px);gap:clamp(20px,4vw,88px);border-radius:var(--r-l);background:var(--primary)}
+  .cs-film{--out:clamp(28px,3.4vw,56px);
+    margin-block:var(--out);
+    padding:0 clamp(18px,2.8vw,60px);gap:clamp(18px,3vw,72px);border-radius:var(--r-l);background:var(--primary)}
   .cs-film .cs-show-stage{margin-block:calc(-1 * var(--out))}
   .cs-film .cs-show-list{max-width:760px;padding-block:24px}
   .cs-film .cs-show-list button{opacity:1;padding-block:14px;color:#fff}
@@ -600,6 +600,7 @@ html.flow-open{overflow:hidden}
   .cs-film .cs-show-stage{width:min(230px,calc((100svh - 140px) * 422 / 872))}
   .cs-film .cs-show-list button{padding-inline:14px}
 }
+@media (min-width:1024px) and (max-width:1279px){.cs-film .cs-show-stage{width:min(250px,calc((100svh - 140px) * 422 / 872))}}
 @media (min-width:760px) and (max-width:1023px) and (max-height:500px) and (orientation:landscape){
   .cs-film .cs-show-stage{width:calc((100svh - 90px) * 422 / 872)}
   .cs-film .cs-show-list button,.cs-film .cs-show-list button[aria-selected="true"]{padding-block:6px 10px}
@@ -617,3 +618,38 @@ html.flow-open{overflow:hidden}
 #final .cs-lead{max-width:none}
 #final .cs-lead img{border-radius:var(--r-m);box-shadow:none}
 #final .cs-lead + .cs-mosaic{margin-top:clamp(8px,.9vw,14px)}
+
+/* ---------- spacing scale ----------
+   Four steps by screen WIDTH only (never height), so every section keeps the same rhythm:
+   tile = pieces of one set, text = title to its paragraph, block = between groups, sec = between sections */
+.cs-page{--s-tile:clamp(10px,1.1vw,20px);--s-text:clamp(20px,1.7vw,32px);--s-block:clamp(36px,3.35vw,64px);--s-sec:clamp(88px,10vw,180px)}
+/* empty wrappers must not add a gap */
+.cs-page .cs-insights:empty,.cs-page .cs-gallery:empty{display:none}
+/* title and paragraph */
+.cs-page .cs-head{margin-bottom:16px}
+.cs-page .cs-text{margin-top:var(--s-text)}
+.cs-page .cs-text.cs-text-sum{margin-top:16px}
+/* groups inside a section */
+.cs-page .cs-split{row-gap:0}
+.cs-page :is(.cs-cards3,.cs-ins,.cs-more,.cs-phases,.uxs-grid,.ba-tabs,.cs-brand-story,.cs-brand,.cs-applied,.cs-learn,.cs-gallery){margin-top:var(--s-block)}
+.cs-page #final .cs-lead{margin-top:var(--s-block)}
+.cs-page .ic-viewport{margin-top:0;padding-top:0}
+/* the timeline ends in small loose text, so the screens under it need one and a half blocks to read as a new group */
+.cs-page .cs-phases + :is(.uxs-grid,.ba-tabs),.cs-page .uxs-grid + .ba-tabs{margin-top:calc(var(--s-block) * 1.5)}
+/* pieces of one set */
+.cs-page .cs-brand-videos,.cs-page #final .cs-lead + .cs-mosaic{margin-top:var(--s-tile)}
+.cs-page :is(.cs-cards3,.uxs-grid,.cs-brand,.cs-brand-videos,.cs-applied,.cs-gallery,.cs-mosaic,.cs-others){gap:var(--s-tile)}
+/* last block to "More projects" */
+.cs-page .cs-others-wrap{padding-top:var(--s-sec)}
+.cs-page .cs-others-h{margin-bottom:var(--s-block)}
+@media (min-width:760px){
+  .cs-page .cs-sec,.cs-page .cs-aside{padding-top:var(--s-sec)}
+  .cs-page .cs-film{margin-top:calc(var(--s-block) + var(--out));margin-bottom:var(--out)}
+}
+@media (max-width:759px){
+  .cs-page .cs-film{margin-top:var(--s-block)}
+  .cs-page .fold.has-kept .cs-brand-videos{margin-top:var(--s-text)}
+  .cs-page .fold-close{margin-top:var(--s-block)}
+  .cs-page .cs-mosaic{column-gap:var(--s-tile)}
+  .cs-page .cs-mosaic figure{margin-bottom:var(--s-tile)}
+}
