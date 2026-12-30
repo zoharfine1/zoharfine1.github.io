@@ -16,7 +16,7 @@
   const rt = (v) => esc(v).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   const icard = (c, i) => `<li class="ic${c.glow ? ' glow-' + esc(c.glow) : ''} ic-${c.stat && !c.top ? 'statfirst' : c.mid ? 'mid' : c.stat || c.ring ? 'spread' : 'top'}" aria-roledescription="slide"><div class="ic-in"><small>Insight ${i + 1}</small>
       ${c.top ? `<h3>${rt(c.top)}</h3>` : ''}
-      ${c.stat ? `<b class="ic-stat">${esc(c.stat)}<i>%</i></b>${c.statLabel ? `<span class="ic-statlabel">${esc(c.statLabel)}</span>` : ''}` : ''}
+      ${c.stat ? `<b class="ic-stat">${esc(c.stat)}<i>${esc(c.unit || '%')}</i></b>${c.statLabel ? `<span class="ic-statlabel">${esc(c.statLabel)}</span>` : ''}` : ''}
       ${c.ring ? `<span class="ic-ring" style="--p:${+c.ring}"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="icg${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--ba)"/><stop offset="1" style="stop-color:var(--bb)"/></linearGradient></defs><circle cx="50" cy="50" r="44" class="trk"/><circle cx="50" cy="50" r="44" class="arc" stroke="url(#icg${i})" pathLength="100"/></svg><em>${+c.ring}%</em></span>` : ''}
       ${c.mid ? `<h3 class="ic-mid">${rt(c.mid)}</h3>` : ''}
       ${c.text ? `<p>${rt(c.text)}</p>` : ''}
