@@ -432,7 +432,11 @@ window.__loader = new Promise((done) => {
   const landing = { '#work': () => reduced ? null : work.getBoundingClientRect().top + scrollY + (work.offsetHeight - innerHeight) * W.end,
     '#about': () => reduced ? null : sceneTop() + (scene.offsetHeight - innerHeight) * ((T.about[1] + 1) / 2) }[location.hash];
   if (landing && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
-    const land = () => { const y = landing(); if (y !== null) scrollTo({ top: y, behavior: 'instant' }); };
+    // the browser's own smooth jump to the anchor may still be running, so hold the spot for a moment, unless the visitor scrolls
+    let free = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((ev) => addEventListener(ev, () => { free = true; }, { once: true, passive: true }));
+    const land = () => { const until = performance.now() + 900;
+      const hold = () => { const y = free ? null : landing(); if (y === null) return; if (Math.abs(scrollY - y) > 1) scrollTo({ top: y, behavior: 'instant' }); if (performance.now() < until) requestAnimationFrame(hold); };
+      hold(); };
     if (document.readyState === 'complete') setTimeout(land); else addEventListener('load', () => setTimeout(land));
   }
   cols.forEach((col, k) => {
