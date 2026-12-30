@@ -560,3 +560,21 @@ html.flow-open{overflow:hidden}
 }
 @media (min-width:760px){.fold-btn,.fold-pill,.fold-close{display:none}}
 @media (prefers-reduced-motion:reduce){.fold-body,.fold-btn{transition:none!important}}
+
+/* phones: the film and its chapters sit side by side, so both fit in one screen */
+@media (max-width:759px){
+  .cs-film{grid-template-columns:auto minmax(0,1fr);gap:clamp(8px,3vw,16px);margin-top:24px}
+  .cs-film .cs-show-stage{width:min(54vw,300px,calc((100svh - 96px) * 422 / 872));min-width:0;margin:0}
+  .cs-film .cs-show-list{gap:2px}
+  .cs-film .cs-show-list button{padding:10px 10px 14px}
+  .cs-film .cs-show-list small{margin-bottom:2px;font-size:11px;line-height:1.35;letter-spacing:.05em}
+  .cs-film .cs-show-list span{font-size:14px;line-height:1.4}
+  .cs-film .cs-show-bar{left:10px;right:10px;bottom:6px}
+}
+@media (max-width:340px){.cs-film .cs-show-stage{width:min(48vw,calc((100svh - 96px) * 422 / 872))}.cs-film .cs-show-list button{padding:8px 8px 12px}.cs-film .cs-show-list span{font-size:13px}}
+/* phones held sideways */
+@media (max-height:500px) and (max-width:1023px) and (orientation:landscape){
+  .cs-film .cs-show-stage{width:calc((100svh - 90px) * 422 / 872);min-width:0}
+  .cs-film .cs-show-list button{padding:8px 14px 12px}
+  .cs-film .cs-show-list button:not([aria-selected="true"]) span{display:none}
+}
