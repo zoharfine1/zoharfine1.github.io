@@ -789,3 +789,5 @@ html.flow-open{overflow:hidden}
 .post-top{display:flex;align-items:center;gap:clamp(7px,.8vw,12px);padding:clamp(7px,.8vw,12px) 0;font-size:clamp(12px,1.15vw,18px);font-weight:500;color:#141414}
 .post-top i{flex:none;display:grid;place-items:center;width:clamp(26px,2.9vw,46px);aspect-ratio:1;border-radius:50%;background:#F9F4E8}
 .cs-board .post-top img{width:74%;height:auto}
+/* phones: three named swatches need air before the font cards */
+@media (max-width:759px){.cs-page .cs-brand:has(.sw:nth-child(3):last-child){row-gap:var(--s-text)}}

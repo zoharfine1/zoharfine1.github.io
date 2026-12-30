@@ -25,7 +25,7 @@ CASE({
   overview: {
     title: 'Coffee, food and a place to stay',
     challenge: 'Hatzrif wanted a fresh logo and a look that would reach beyond students: young families, and the tech workers who have started coming to the city.',
-    solution:  'One cup-shaped logo, three warm colours and a set of hand-drawn icons that work on everything, from the menu to the street.',
+    solution:  'One cup-shaped logo, three colours from nature and a set of hand-drawn icons that work on everything, from the menu to the street.',
     role:      'Everything, from the brief to the final files: logo, colours, typography, icons, menu, posters and social posts.'
   },
 
@@ -87,7 +87,7 @@ CASE({
     boxTitle: '',
     learnings: [
       { title: 'The hardest part', text: 'The logo. Turning a good idea into a mark that suits the café and is still easy to read.' },
-      { title: 'What changed along the way', text: 'Mostly the logo. It went through many versions before the letters and the cup became one shape.' },
+      { title: 'What changed', text: 'Mostly the logo. It went through many versions before the letters and the cup became one shape.' },
       { title: 'What I’d do next time', text: 'Collect more material before I start, especially good photos of the café and the place itself.' }
     ]
   }
