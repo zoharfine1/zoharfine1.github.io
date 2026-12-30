@@ -617,3 +617,36 @@ html.flow-open{overflow:hidden}
 #final .cs-lead{max-width:none}
 #final .cs-lead img{border-radius:var(--r-m);box-shadow:none}
 #final .cs-lead + .cs-mosaic{margin-top:clamp(8px,.9vw,14px)}
+
+/* ---------- spacing scale ----------
+   Four steps by screen WIDTH only (never height), so every section keeps the same rhythm:
+   tile = pieces of one set, text = title to its paragraph, block = between groups, sec = between sections */
+.cs-page{--s-tile:clamp(10px,1.1vw,20px);--s-text:clamp(20px,1.7vw,32px);--s-block:clamp(36px,3.35vw,64px);--s-sec:clamp(88px,10vw,180px)}
+/* empty wrappers must not add a gap */
+.cs-page .cs-insights:empty,.cs-page .cs-gallery:empty{display:none}
+/* title and paragraph */
+.cs-page .cs-head{margin-bottom:16px}
+.cs-page .cs-text{margin-top:var(--s-text)}
+.cs-page .cs-text.cs-text-sum{margin-top:16px}
+/* groups inside a section */
+.cs-page .cs-split{row-gap:0}
+.cs-page :is(.cs-cards3,.cs-ins,.cs-more,.cs-phases,.uxs-grid,.ba-tabs,.cs-brand-story,.cs-brand,.cs-applied,.cs-learn,.cs-gallery){margin-top:var(--s-block)}
+.cs-page #final .cs-lead{margin-top:var(--s-block)}
+.cs-page .ic-viewport{margin-top:0;padding-top:0}
+/* pieces of one set */
+.cs-page .cs-brand-videos,.cs-page #final .cs-lead + .cs-mosaic{margin-top:var(--s-tile)}
+.cs-page :is(.cs-cards3,.uxs-grid,.cs-brand,.cs-brand-videos,.cs-applied,.cs-gallery,.cs-mosaic,.cs-others){gap:var(--s-tile)}
+/* last block to "More projects" */
+.cs-page .cs-others-wrap{padding-top:var(--s-sec)}
+.cs-page .cs-others-h{margin-bottom:var(--s-block)}
+@media (min-width:760px){
+  .cs-page .cs-sec,.cs-page .cs-aside{padding-top:var(--s-sec)}
+  .cs-page .cs-film{margin-top:calc(var(--s-block) + var(--out));margin-bottom:var(--out)}
+}
+@media (max-width:759px){
+  .cs-page .cs-film{margin-top:var(--s-block)}
+  .cs-page .fold.has-kept .cs-brand-videos{margin-top:var(--s-text)}
+  .cs-page .fold-close{margin-top:var(--s-block)}
+  .cs-page .cs-mosaic{column-gap:var(--s-tile)}
+  .cs-page .cs-mosaic figure{margin-bottom:var(--s-tile)}
+}
