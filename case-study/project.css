@@ -531,3 +531,32 @@ html.flow-open{overflow:hidden}
 .cs-persona-intro{font-size:15px;line-height:1.5}
 .cs-persona-cards ul,.cs-more-lists ul{font-size:14px}
 .cs-results li,.cs-reflect li,.cs-learn li{font-size:15px;line-height:1.5}}
+
+/* phones only: every section of the story folds under its own title */
+@media (max-width:759px){
+  .cs-sec.fold{padding-top:0;border-top:1px solid color-mix(in oklab,var(--foreground) 14%,transparent)}
+  .cs-body{margin-top:56px}
+  .cs-sec.fold:last-of-type{border-bottom:1px solid color-mix(in oklab,var(--foreground) 14%,transparent)}
+  .fold-top{position:relative;padding:26px 60px 26px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .fold-top .cs-h2{margin-top:12px;font-size:clamp(23px,6.4vw,29px)}
+  .fold-top .rv{opacity:1;translate:none;transform:none}
+  .fold-btn{position:absolute;right:0;top:50%;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:var(--r-full);background:var(--primary);cursor:pointer;transition:rotate .4s cubic-bezier(.34,1.56,.64,1)}
+  .fold-btn::before,.fold-btn::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;margin:-1px 0 0 -8px;border-radius:2px;background:#fff}
+  .fold-btn::after{rotate:90deg}
+  .fold.open .fold-top{padding-bottom:0}
+  .fold.open .fold-btn{rotate:135deg}
+  .fold-btn:focus-visible,.fold-close:focus-visible{outline:3px solid var(--foreground);outline-offset:3px}
+  .fold-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1),visibility 0s .55s}
+  .fold-body>div{min-height:0;overflow:hidden}
+  .fold.open .fold-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1),visibility 0s}
+  .fold.done .fold-body>div{overflow:visible}
+  .fold.has-kept .fold-top{cursor:auto;padding:26px 0 0}
+  .fold.has-kept .cs-brand-videos{margin-top:26px}
+  .fold-pill{margin:26px 0 30px}
+  .fold.open .fold-pill{display:none}
+  .cs-body #overview{padding-top:0;padding-bottom:56px}
+  #overview .cs-show{margin-bottom:0}
+  .fold-close{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:32px 0 36px;border:0;border-radius:var(--r-full);background:var(--secondary);color:var(--primary);font:500 15px var(--sans);cursor:pointer}
+}
+@media (min-width:760px){.fold-btn,.fold-pill,.fold-close{display:none}}
+@media (prefers-reduced-motion:reduce){.fold-body,.fold-btn{transition:none!important}}
